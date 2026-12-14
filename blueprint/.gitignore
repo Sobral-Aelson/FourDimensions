@@ -1,0 +1,6 @@
+/web/
+/print/
+/lean_decls
+/src/*.paux
+/src/*.bbl
+/src/web-body.tex

@@ -1,0 +1,69 @@
+\begin{proposition}[Proposition 6.1]
+\label{prop:rational}
+\lean{FourDimensions.exists_rational_perturbation,FourDimensions.Internal.corrected_field,FourDimensions.Internal.recover_near,FourDimensions.Internal.perturbation_zero_dimensional,FourDimensions.Internal.perturbation_trace_free}
+\uses{def:jets,def:criterion,def:elliptic,def:rational}
+\leanok
+Let $X,H,h_0,M=H[h_0]$ be as in the two-jet setup with $h_0,M$ smooth.
+Let $W$ be trace-free and suppose $M$ satisfies the support criterion
+for $W$. Assume $F$ is smooth, uniformly elliptic and satisfies the
+symbol condition. Require
+\[
+ F(N)=\mathrm{tr}(N)/4+g(\pi N),\quad F(0)=0,\quad
+ F(M(x)+Z)=0\quad(x\in X,\ Z\in W)
+\]
+with $g$ constant outside a ball. For every $0<\alpha<1$, every finite
+family of compact patches inside chart targets and every $\delta>0$,
+there are a smooth $h$ and a uniformly elliptic rational operator $G_*$
+without real poles such that $h-h_0$ meets the patch bound $\delta$ on
+the entire family and
+\[
+ G_*(0)=0,\qquad G_*(H[h](x)+Z)=0\quad(x\in X,\ Z\in W).
+\]
+\end{proposition}
+\begin{proof}
+\uses{prop:operator,lem:pair,lem:analysis}
+\leanok
+For nonempty $X$ of positive dimension use the embedding conclusion of
+Proposition 2.1. Realize the field space using the given patches.
+Choose a corrected pair and put
+\[
+ h=h_0+v,\qquad G_*(N)=\tfrac14\mathrm{tr}(N)+q(z(N)).
+\]
+A power of $1+|\pi N|^2$ clears the denominator. Marking enforces the
+zero at the origin. Both terms are unchanged by $W$-translations, so
+the exact equation gives all prescribed zeros.
+
+There are two distinct openness arguments here. First, the derivative of
+inverse stereographic projection is uniformly bounded. The rotation
+bounds on $q-q_0$ make $DG_*-DF$ uniformly small on the whole matrix
+space. With derivative error at most $\lambda/2$, the mean value
+bound and $\|N\|\le\mathrm{tr}(N)$ for $N\ge0$ give ellipticity
+constants $\lambda/2$ and $\Lambda+\lambda/2$. Second,
+compactness gives a margin for the principal form on finitely many chart
+neighborhoods. Smallness of both the derivative error and $Av$ keeps
+the symbol positive at the corrected field. Interior regularity now
+gives smoothness of $h$. Taking $\|v\|\le\delta$ imposes all the
+requested bounds at once.
+
+For $X$ empty take $h=h_0$ and $G_*=\mathrm{tr}$. In dimension zero a
+compact manifold is finite. Keep $h_0$ and interpolate the spherical
+function exactly on $j(X)\cup\{o\}$ while approximating its tangential
+derivative. The same ellipticity argument applies.
+\end{proof}
+
+The choice of order matters. The shift and correction degree are fixed
+before the implicit function argument. The approximation index then
+handles as small a neighborhood as the application requires.
+
+{\small\raggedright\noindent\emph{Uses} \noderef{coefficients},
+\noderef{criterion},
+\noderef{elliptic},
+\noderef{rational_no_poles},
+\noderef{exists_operator},
+\noderef{corrected_pair},
+\noderef{classical_analysis}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Statements/ExistsRationalPerturbation}{exists\_rational\_perturbation},
+\leanfile{Internal/Stage/Perturb}{corrected\_field},
+\leanfile{Internal/Stage/Recover}{recover\_near},
+\leanfile{Internal/Rational/Discrete}{perturbation\_zero\_dimensional},
+\leanfile{Internal/Rational/Zero}{perturbation\_trace\_free}.\par}

@@ -1,0 +1,66 @@
+\begin{theorem}[Theorem 1.3]
+\label{thm:joint}
+\lean{FourDimensions.common_threshold_revised,FourDimensions.Internal.revised_joint_proof,FourDimensions.Internal.angular_relative,FourDimensions.Internal.angular_regularity,FourDimensions.Internal.periodic_relative}
+\uses{def:elliptic,def:viscosity,def:rational,def:profile}
+\leanok
+There are $0<a_0<1$ and $c>0$ such that for every $0<a<a_0$ the
+conclusions of Proposition 3.1 with this $c$, Theorem 1.1, Lemma 5.1
+and Remark 4.3 hold together with the following angular conclusion.
+
+There are a smooth even $h:S^3\to\mathbb R$ and a uniformly elliptic
+rational $F$ without real poles, $F(0)=0$, for which
+\[
+ u(0)=0,\qquad u(x)=|x|^2 h(x/|x|)+aB(x)\log |x|\quad(x\ne0)
+\]
+solves $F(D^2u)=0$ on $\mathbb R^4$ in the viscosity sense. The same
+$u$ has locally $\alpha$-H\"older gradient for every $0<\alpha<1$,
+and its gradient fails to be Lipschitz on every ball $B_\rho(0)$,
+$\rho>0$.
+
+Independently, there are a smooth uniformly elliptic rational $G$
+without real poles, $G(0)=0$, and a viscosity solution $v$ of
+$G(D^2v)=0$ on $\mathbb R^4$ that is smooth off zero. Its derivative
+is globally Lipschitz and is not Fr\'echet differentiable at zero.
+\end{theorem}
+\begin{proof}
+\uses{lem:threshold,lem:quotient,lem:puncture}
+\leanok
+Retain the common threshold and constant of the four simultaneous
+conclusions. For each admissible $a$, descend the angular part of $u_a$
+to projective space. With $W=\mathbb R D^2B$ the cone estimate gives
+the difference bound, and the two strict signs against zero complete
+the criterion. Perturb on this quotient and lift back. The change of
+Hessian along any ray lies in $W$, so all radii solve the equation.
+The change in the solution is homogeneous of degree two with smooth
+angular factor. Its gradient is globally Lipschitz by boundedness of
+its Hessian off zero and continuity at zero. This preserves every local
+H\"older bound. Along a ray with $DB\ne0$ the logarithmic term makes
+the gradient difference quotient unbounded on every ball about zero.
+
+For the independent conclusion take $a=a_0/2$ and choose $\epsilon$
+small enough for both the periodic estimate and the strict signs. On the phase quotient
+use $W=\{0\}$. The Hessian difference bound and strict signs give the
+criterion. The original angular factors at direction $(1,0)\in\mathbb C^2$
+and phases $0,\pi$ differ by $2a/\epsilon$. A uniform perturbation of
+at most $a/(2\epsilon)$ preserves a strict gap. The lifted field gives
+a solution of the form $r^2 f(\epsilon\log r,[x])$ off zero. Smoothness
+on the compact quotient bounds the Hessian and yields a globally
+Lipschitz gradient after extension at zero. Along the chosen direction
+two sequences of radii tending to zero retain different values of
+$v(x)/r^2$. Differentiability of the derivative at zero would force a
+single quadratic limit. In both applications the puncture argument
+extends the viscosity equation to the origin.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{elliptic},
+\noderef{viscosity},
+\noderef{rational_no_poles},
+\noderef{logProfile},
+\noderef{common_power_estimates},
+\noderef{perturb_on_quotient},
+\noderef{viscosity_of_punctured}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Statements/CommonThresholdRevised}{common\_threshold\_revised},
+\leanfile{Internal/Stage/Regularity}{revised\_joint\_proof},
+\leanfile{Internal/Stage/Angular}{angular\_relative},
+\leanfile{Internal/Stage/AngularRegularity}{angular\_regularity},
+\leanfile{Internal/Stage/Periodic}{periodic\_relative}.\par}

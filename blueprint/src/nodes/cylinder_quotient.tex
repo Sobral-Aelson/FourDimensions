@@ -1,0 +1,29 @@
+\begin{lemma}[A circle of logarithmic radii]
+\label{lem:cylinder}
+\lean{FourDimensions.Internal.cylinder_quotient}
+\uses{def:phase,def:projective-distance}
+\leanok
+For every $\epsilon>0$ the smooth surjection
+\[
+ x\longmapsto(\epsilon\log |x|\bmod 2\pi,[x])
+\]
+gives a compact smooth four-manifold. Its fibers identify equal
+phases and equal unoriented lines. Its distance is exactly
+$s(\tau,\sigma)/\epsilon+d(p,q)$, and it has locally bi-Lipschitz
+charts and smooth local sections into punctured space.
+\end{lemma}
+\begin{proof}
+\uses{lem:projective}
+\leanok
+Use the logarithmic radius modulo $2\pi/\epsilon$ as the circle
+coordinate. The sum metric on the product then has the stated weight.
+On an arc shorter than a half-period lift to the real line. Pairing this
+lift $t$ with a local unit representative $\omega$ gives the section
+$e^t\omega$. The product coordinates and their inverses are smooth
+and the sum norm is equivalent to the Euclidean norm.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{periodic_formula},
+\noderef{projectiveDist},
+\noderef{projective_quotient}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/Geometry}{cylinder\_quotient}.\par}

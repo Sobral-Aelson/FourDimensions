@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it as follows."
+type: software
+title: "FourDimensions: Lean 4 formalization"
+authors:
+  - family-names: Sobral
+    given-names: Aelson
+repository-code: "https://github.com/Sobral-Aelson/FourDimensions"
+license: Apache-2.0

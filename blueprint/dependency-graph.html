@@ -1,0 +1,1088 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FourDimensions · Interactive blueprint</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162f46;background:#f9fafc;font:16px Georgia,serif}header{padding:14px 2vw;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#142f52;color:white;font:15px system-ui}h1{font-size:21px;margin:0}header label{margin-left:auto}select{min-width:0;width:clamp(180px,32vw,385px);border:0;border-radius:4px;padding:6px 10px;font:inherit;color:#14365c}
+main{display:grid;grid-template-columns:56% 44%;height:calc(100dvh - 66px)}aside,section{min-width:0;overflow:auto;padding:22px 2vw}aside{border-right:1px solid #cfd9e4;display:flex;flex-direction:column;gap:12px}section{background:white;scroll-behavior:auto}h2{font-size:26px;margin:.6em 0;color:#102e51}aside h2{font:600 18px system-ui;margin:0}aside p,.kicker,h3,button,.links{font:14px/1.5 system-ui}aside p{margin:0;color:#44596f}h3,.kicker{font-size:13px;color:#174d7b;letter-spacing:.035em;font-weight:650;overflow-wrap:anywhere}.kicker{font-family:monospace}article{display:none;line-height:1.56;overflow-wrap:anywhere}article.current{display:block}article p{margin:.72em 0}.statement{border-left:3px solid #183e72;padding-left:15px}button{background:white;color:#173c6b;border:1px solid #b6c9dc;border-radius:4px;cursor:pointer;padding:4px 10px}.tools{display:flex;align-items:center;gap:6px}.tools h2{margin-right:auto}.scroll{overflow:auto;flex:1;min-height:190px}.map{width:100%}.map svg{width:100%;height:auto;display:block}svg a:hover path,svg a:focus path,.selected path,.selected polygon{stroke:#d48012!important;stroke-width:4px!important}.links{display:flex;gap:5px;flex-wrap:wrap}.links a{color:#143f74;background:#eff4fa;padding:4px 9px;text-decoration:none;border-radius:3px;overflow-wrap:anywhere;max-width:100%}.links a:hover{text-decoration:underline}.src a{font:13px/1.5 monospace}footer{font:12px/1.45 system-ui;color:#43576c}mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+@media(max-width:850px){main{display:block;height:auto}aside{height:43vh;min-height:420px;border-right:0;border-bottom:1px solid #cfd9e4}header{gap:8px}header label,header span{display:none}select{margin-left:auto;max-width:52%}aside,section{padding:15px}.map{min-width:650px}section{overflow:visible}h1{font-size:16px}}
+</style>
+<script>window.MathJax={startup:{typeset:false,ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>MathJax.typesetPromise([document.querySelector('article.current')]))}}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body><header><h1>FourDimensions</h1><span>Lean blueprint</span><label for="pick">Jump to</label><select id="pick"><option value="thm:log">Theorem 1.1</option><option value="thm:periodic">Theorem 1.2</option><option value="thm:joint">Theorem 1.3</option><option value="prop:operator">Proposition 2.1</option><option value="prop:cone">Proposition 3.1</option><option value="lem:disk">Lemma 3.2</option><option value="prop:base">Proposition 3.3</option><option value="lem:limits">Lemma 4.1</option><option value="prop:model">Proposition 4.2</option><option value="rem:power">Remark 4.3</option><option value="lem:periodic">Lemma 5.1</option><option value="prop:rational">Proposition 6.1</option><option value="lem:threshold">The four simultaneous conclusions</option><option value="def:elliptic">Uniform ellipticity</option><option value="def:criterion">Support criterion</option><option value="def:viscosity">Viscosity solution</option><option value="def:profile">Logarithmic profile</option><option value="def:projective-distance">Projective distance</option><option value="def:model">Transverse rescaling</option><option value="def:power">Power profile</option><option value="def:phase">Phase and rotation</option><option value="def:jets">An affine action on two-jets</option><option value="def:rational">Rationality without real poles</option><option value="lem:puncture">Removing a puncture</option><option value="lem:action">The field space and the bounded action</option><option value="lem:sphere">Differentiating evaluation</option><option value="lem:extension">Extending the values of a two-jet</option><option value="lem:frozen">A bound uniform in the shift</option><option value="lem:localinverse">Local solution of the principal equation</option><option value="lem:shifted">One shift for all data</option><option value="lem:path">Schauder estimate along the path</option><option value="lem:invertible">Invertibility at the linearization</option><option value="lem:interior">Uniform interior estimate</option><option value="lem:quotients">A family of linear equations</option><option value="lem:firstgain">The first derivative gain</option><option value="lem:bootstrap">Smooth bootstrap</option><option value="lem:analysis">The five analytic inputs</option><option value="lem:correction">Two approximation estimates</option><option value="lem:pair">An exact equation near the original pair</option><option value="lem:projective">Lines through the origin</option><option value="lem:cylinder">A circle of logarithmic radii</option><option value="lem:geometry">The two geometric inputs</option><option value="lem:quotient">Perturbing on a quotient</option></select></header>
+<main><aside><div class="tools"><h2>Proof dependencies</h2><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="in" aria-label="Zoom in">+</button></div>
+<p>Select a step to read its statement and proof. Dark blue marks the twelve paper results. Arrows lead from an ingredient to the result that uses it.</p>
+<div class="scroll"><div class="map"><svg width="1322pt" height="595pt"
+ viewBox="4.00 4.00 1319.00 592.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.6 587.6)">
+<!-- def:profile -->
+<g id="g&#45;def:profile" class="node">
+<title>def:profile</title>
+<g id="a_g&#45;def:profile"><a href="#def:profile" xlink:title="Logarithmic profile">
+<path fill="#fff8e6" stroke="#84a9b8" stroke-width="1.4" d="M967.82,-512C967.82,-512 910.45,-512 910.45,-512 904.45,-512 898.45,-506 898.45,-500 898.45,-500 898.45,-488 898.45,-488 898.45,-482 904.45,-476 910.45,-476 910.45,-476 967.82,-476 967.82,-476 973.82,-476 979.82,-482 979.82,-488 979.82,-488 979.82,-500 979.82,-500 979.82,-506 973.82,-512 967.82,-512"/>
+<text xml:space="preserve" text-anchor="middle" x="939.14" y="-489.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Log profile</text>
+</a>
+</g>
+</g>
+<!-- def:power -->
+<g id="g&#45;def:power" class="node">
+<title>def:power</title>
+<g id="a_g&#45;def:power"><a href="#def:power" xlink:title="Power profile">
+<path fill="#fff8e6" stroke="#84a9b8" stroke-width="1.4" d="M658.99,-240C658.99,-240 585.28,-240 585.28,-240 579.28,-240 573.28,-234 573.28,-228 573.28,-228 573.28,-216 573.28,-216 573.28,-210 579.28,-204 585.28,-204 585.28,-204 658.99,-204 658.99,-204 664.99,-204 670.99,-210 670.99,-216 670.99,-216 670.99,-228 670.99,-228 670.99,-234 664.99,-240 658.99,-240"/>
+<text xml:space="preserve" text-anchor="middle" x="622.14" y="-217.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Power profile</text>
+</a>
+</g>
+</g>
+<!-- def:profile&#45;&gt;def:power -->
+<g id="edge1" class="edge">
+<title>def:profile&#45;&gt;def:power</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M897.92,-486.82C806.84,-472.22 593.15,-432.55 551.14,-376 520.23,-334.4 565.99,-277.19 597.19,-245.84"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="601.95,-241.15 599.17,-248.31 600.32,-242.75 596.96,-246.06 596.96,-246.06 596.96,-246.06 600.32,-242.75 594.75,-243.82 601.95,-241.15"/>
+</g>
+<!-- def:phase -->
+<g id="g&#45;def:phase" class="node">
+<title>def:phase</title>
+<g id="a_g&#45;def:phase"><a href="#def:phase" xlink:title="Phase and rotation">
+<path fill="#fff8e6" stroke="#84a9b8" stroke-width="1.4" d="M1295.21,-308C1295.21,-308 1251.06,-308 1251.06,-308 1245.06,-308 1239.06,-302 1239.06,-296 1239.06,-296 1239.06,-284 1239.06,-284 1239.06,-278 1245.06,-272 1251.06,-272 1251.06,-272 1295.21,-272 1295.21,-272 1301.21,-272 1307.21,-278 1307.21,-284 1307.21,-284 1307.21,-296 1307.21,-296 1307.21,-302 1301.21,-308 1295.21,-308"/>
+<text xml:space="preserve" text-anchor="middle" x="1273.14" y="-285.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Rotation</text>
+</a>
+</g>
+</g>
+<!-- def:profile&#45;&gt;def:phase -->
+<g id="edge2" class="edge">
+<title>def:profile&#45;&gt;def:phase</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M980.36,-490.85C1049.84,-484.86 1189.55,-462.14 1260.14,-376 1273.67,-359.48 1276.14,-334.87 1275.68,-316.38"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="1275.35,-309.58 1278.84,-316.42 1275.46,-311.86 1275.69,-316.57 1275.69,-316.57 1275.69,-316.57 1275.46,-311.86 1272.54,-316.72 1275.35,-309.58"/>
+</g>
+<!-- lem:disk -->
+<g id="g&#45;lem:disk" class="node">
+<title>lem:disk</title>
+<g id="a_g&#45;lem:disk"><a href="#lem:disk" xlink:title="Lemma 3.2">
+<path fill="#183e72" stroke="#112d53" stroke-width="1.4" d="M909.15,-444C909.15,-444 847.12,-444 847.12,-444 841.12,-444 835.12,-438 835.12,-432 835.12,-432 835.12,-420 835.12,-420 835.12,-414 841.12,-408 847.12,-408 847.12,-408 909.15,-408 909.15,-408 915.15,-408 921.15,-414 921.15,-420 921.15,-420 921.15,-432 921.15,-432 921.15,-438 915.15,-444 909.15,-444"/>
+<text xml:space="preserve" text-anchor="middle" x="878.14" y="-421.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">Lemma 3.2</text>
+</a>
+</g>
+</g>
+<!-- def:profile&#45;&gt;lem:disk -->
+<g id="edge3" class="edge">
+<title>def:profile&#45;&gt;lem:disk</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M922.79,-475.31C915.56,-467.5 906.97,-458.2 899.27,-449.87"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="894.93,-445.17 902,-448.18 896.48,-446.85 899.68,-450.31 899.68,-450.31 899.68,-450.31 896.48,-446.85 897.37,-452.45 894.93,-445.17"/>
+</g>
+<!-- def:model -->
+<g id="g&#45;def:model" class="node">
+<title>def:model</title>
+<g id="a_g&#45;def:model"><a href="#def:model" xlink:title="Transverse rescaling">
+<path fill="#fff8e6" stroke="#84a9b8" stroke-width="1.4" d="M1014.87,-444C1014.87,-444 961.4,-444 961.4,-444 955.4,-444 949.4,-438 949.4,-432 949.4,-432 949.4,-420 949.4,-420 949.4,-414 955.4,-408 961.4,-408 961.4,-408 1014.87,-408 1014.87,-408 1020.87,-408 1026.87,-414 1026.87,-420 1026.87,-420 1026.87,-432 1026.87,-432 1026.87,-438 1020.87,-444 1014.87,-444"/>
+<text xml:space="preserve" text-anchor="middle" x="988.14" y="-421.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Rescaling</text>
+</a>
+</g>
+</g>
+<!-- def:profile&#45;&gt;def:model -->
+<g id="edge4" class="edge">
+<title>def:profile&#45;&gt;def:model</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M952.27,-475.31C957.85,-467.8 964.44,-458.92 970.44,-450.83"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="974.58,-445.26 972.94,-452.76 973.22,-447.09 970.41,-450.88 970.41,-450.88 970.41,-450.88 973.22,-447.09 967.88,-449 974.58,-445.26"/>
+</g>
+<!-- rem:power -->
+<g id="g&#45;rem:power" class="node">
+<title>rem:power</title>
+<g id="a_g&#45;rem:power"><a href="#rem:power" xlink:title="Remark 4.3">
+<path fill="#183e72" stroke="#112d53" stroke-width="1.4" d="M780.31,-172C780.31,-172 715.96,-172 715.96,-172 709.96,-172 703.96,-166 703.96,-160 703.96,-160 703.96,-148 703.96,-148 703.96,-142 709.96,-136 715.96,-136 715.96,-136 780.31,-136 780.31,-136 786.31,-136 792.31,-142 792.31,-148 792.31,-148 792.31,-160 792.31,-160 792.31,-166 786.31,-172 780.31,-172"/>
+<text xml:space="preserve" text-anchor="middle" x="748.14" y="-149.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">Remark 4.3</text>
+</a>
+</g>
+</g>
+<!-- def:power&#45;&gt;rem:power -->
+<g id="edge5" class="edge">
+<title>def:power&#45;&gt;rem:power</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M655.9,-203.31C671.85,-194.96 691,-184.93 707.72,-176.17"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="713.63,-173.07 708.89,-179.11 711.61,-174.13 707.43,-176.32 707.43,-176.32 707.43,-176.32 711.61,-174.13 705.97,-173.53 713.63,-173.07"/>
+</g>
+<!-- lem:periodic -->
+<g id="g&#45;lem:periodic" class="node">
+<title>lem:periodic</title>
+<g id="a_g&#45;lem:periodic"><a href="#lem:periodic" xlink:title="Lemma 5.1">
+<path fill="#183e72" stroke="#112d53" stroke-width="1.4" d="M994.15,-240C994.15,-240 932.12,-240 932.12,-240 926.12,-240 920.12,-234 920.12,-228 920.12,-228 920.12,-216 920.12,-216 920.12,-210 926.12,-204 932.12,-204 932.12,-204 994.15,-204 994.15,-204 1000.15,-204 1006.15,-210 1006.15,-216 1006.15,-216 1006.15,-228 1006.15,-228 1006.15,-234 1000.15,-240 994.15,-240"/>
+<text xml:space="preserve" text-anchor="middle" x="963.14" y="-217.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">Lemma 5.1</text>
+</a>
+</g>
+</g>
+<!-- def:phase&#45;&gt;lem:periodic -->
+<g id="edge6" class="edge">
+<title>def:phase&#45;&gt;lem:periodic</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M1238.42,-274.02C1236.31,-273.29 1234.2,-272.61 1232.14,-272 1157.92,-250.13 1069.17,-236.24 1014.47,-229.04"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="1007.87,-228.19 1015.21,-225.96 1010.13,-228.48 1014.81,-229.09 1014.81,-229.09 1014.81,-229.09 1010.13,-228.48 1014.4,-232.21 1007.87,-228.19"/>
+</g>
+<!-- lem:cylinder -->
+<g id="g&#45;lem:cylinder" class="node">
+<title>lem:cylinder</title>
+<g id="a_g&#45;lem:cylinder"><a href="#lem:cylinder" xlink:title="A circle of logarithmic radii">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M1208.05,-240C1208.05,-240 1124.22,-240 1124.22,-240 1118.22,-240 1112.22,-234 1112.22,-228 1112.22,-228 1112.22,-216 1112.22,-216 1112.22,-210 1118.22,-204 1124.22,-204 1124.22,-204 1208.05,-204 1208.05,-204 1214.05,-204 1220.05,-210 1220.05,-216 1220.05,-216 1220.05,-228 1220.05,-228 1220.05,-234 1214.05,-240 1208.05,-240"/>
+<text xml:space="preserve" text-anchor="middle" x="1166.14" y="-217.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Phase cylinder</text>
+</a>
+</g>
+</g>
+<!-- def:phase&#45;&gt;lem:cylinder -->
+<g id="edge7" class="edge">
+<title>def:phase&#45;&gt;lem:cylinder</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M1244.46,-271.31C1231.16,-263.11 1215.23,-253.28 1201.22,-244.64"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="1195.55,-241.15 1203.17,-242.14 1197.5,-242.34 1201.51,-244.82 1201.51,-244.82 1201.51,-244.82 1197.5,-242.34 1199.86,-247.5 1195.55,-241.15"/>
+</g>
+<!-- prop:base -->
+<g id="g&#45;prop:base" class="node">
+<title>prop:base</title>
+<g id="a_g&#45;prop:base"><a href="#prop:base" xlink:title="Proposition 3.3">
+<path fill="#183e72" stroke="#112d53" stroke-width="1.4" d="M907.83,-376C907.83,-376 822.44,-376 822.44,-376 816.44,-376 810.44,-370 810.44,-364 810.44,-364 810.44,-352 810.44,-352 810.44,-346 816.44,-340 822.44,-340 822.44,-340 907.83,-340 907.83,-340 913.83,-340 919.83,-346 919.83,-352 919.83,-352 919.83,-364 919.83,-364 919.83,-370 913.83,-376 907.83,-376"/>
+<text xml:space="preserve" text-anchor="middle" x="865.14" y="-353.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">Proposition 3.3</text>
+</a>
+</g>
+</g>
+<!-- lem:disk&#45;&gt;prop:base -->
+<g id="edge8" class="edge">
+<title>lem:disk&#45;&gt;prop:base</title>
+<path fill="none" stroke="#8595aa" d="M874.65,-407.31C873.26,-400.25 871.63,-391.98 870.12,-384.3"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="868.77,-377.47 873.22,-383.73 869.22,-379.71 870.13,-384.34 870.13,-384.34 870.13,-384.34 869.22,-379.71 867.04,-384.95 868.77,-377.47"/>
+</g>
+<!-- prop:model -->
+<g id="g&#45;prop:model" class="node">
+<title>prop:model</title>
+<g id="a_g&#45;prop:model"><a href="#prop:model" xlink:title="Proposition 4.2">
+<path fill="#183e72" stroke="#112d53" stroke-width="1.4" d="M1030.83,-376C1030.83,-376 945.44,-376 945.44,-376 939.44,-376 933.44,-370 933.44,-364 933.44,-364 933.44,-352 933.44,-352 933.44,-346 939.44,-340 945.44,-340 945.44,-340 1030.83,-340 1030.83,-340 1036.83,-340 1042.83,-346 1042.83,-352 1042.83,-352 1042.83,-364 1042.83,-364 1042.83,-370 1036.83,-376 1030.83,-376"/>
+<text xml:space="preserve" text-anchor="middle" x="988.14" y="-353.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">Proposition 4.2</text>
+</a>
+</g>
+</g>
+<!-- def:model&#45;&gt;prop:model -->
+<g id="edge9" class="edge">
+<title>def:model&#45;&gt;prop:model</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M988.14,-407.31C988.14,-400.25 988.14,-391.98 988.14,-384.3"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="988.14,-377.5 991.29,-384.5 988.14,-379.78 988.14,-384.5 988.14,-384.5 988.14,-384.5 988.14,-379.78 984.99,-384.5 988.14,-377.5"/>
+</g>
+<!-- lem:limits -->
+<g id="g&#45;lem:limits" class="node">
+<title>lem:limits</title>
+<g id="a_g&#45;lem:limits"><a href="#lem:limits" xlink:title="Lemma 4.1">
+<path fill="#183e72" stroke="#112d53" stroke-width="1.4" d="M1131.15,-376C1131.15,-376 1069.12,-376 1069.12,-376 1063.12,-376 1057.12,-370 1057.12,-364 1057.12,-364 1057.12,-352 1057.12,-352 1057.12,-346 1063.12,-340 1069.12,-340 1069.12,-340 1131.15,-340 1131.15,-340 1137.15,-340 1143.15,-346 1143.15,-352 1143.15,-352 1143.15,-364 1143.15,-364 1143.15,-370 1137.15,-376 1131.15,-376"/>
+<text xml:space="preserve" text-anchor="middle" x="1100.14" y="-353.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">Lemma 4.1</text>
+</a>
+</g>
+</g>
+<!-- def:model&#45;&gt;lem:limits -->
+<g id="edge10" class="edge">
+<title>def:model&#45;&gt;lem:limits</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M1018.15,-407.31C1032.07,-399.11 1048.74,-389.28 1063.41,-380.64"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="1069.38,-377.13 1064.95,-383.39 1067.41,-378.28 1063.35,-380.68 1063.35,-380.68 1063.35,-380.68 1067.41,-378.28 1061.75,-377.97 1069.38,-377.13"/>
+</g>
+<!-- lem:threshold -->
+<g id="g&#45;lem:threshold" class="node">
+<title>lem:threshold</title>
+<g id="a_g&#45;lem:threshold"><a href="#lem:threshold" xlink:title="The four simultaneous conclusions">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M889.45,-104C889.45,-104 790.82,-104 790.82,-104 784.82,-104 778.82,-98 778.82,-92 778.82,-92 778.82,-80 778.82,-80 778.82,-74 784.82,-68 790.82,-68 790.82,-68 889.45,-68 889.45,-68 895.45,-68 901.45,-74 901.45,-80 901.45,-80 901.45,-92 901.45,-92 901.45,-98 895.45,-104 889.45,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="840.14" y="-81.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Shared threshold</text>
+</a>
+</g>
+</g>
+<!-- rem:power&#45;&gt;lem:threshold -->
+<g id="edge14" class="edge">
+<title>rem:power&#45;&gt;lem:threshold</title>
+<path fill="none" stroke="#8595aa" d="M772.79,-135.31C784.02,-127.26 797.42,-117.64 809.31,-109.11"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="814.74,-105.22 810.89,-111.86 812.89,-106.55 809.05,-109.3 809.05,-109.3 809.05,-109.3 812.89,-106.55 807.22,-106.74 814.74,-105.22"/>
+</g>
+<!-- lem:periodic&#45;&gt;lem:threshold -->
+<g id="edge15" class="edge">
+<title>lem:periodic&#45;&gt;lem:threshold</title>
+<path fill="none" stroke="#8595aa" d="M954.53,-203.34C945.08,-185.12 928.64,-156.54 909.14,-136 899.67,-126.03 887.9,-116.8 876.78,-109.11"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="870.98,-105.2 878.55,-106.5 872.87,-106.47 876.79,-109.11 876.79,-109.11 876.79,-109.11 872.87,-106.47 875.03,-111.72 870.98,-105.2"/>
+</g>
+<!-- thm:periodic -->
+<g id="g&#45;thm:periodic" class="node">
+<title>thm:periodic</title>
+<g id="a_g&#45;thm:periodic"><a href="#thm:periodic" xlink:title="Theorem 1.2">
+<path fill="#183e72" stroke="#112d53" stroke-width="1.4" d="M889.82,-172C889.82,-172 818.45,-172 818.45,-172 812.45,-172 806.45,-166 806.45,-160 806.45,-160 806.45,-148 806.45,-148 806.45,-142 812.45,-136 818.45,-136 818.45,-136 889.82,-136 889.82,-136 895.82,-136 901.82,-142 901.82,-148 901.82,-148 901.82,-160 901.82,-160 901.82,-166 895.82,-172 889.82,-172"/>
+<text xml:space="preserve" text-anchor="middle" x="854.14" y="-149.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">Theorem 1.2</text>
+</a>
+</g>
+</g>
+<!-- lem:periodic&#45;&gt;thm:periodic -->
+<g id="edge16" class="edge">
+<title>lem:periodic&#45;&gt;thm:periodic</title>
+<path fill="none" stroke="#8595aa" d="M933.93,-203.31C920.38,-195.11 904.15,-185.28 889.88,-176.64"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="884.09,-173.14 891.71,-174.07 886.04,-174.32 890.08,-176.76 890.08,-176.76 890.08,-176.76 886.04,-174.32 888.45,-179.46 884.09,-173.14"/>
+</g>
+<!-- lem:geometry -->
+<g id="g&#45;lem:geometry" class="node">
+<title>lem:geometry</title>
+<g id="a_g&#45;lem:geometry"><a href="#lem:geometry" xlink:title="The two geometric inputs">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M1158.28,-172C1158.28,-172 1033.99,-172 1033.99,-172 1027.99,-172 1021.99,-166 1021.99,-160 1021.99,-160 1021.99,-148 1021.99,-148 1021.99,-142 1027.99,-136 1033.99,-136 1033.99,-136 1158.28,-136 1158.28,-136 1164.28,-136 1170.28,-142 1170.28,-148 1170.28,-148 1170.28,-160 1170.28,-160 1170.28,-166 1164.28,-172 1158.28,-172"/>
+<text xml:space="preserve" text-anchor="middle" x="1096.14" y="-149.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Two geometric inputs</text>
+</a>
+</g>
+</g>
+<!-- lem:cylinder&#45;&gt;lem:geometry -->
+<g id="edge17" class="edge">
+<title>lem:cylinder&#45;&gt;lem:geometry</title>
+<path fill="none" stroke="#8595aa" d="M1147.38,-203.31C1139.08,-195.5 1129.23,-186.2 1120.39,-177.87"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="1115.35,-173.11 1122.6,-175.62 1117.01,-174.68 1120.44,-177.92 1120.44,-177.92 1120.44,-177.92 1117.01,-174.68 1118.28,-180.21 1115.35,-173.11"/>
+</g>
+<!-- prop:cone -->
+<g id="g&#45;prop:cone" class="node">
+<title>prop:cone</title>
+<g id="a_g&#45;prop:cone"><a href="#prop:cone" xlink:title="Proposition 3.1">
+<path fill="#183e72" stroke="#112d53" stroke-width="1.4" d="M1011.83,-308C1011.83,-308 926.44,-308 926.44,-308 920.44,-308 914.44,-302 914.44,-296 914.44,-296 914.44,-284 914.44,-284 914.44,-278 920.44,-272 926.44,-272 926.44,-272 1011.83,-272 1011.83,-272 1017.83,-272 1023.83,-278 1023.83,-284 1023.83,-284 1023.83,-296 1023.83,-296 1023.83,-302 1017.83,-308 1011.83,-308"/>
+<text xml:space="preserve" text-anchor="middle" x="969.14" y="-285.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">Proposition 3.1</text>
+</a>
+</g>
+</g>
+<!-- prop:base&#45;&gt;prop:cone -->
+<g id="edge11" class="edge">
+<title>prop:base&#45;&gt;prop:cone</title>
+<path fill="none" stroke="#8595aa" d="M893.01,-339.31C905.81,-331.18 921.13,-321.46 934.66,-312.88"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="940.52,-309.16 936.3,-315.57 938.59,-310.38 934.61,-312.91 934.61,-312.91 934.61,-312.91 938.59,-310.38 932.92,-310.25 940.52,-309.16"/>
+</g>
+<!-- prop:model&#45;&gt;prop:cone -->
+<g id="edge19" class="edge">
+<title>prop:model&#45;&gt;prop:cone</title>
+<path fill="none" stroke="#8595aa" d="M983.04,-339.31C980.97,-332.1 978.53,-323.62 976.28,-315.81"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="974.45,-309.45 979.41,-315.3 975.08,-311.64 976.38,-316.18 976.38,-316.18 976.38,-316.18 975.08,-311.64 973.36,-317.05 974.45,-309.45"/>
+</g>
+<!-- lem:limits&#45;&gt;prop:cone -->
+<g id="edge20" class="edge">
+<title>lem:limits&#45;&gt;prop:cone</title>
+<path fill="none" stroke="#8595aa" d="M1065.03,-339.31C1048.45,-330.96 1028.53,-320.93 1011.16,-312.17"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="1004.97,-309.05 1012.64,-309.39 1007.01,-310.08 1011.22,-312.2 1011.22,-312.2 1011.22,-312.2 1007.01,-310.08 1009.81,-315.02 1004.97,-309.05"/>
+</g>
+<!-- prop:cone&#45;&gt;lem:periodic -->
+<g id="edge12" class="edge">
+<title>prop:cone&#45;&gt;lem:periodic</title>
+<path fill="none" stroke="#8595aa" d="M967.53,-271.31C966.88,-264.25 966.13,-255.98 965.43,-248.3"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="964.82,-241.49 968.59,-248.18 965.02,-243.76 965.45,-248.46 965.45,-248.46 965.45,-248.46 965.02,-243.76 962.31,-248.75 964.82,-241.49"/>
+</g>
+<!-- thm:log -->
+<g id="g&#45;thm:log" class="node">
+<title>thm:log</title>
+<g id="a_g&#45;thm:log"><a href="#thm:log" xlink:title="Theorem 1.1">
+<path fill="#183e72" stroke="#112d53" stroke-width="1.4" d="M798.82,-240C798.82,-240 727.45,-240 727.45,-240 721.45,-240 715.45,-234 715.45,-228 715.45,-228 715.45,-216 715.45,-216 715.45,-210 721.45,-204 727.45,-204 727.45,-204 798.82,-204 798.82,-204 804.82,-204 810.82,-210 810.82,-216 810.82,-216 810.82,-228 810.82,-228 810.82,-234 804.82,-240 798.82,-240"/>
+<text xml:space="preserve" text-anchor="middle" x="763.14" y="-217.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">Theorem 1.1</text>
+</a>
+</g>
+</g>
+<!-- prop:cone&#45;&gt;thm:log -->
+<g id="edge13" class="edge">
+<title>prop:cone&#45;&gt;thm:log</title>
+<path fill="none" stroke="#8595aa" d="M913.93,-271.31C884.61,-261.92 848.65,-250.4 819.2,-240.96"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="812.63,-238.86 820.26,-237.99 814.81,-239.56 819.3,-240.99 819.3,-240.99 819.3,-240.99 814.81,-239.56 818.34,-243.99 812.63,-238.86"/>
+</g>
+<!-- thm:log&#45;&gt;rem:power -->
+<g id="edge18" class="edge">
+<title>thm:log&#45;&gt;rem:power</title>
+<path fill="none" stroke="#8595aa" d="M759.12,-203.31C757.48,-196.1 755.55,-187.62 753.77,-179.81"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="752.33,-173.47 756.96,-179.59 752.84,-175.69 753.88,-180.29 753.88,-180.29 753.88,-180.29 752.84,-175.69 750.81,-180.99 752.33,-173.47"/>
+</g>
+<!-- thm:joint -->
+<g id="g&#45;thm:joint" class="node">
+<title>thm:joint</title>
+<g id="a_g&#45;thm:joint"><a href="#thm:joint" xlink:title="Theorem 1.3">
+<path fill="#183e72" stroke="#112d53" stroke-width="1.4" d="M957.82,-36C957.82,-36 886.45,-36 886.45,-36 880.45,-36 874.45,-30 874.45,-24 874.45,-24 874.45,-12 874.45,-12 874.45,-6 880.45,0 886.45,0 886.45,0 957.82,0 957.82,0 963.82,0 969.82,-6 969.82,-12 969.82,-12 969.82,-24 969.82,-24 969.82,-30 963.82,-36 957.82,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="922.14" y="-13.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">Theorem 1.3</text>
+</a>
+</g>
+</g>
+<!-- lem:threshold&#45;&gt;thm:joint -->
+<g id="edge36" class="edge">
+<title>lem:threshold&#45;&gt;thm:joint</title>
+<path fill="none" stroke="#8595aa" d="M862.11,-67.31C871.93,-59.41 883.62,-50 894.07,-41.59"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="899.44,-37.27 895.96,-44.11 897.66,-38.7 893.98,-41.66 893.98,-41.66 893.98,-41.66 897.66,-38.7 892.01,-39.21 899.44,-37.27"/>
+</g>
+<!-- lem:quotient -->
+<g id="g&#45;lem:quotient" class="node">
+<title>lem:quotient</title>
+<g id="a_g&#45;lem:quotient"><a href="#lem:quotient" xlink:title="Perturbing on a quotient">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M1080.69,-104C1080.69,-104 927.58,-104 927.58,-104 921.58,-104 915.58,-98 915.58,-92 915.58,-92 915.58,-80 915.58,-80 915.58,-74 921.58,-68 927.58,-68 927.58,-68 1080.69,-68 1080.69,-68 1086.69,-68 1092.69,-74 1092.69,-80 1092.69,-80 1092.69,-92 1092.69,-92 1092.69,-98 1086.69,-104 1080.69,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="1004.14" y="-81.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Perturbation on a quotient</text>
+</a>
+</g>
+</g>
+<!-- lem:geometry&#45;&gt;lem:quotient -->
+<g id="edge37" class="edge">
+<title>lem:geometry&#45;&gt;lem:quotient</title>
+<path fill="none" stroke="#8595aa" d="M1071.48,-135.31C1060.25,-127.26 1046.85,-117.64 1034.96,-109.11"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="1029.53,-105.22 1037.05,-106.74 1031.38,-106.55 1035.22,-109.3 1035.22,-109.3 1035.22,-109.3 1031.38,-106.55 1033.38,-111.86 1029.53,-105.22"/>
+</g>
+<!-- lem:action -->
+<g id="g&#45;lem:action" class="node">
+<title>lem:action</title>
+<g id="a_g&#45;lem:action"><a href="#lem:action" xlink:title="The field space and the bounded action">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M372.38,-444C372.38,-444 297.89,-444 297.89,-444 291.89,-444 285.89,-438 285.89,-432 285.89,-432 285.89,-420 285.89,-420 285.89,-414 291.89,-408 297.89,-408 297.89,-408 372.38,-408 372.38,-408 378.38,-408 384.38,-414 384.38,-420 384.38,-420 384.38,-432 384.38,-432 384.38,-438 378.38,-444 372.38,-444"/>
+<text xml:space="preserve" text-anchor="middle" x="335.14" y="-421.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Hölder action</text>
+</a>
+</g>
+</g>
+<!-- lem:extension -->
+<g id="g&#45;lem:extension" class="node">
+<title>lem:extension</title>
+<g id="a_g&#45;lem:extension"><a href="#lem:extension" xlink:title="Extending the values of a two&#45;jet">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M397.88,-376C397.88,-376 344.39,-376 344.39,-376 338.39,-376 332.39,-370 332.39,-364 332.39,-364 332.39,-352 332.39,-352 332.39,-346 338.39,-340 344.39,-340 344.39,-340 397.88,-340 397.88,-340 403.88,-340 409.88,-346 409.88,-352 409.88,-352 409.88,-364 409.88,-364 409.88,-370 403.88,-376 397.88,-376"/>
+<text xml:space="preserve" text-anchor="middle" x="371.14" y="-353.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Extension</text>
+</a>
+</g>
+</g>
+<!-- lem:action&#45;&gt;lem:extension -->
+<g id="edge21" class="edge">
+<title>lem:action&#45;&gt;lem:extension</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M344.78,-407.31C348.8,-399.95 353.53,-391.27 357.87,-383.32"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="361.13,-377.35 360.54,-385 360.03,-379.35 357.78,-383.49 357.78,-383.49 357.78,-383.49 360.03,-379.35 355.01,-381.99 361.13,-377.35"/>
+</g>
+<!-- lem:analysis -->
+<g id="g&#45;lem:analysis" class="node">
+<title>lem:analysis</title>
+<g id="a_g&#45;lem:analysis"><a href="#lem:analysis" xlink:title="The five analytic inputs">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M255.66,-240C255.66,-240 144.61,-240 144.61,-240 138.61,-240 132.61,-234 132.61,-228 132.61,-228 132.61,-216 132.61,-216 132.61,-210 138.61,-204 144.61,-204 144.61,-204 255.66,-204 255.66,-204 261.66,-204 267.66,-210 267.66,-216 267.66,-216 267.66,-228 267.66,-228 267.66,-234 261.66,-240 255.66,-240"/>
+<text xml:space="preserve" text-anchor="middle" x="200.14" y="-217.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Five analytic inputs</text>
+</a>
+</g>
+</g>
+<!-- lem:extension&#45;&gt;lem:analysis -->
+<g id="edge22" class="edge">
+<title>lem:extension&#45;&gt;lem:analysis</title>
+<path fill="none" stroke="#8595aa" d="M331.86,-352.7C300.49,-347.29 257.41,-335.15 230.14,-308 214.19,-292.13 206.69,-267.29 203.19,-248.55"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="202.07,-241.88 206.33,-248.27 202.45,-244.13 203.22,-248.79 203.22,-248.79 203.22,-248.79 202.45,-244.13 200.12,-249.31 202.07,-241.88"/>
+</g>
+<!-- lem:correction -->
+<g id="g&#45;lem:correction" class="node">
+<title>lem:correction</title>
+<g id="a_g&#45;lem:correction"><a href="#lem:correction" xlink:title="Two approximation estimates">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M471.05,-308C471.05,-308 345.22,-308 345.22,-308 339.22,-308 333.22,-302 333.22,-296 333.22,-296 333.22,-284 333.22,-284 333.22,-278 339.22,-272 345.22,-272 345.22,-272 471.05,-272 471.05,-272 477.05,-272 483.05,-278 483.05,-284 483.05,-284 483.05,-296 483.05,-296 483.05,-302 477.05,-308 471.05,-308"/>
+<text xml:space="preserve" text-anchor="middle" x="408.14" y="-285.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Polynomial correction</text>
+</a>
+</g>
+</g>
+<!-- lem:extension&#45;&gt;lem:correction -->
+<g id="edge23" class="edge">
+<title>lem:extension&#45;&gt;lem:correction</title>
+<path fill="none" stroke="#8595aa" d="M381.05,-339.31C385.18,-331.95 390.04,-323.27 394.5,-315.32"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="397.85,-309.34 397.18,-316.99 396.74,-311.33 394.43,-315.45 394.43,-315.45 394.43,-315.45 396.74,-311.33 391.68,-313.91 397.85,-309.34"/>
+</g>
+<!-- prop:rational -->
+<g id="g&#45;prop:rational" class="node">
+<title>prop:rational</title>
+<g id="a_g&#45;prop:rational"><a href="#prop:rational" xlink:title="Proposition 6.1">
+<path fill="#183e72" stroke="#112d53" stroke-width="1.4" d="M497.83,-172C497.83,-172 412.44,-172 412.44,-172 406.44,-172 400.44,-166 400.44,-160 400.44,-160 400.44,-148 400.44,-148 400.44,-142 406.44,-136 412.44,-136 412.44,-136 497.83,-136 497.83,-136 503.83,-136 509.83,-142 509.83,-148 509.83,-148 509.83,-160 509.83,-160 509.83,-166 503.83,-172 497.83,-172"/>
+<text xml:space="preserve" text-anchor="middle" x="455.14" y="-149.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">Proposition 6.1</text>
+</a>
+</g>
+</g>
+<!-- lem:analysis&#45;&gt;prop:rational -->
+<g id="edge24" class="edge">
+<title>lem:analysis&#45;&gt;prop:rational</title>
+<path fill="none" stroke="#8595aa" d="M268.14,-203.4C306.57,-193.45 354.29,-181.1 391.91,-171.36"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="398.6,-169.63 392.61,-174.44 396.39,-170.21 391.82,-171.39 391.82,-171.39 391.82,-171.39 396.39,-170.21 391.03,-168.34 398.6,-169.63"/>
+</g>
+<!-- lem:pair -->
+<g id="g&#45;lem:pair" class="node">
+<title>lem:pair</title>
+<g id="a_g&#45;lem:pair"><a href="#lem:pair" xlink:title="An exact equation near the original pair">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M421.49,-240C421.49,-240 340.78,-240 340.78,-240 334.78,-240 328.78,-234 328.78,-228 328.78,-228 328.78,-216 328.78,-216 328.78,-210 334.78,-204 340.78,-204 340.78,-204 421.49,-204 421.49,-204 427.49,-204 433.49,-210 433.49,-216 433.49,-216 433.49,-228 433.49,-228 433.49,-234 427.49,-240 421.49,-240"/>
+<text xml:space="preserve" text-anchor="middle" x="381.14" y="-217.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Corrected pair</text>
+</a>
+</g>
+</g>
+<!-- lem:correction&#45;&gt;lem:pair -->
+<g id="edge25" class="edge">
+<title>lem:correction&#45;&gt;lem:pair</title>
+<path fill="none" stroke="#8595aa" d="M400.9,-271.31C397.95,-264.1 394.48,-255.62 391.28,-247.81"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="388.67,-241.41 394.23,-246.69 389.53,-243.52 391.32,-247.89 391.32,-247.89 391.32,-247.89 389.53,-243.52 388.4,-249.08 388.67,-241.41"/>
+</g>
+<!-- prop:rational&#45;&gt;lem:quotient -->
+<g id="edge27" class="edge">
+<title>prop:rational&#45;&gt;lem:quotient</title>
+<path fill="none" stroke="#8595aa" d="M510.37,-148.24C594.34,-140.73 759.28,-124.93 907.08,-104.12"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="913.79,-103.17 907.3,-107.27 911.53,-103.49 906.86,-104.15 906.86,-104.15 906.86,-104.15 911.53,-103.49 906.42,-101.03 913.79,-103.17"/>
+</g>
+<!-- lem:pair&#45;&gt;prop:rational -->
+<g id="edge26" class="edge">
+<title>lem:pair&#45;&gt;prop:rational</title>
+<path fill="none" stroke="#8595aa" d="M400.97,-203.31C409.75,-195.48 420.18,-186.17 429.54,-177.83"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="434.6,-173.32 431.47,-180.33 432.89,-174.84 429.37,-177.98 429.37,-177.98 429.37,-177.98 432.89,-174.84 427.28,-175.63 434.6,-173.32"/>
+</g>
+<!-- lem:quotient&#45;&gt;thm:joint -->
+<g id="edge38" class="edge">
+<title>lem:quotient&#45;&gt;thm:joint</title>
+<path fill="none" stroke="#8595aa" d="M982.16,-67.31C972.34,-59.41 960.65,-50 950.2,-41.59"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="944.84,-37.27 952.26,-39.21 946.61,-38.7 950.29,-41.66 950.29,-41.66 950.29,-41.66 946.61,-38.7 948.31,-44.11 944.84,-37.27"/>
+</g>
+<!-- lem:frozen -->
+<g id="g&#45;lem:frozen" class="node">
+<title>lem:frozen</title>
+<g id="a_g&#45;lem:frozen"><a href="#lem:frozen" xlink:title="A bound uniform in the shift">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M176.32,-580C176.32,-580 83.95,-580 83.95,-580 77.95,-580 71.95,-574 71.95,-568 71.95,-568 71.95,-556 71.95,-556 71.95,-550 77.95,-544 83.95,-544 83.95,-544 176.32,-544 176.32,-544 182.32,-544 188.32,-550 188.32,-556 188.32,-556 188.32,-568 188.32,-568 188.32,-574 182.32,-580 176.32,-580"/>
+<text xml:space="preserve" text-anchor="middle" x="130.14" y="-557.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Frozen estimate</text>
+</a>
+</g>
+</g>
+<!-- lem:interior -->
+<g id="g&#45;lem:interior" class="node">
+<title>lem:interior</title>
+<g id="a_g&#45;lem:interior"><a href="#lem:interior" xlink:title="Uniform interior estimate">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M116.32,-512C116.32,-512 23.95,-512 23.95,-512 17.95,-512 11.95,-506 11.95,-500 11.95,-500 11.95,-488 11.95,-488 11.95,-482 17.95,-476 23.95,-476 23.95,-476 116.32,-476 116.32,-476 122.32,-476 128.32,-482 128.32,-488 128.32,-488 128.32,-500 128.32,-500 128.32,-506 122.32,-512 116.32,-512"/>
+<text xml:space="preserve" text-anchor="middle" x="70.14" y="-489.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Interior estimate</text>
+</a>
+</g>
+</g>
+<!-- lem:frozen&#45;&gt;lem:interior -->
+<g id="edge28" class="edge">
+<title>lem:frozen&#45;&gt;lem:interior</title>
+<path fill="none" stroke="#8595aa" d="M114.06,-543.31C107.09,-535.65 98.83,-526.56 91.36,-518.35"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="86.66,-513.18 93.7,-516.24 88.2,-514.87 91.37,-518.36 91.37,-518.36 91.37,-518.36 88.2,-514.87 89.04,-520.48 86.66,-513.18"/>
+</g>
+<!-- lem:localinverse -->
+<g id="g&#45;lem:localinverse" class="node">
+<title>lem:localinverse</title>
+<g id="a_g&#45;lem:localinverse"><a href="#lem:localinverse" xlink:title="Local solution of the principal equation">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M228.38,-512C228.38,-512 153.89,-512 153.89,-512 147.89,-512 141.89,-506 141.89,-500 141.89,-500 141.89,-488 141.89,-488 141.89,-482 147.89,-476 153.89,-476 153.89,-476 228.38,-476 228.38,-476 234.38,-476 240.38,-482 240.38,-488 240.38,-488 240.38,-500 240.38,-500 240.38,-506 234.38,-512 228.38,-512"/>
+<text xml:space="preserve" text-anchor="middle" x="191.14" y="-489.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Local inverse</text>
+</a>
+</g>
+</g>
+<!-- lem:frozen&#45;&gt;lem:localinverse -->
+<g id="edge29" class="edge">
+<title>lem:frozen&#45;&gt;lem:localinverse</title>
+<path fill="none" stroke="#8595aa" d="M146.48,-543.31C153.71,-535.5 162.3,-526.2 170,-517.87"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="174.34,-513.17 171.9,-520.45 172.79,-514.85 169.59,-518.31 169.59,-518.31 169.59,-518.31 172.79,-514.85 167.27,-516.18 174.34,-513.17"/>
+</g>
+<!-- lem:quotients -->
+<g id="g&#45;lem:quotients" class="node">
+<title>lem:quotients</title>
+<g id="a_g&#45;lem:quotients"><a href="#lem:quotients" xlink:title="A family of linear equations">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M128.27,-444C128.27,-444 12,-444 12,-444 6,-444 0,-438 0,-432 0,-432 0,-420 0,-420 0,-414 6,-408 12,-408 12,-408 128.27,-408 128.27,-408 134.27,-408 140.27,-414 140.27,-420 140.27,-420 140.27,-432 140.27,-432 140.27,-438 134.27,-444 128.27,-444"/>
+<text xml:space="preserve" text-anchor="middle" x="70.14" y="-421.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Difference quotients</text>
+</a>
+</g>
+</g>
+<!-- lem:interior&#45;&gt;lem:quotients -->
+<g id="edge30" class="edge">
+<title>lem:interior&#45;&gt;lem:quotients</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M70.14,-475.31C70.14,-468.25 70.14,-459.98 70.14,-452.3"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="70.14,-445.5 73.29,-452.5 70.14,-447.78 70.14,-452.5 70.14,-452.5 70.14,-452.5 70.14,-447.78 66.99,-452.5 70.14,-445.5"/>
+</g>
+<!-- lem:shifted -->
+<g id="g&#45;lem:shifted" class="node">
+<title>lem:shifted</title>
+<g id="a_g&#45;lem:shifted"><a href="#lem:shifted" xlink:title="One shift for all data">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M259.73,-444C259.73,-444 166.54,-444 166.54,-444 160.54,-444 154.54,-438 154.54,-432 154.54,-432 154.54,-420 154.54,-420 154.54,-414 160.54,-408 166.54,-408 166.54,-408 259.73,-408 259.73,-408 265.73,-408 271.73,-414 271.73,-420 271.73,-420 271.73,-432 271.73,-432 271.73,-438 265.73,-444 259.73,-444"/>
+<text xml:space="preserve" text-anchor="middle" x="213.14" y="-421.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Shifted equation</text>
+</a>
+</g>
+</g>
+<!-- lem:localinverse&#45;&gt;lem:shifted -->
+<g id="edge31" class="edge">
+<title>lem:localinverse&#45;&gt;lem:shifted</title>
+<path fill="none" stroke="#8595aa" d="M197.03,-475.31C199.44,-468.1 202.26,-459.62 204.87,-451.81"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="206.99,-445.43 207.77,-453.07 206.27,-447.6 204.78,-452.08 204.78,-452.08 204.78,-452.08 206.27,-447.6 201.79,-451.08 206.99,-445.43"/>
+</g>
+<!-- lem:firstgain -->
+<g id="g&#45;lem:firstgain" class="node">
+<title>lem:firstgain</title>
+<g id="a_g&#45;lem:firstgain"><a href="#lem:firstgain" xlink:title="The first derivative gain">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M129.82,-376C129.82,-376 16.45,-376 16.45,-376 10.45,-376 4.45,-370 4.45,-364 4.45,-364 4.45,-352 4.45,-352 4.45,-346 10.45,-340 16.45,-340 16.45,-340 129.82,-340 129.82,-340 135.82,-340 141.82,-346 141.82,-352 141.82,-352 141.82,-364 141.82,-364 141.82,-370 135.82,-376 129.82,-376"/>
+<text xml:space="preserve" text-anchor="middle" x="73.14" y="-353.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">First derivative gain</text>
+</a>
+</g>
+</g>
+<!-- lem:quotients&#45;&gt;lem:firstgain -->
+<g id="edge32" class="edge">
+<title>lem:quotients&#45;&gt;lem:firstgain</title>
+<path fill="none" stroke="#8595aa" d="M70.94,-407.31C71.26,-400.25 71.64,-391.98 71.99,-384.3"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="72.29,-377.5 75.12,-384.63 72.19,-379.78 71.98,-384.49 71.98,-384.49 71.98,-384.49 72.19,-379.78 68.83,-384.35 72.29,-377.5"/>
+</g>
+<!-- lem:path -->
+<g id="g&#45;lem:path" class="node">
+<title>lem:path</title>
+<g id="a_g&#45;lem:path"><a href="#lem:path" xlink:title="Schauder estimate along the path">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M254.67,-376C254.67,-376 171.6,-376 171.6,-376 165.6,-376 159.6,-370 159.6,-364 159.6,-364 159.6,-352 159.6,-352 159.6,-346 165.6,-340 171.6,-340 171.6,-340 254.67,-340 254.67,-340 260.67,-340 266.67,-346 266.67,-352 266.67,-352 266.67,-364 266.67,-364 266.67,-370 260.67,-376 254.67,-376"/>
+<text xml:space="preserve" text-anchor="middle" x="213.14" y="-353.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Schauder path</text>
+</a>
+</g>
+</g>
+<!-- lem:shifted&#45;&gt;lem:path -->
+<g id="edge33" class="edge">
+<title>lem:shifted&#45;&gt;lem:path</title>
+<path fill="none" stroke="#8595aa" d="M213.14,-407.31C213.14,-400.25 213.14,-391.98 213.14,-384.3"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="213.14,-377.5 216.29,-384.5 213.14,-379.78 213.14,-384.5 213.14,-384.5 213.14,-384.5 213.14,-379.78 209.99,-384.5 213.14,-377.5"/>
+</g>
+<!-- lem:bootstrap -->
+<g id="g&#45;lem:bootstrap" class="node">
+<title>lem:bootstrap</title>
+<g id="a_g&#45;lem:bootstrap"><a href="#lem:bootstrap" xlink:title="Smooth bootstrap">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M130.05,-308C130.05,-308 60.23,-308 60.23,-308 54.23,-308 48.23,-302 48.23,-296 48.23,-296 48.23,-284 48.23,-284 48.23,-278 54.23,-272 60.23,-272 60.23,-272 130.05,-272 130.05,-272 136.05,-272 142.05,-278 142.05,-284 142.05,-284 142.05,-296 142.05,-296 142.05,-302 136.05,-308 130.05,-308"/>
+<text xml:space="preserve" text-anchor="middle" x="95.14" y="-285.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Smoothness</text>
+</a>
+</g>
+</g>
+<!-- lem:firstgain&#45;&gt;lem:bootstrap -->
+<g id="edge34" class="edge">
+<title>lem:firstgain&#45;&gt;lem:bootstrap</title>
+<path fill="none" stroke="#8595aa" d="M79.03,-339.31C81.44,-332.1 84.26,-323.62 86.87,-315.81"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="88.99,-309.43 89.77,-317.07 88.27,-311.6 86.78,-316.08 86.78,-316.08 86.78,-316.08 88.27,-311.6 83.79,-315.08 88.99,-309.43"/>
+</g>
+<!-- lem:path&#45;&gt;lem:analysis -->
+<g id="edge45" class="edge">
+<title>lem:path&#45;&gt;lem:analysis</title>
+<path fill="none" stroke="#8595aa" d="M209.31,-339.4C207.44,-330.1 205.34,-318.48 204.14,-308 201.85,-288.07 200.86,-265.37 200.44,-248.45"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="200.3,-241.86 203.6,-248.79 200.35,-244.14 200.45,-248.85 200.45,-248.85 200.45,-248.85 200.35,-244.14 197.3,-248.92 200.3,-241.86"/>
+</g>
+<!-- lem:invertible -->
+<g id="g&#45;lem:invertible" class="node">
+<title>lem:invertible</title>
+<g id="a_g&#45;lem:invertible"><a href="#lem:invertible" xlink:title="Invertibility at the linearization">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M307.2,-308C307.2,-308 249.07,-308 249.07,-308 243.07,-308 237.07,-302 237.07,-296 237.07,-296 237.07,-284 237.07,-284 237.07,-278 243.07,-272 249.07,-272 249.07,-272 307.2,-272 307.2,-272 313.2,-272 319.2,-278 319.2,-284 319.2,-284 319.2,-296 319.2,-296 319.2,-302 313.2,-308 307.2,-308"/>
+<text xml:space="preserve" text-anchor="middle" x="278.14" y="-285.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Invertibility</text>
+</a>
+</g>
+</g>
+<!-- lem:path&#45;&gt;lem:invertible -->
+<g id="edge46" class="edge">
+<title>lem:path&#45;&gt;lem:invertible</title>
+<path fill="none" stroke="#8595aa" d="M230.55,-339.31C238.25,-331.5 247.4,-322.2 255.61,-313.87"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="260.26,-309.15 257.6,-316.34 258.66,-310.77 255.35,-314.13 255.35,-314.13 255.35,-314.13 258.66,-310.77 253.11,-311.92 260.26,-309.15"/>
+</g>
+<!-- lem:bootstrap&#45;&gt;lem:analysis -->
+<g id="edge35" class="edge">
+<title>lem:bootstrap&#45;&gt;lem:analysis</title>
+<path fill="none" stroke="#8595aa" d="M123.27,-271.31C136.21,-263.18 151.67,-253.46 165.33,-244.88"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="171.25,-241.16 167,-247.55 169.32,-242.37 165.33,-244.88 165.33,-244.88 165.33,-244.88 169.32,-242.37 163.65,-242.21 171.25,-241.16"/>
+</g>
+<!-- prop:operator -->
+<g id="g&#45;prop:operator" class="node">
+<title>prop:operator</title>
+<g id="a_g&#45;prop:operator"><a href="#prop:operator" xlink:title="Proposition 2.1">
+<path fill="#183e72" stroke="#112d53" stroke-width="1.4" d="M700.83,-308C700.83,-308 615.44,-308 615.44,-308 609.44,-308 603.44,-302 603.44,-296 603.44,-296 603.44,-284 603.44,-284 603.44,-278 609.44,-272 615.44,-272 615.44,-272 700.83,-272 700.83,-272 706.83,-272 712.83,-278 712.83,-284 712.83,-284 712.83,-296 712.83,-296 712.83,-302 706.83,-308 700.83,-308"/>
+<text xml:space="preserve" text-anchor="middle" x="658.14" y="-285.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="white">Proposition 2.1</text>
+</a>
+</g>
+</g>
+<!-- prop:operator&#45;&gt;thm:log -->
+<g id="edge39" class="edge">
+<title>prop:operator&#45;&gt;thm:log</title>
+<path fill="none" stroke="#8595aa" d="M686.27,-271.31C699.21,-263.18 714.67,-253.46 728.33,-244.88"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="734.25,-241.16 730,-247.55 732.32,-242.37 728.33,-244.88 728.33,-244.88 728.33,-244.88 732.32,-242.37 726.65,-242.21 734.25,-241.16"/>
+</g>
+<!-- prop:operator&#45;&gt;thm:periodic -->
+<g id="edge41" class="edge">
+<title>prop:operator&#45;&gt;thm:periodic</title>
+<path fill="none" stroke="#8595aa" d="M664.15,-271.51C671.59,-252.33 686.06,-221.9 708.14,-204 711.91,-200.94 758.44,-185.57 797.97,-172.84"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="804.61,-170.71 798.91,-175.85 802.44,-171.41 797.94,-172.85 797.94,-172.85 797.94,-172.85 802.44,-171.41 796.98,-169.85 804.61,-170.71"/>
+</g>
+<!-- prop:operator&#45;&gt;prop:rational -->
+<g id="edge40" class="edge">
+<title>prop:operator&#45;&gt;prop:rational</title>
+<path fill="none" stroke="#8595aa" d="M603.12,-281.34C554.31,-273.39 488.03,-259.4 470.14,-240 455.59,-224.24 452.62,-199.55 452.83,-180.82"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="453.07,-173.92 455.97,-181.02 452.99,-176.2 452.83,-180.91 452.83,-180.91 452.83,-180.91 452.99,-176.2 449.68,-180.8 453.07,-173.92"/>
+</g>
+<!-- def:rational -->
+<g id="g&#45;def:rational" class="node">
+<title>def:rational</title>
+<g id="a_g&#45;def:rational"><a href="#def:rational" xlink:title="Rationality without real poles">
+<path fill="#fff8e6" stroke="#84a9b8" stroke-width="1.4" d="M546.82,-240C546.82,-240 489.45,-240 489.45,-240 483.45,-240 477.45,-234 477.45,-228 477.45,-228 477.45,-216 477.45,-216 477.45,-210 483.45,-204 489.45,-204 489.45,-204 546.82,-204 546.82,-204 552.82,-204 558.82,-210 558.82,-216 558.82,-216 558.82,-228 558.82,-228 558.82,-234 552.82,-240 546.82,-240"/>
+<text xml:space="preserve" text-anchor="middle" x="518.14" y="-217.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Rationality</text>
+</a>
+</g>
+</g>
+<!-- def:rational&#45;&gt;prop:rational -->
+<g id="edge42" class="edge">
+<title>def:rational&#45;&gt;prop:rational</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M501.25,-203.31C493.79,-195.5 484.92,-186.2 476.96,-177.87"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="472.47,-173.16 479.58,-176.05 474.05,-174.81 477.3,-178.22 477.3,-178.22 477.3,-178.22 474.05,-174.81 475.02,-180.4 472.47,-173.16"/>
+</g>
+<!-- lem:projective -->
+<g id="g&#45;lem:projective" class="node">
+<title>lem:projective</title>
+<g id="a_g&#45;lem:projective"><a href="#lem:projective" xlink:title="Lines through the origin">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M1213.49,-308C1213.49,-308 1118.78,-308 1118.78,-308 1112.78,-308 1106.78,-302 1106.78,-296 1106.78,-296 1106.78,-284 1106.78,-284 1106.78,-278 1112.78,-272 1118.78,-272 1118.78,-272 1213.49,-272 1213.49,-272 1219.49,-272 1225.49,-278 1225.49,-284 1225.49,-284 1225.49,-296 1225.49,-296 1225.49,-302 1219.49,-308 1213.49,-308"/>
+<text xml:space="preserve" text-anchor="middle" x="1166.14" y="-285.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Projective space</text>
+</a>
+</g>
+</g>
+<!-- lem:projective&#45;&gt;lem:cylinder -->
+<g id="edge43" class="edge">
+<title>lem:projective&#45;&gt;lem:cylinder</title>
+<path fill="none" stroke="#8595aa" d="M1166.14,-271.31C1166.14,-264.25 1166.14,-255.98 1166.14,-248.3"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="1166.14,-241.5 1169.29,-248.5 1166.14,-243.78 1166.14,-248.5 1166.14,-248.5 1166.14,-248.5 1166.14,-243.78 1162.99,-248.5 1166.14,-241.5"/>
+</g>
+<!-- def:criterion -->
+<g id="g&#45;def:criterion" class="node">
+<title>def:criterion</title>
+<g id="a_g&#45;def:criterion"><a href="#def:criterion" xlink:title="Support criterion">
+<path fill="#fff8e6" stroke="#84a9b8" stroke-width="1.4" d="M614.59,-376C614.59,-376 569.68,-376 569.68,-376 563.68,-376 557.68,-370 557.68,-364 557.68,-364 557.68,-352 557.68,-352 557.68,-346 563.68,-340 569.68,-340 569.68,-340 614.59,-340 614.59,-340 620.59,-340 626.59,-346 626.59,-352 626.59,-352 626.59,-364 626.59,-364 626.59,-370 620.59,-376 614.59,-376"/>
+<text xml:space="preserve" text-anchor="middle" x="592.14" y="-353.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Criterion</text>
+</a>
+</g>
+</g>
+<!-- def:criterion&#45;&gt;prop:operator -->
+<g id="edge44" class="edge">
+<title>def:criterion&#45;&gt;prop:operator</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M609.82,-339.31C617.64,-331.5 626.93,-322.2 635.27,-313.87"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="639.99,-309.14 637.27,-316.32 638.38,-310.75 635.05,-314.09 635.05,-314.09 635.05,-314.09 638.38,-310.75 632.82,-311.86 639.99,-309.14"/>
+</g>
+<!-- lem:invertible&#45;&gt;lem:pair -->
+<g id="edge47" class="edge">
+<title>lem:invertible&#45;&gt;lem:pair</title>
+<path fill="none" stroke="#8595aa" d="M305.74,-271.31C318.42,-263.18 333.6,-253.46 346.99,-244.88"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="352.79,-241.16 348.59,-247.59 350.87,-242.4 346.89,-244.94 346.89,-244.94 346.89,-244.94 350.87,-242.4 345.19,-242.29 352.79,-241.16"/>
+</g>
+<!-- lem:sphere -->
+<g id="g&#45;lem:sphere" class="node">
+<title>lem:sphere</title>
+<g id="a_g&#45;lem:sphere"><a href="#lem:sphere" xlink:title="Differentiating evaluation">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M501.94,-444C501.94,-444 410.33,-444 410.33,-444 404.33,-444 398.33,-438 398.33,-432 398.33,-432 398.33,-420 398.33,-420 398.33,-414 404.33,-408 410.33,-408 410.33,-408 501.94,-408 501.94,-408 507.94,-408 513.94,-414 513.94,-420 513.94,-420 513.94,-432 513.94,-432 513.94,-438 507.94,-444 501.94,-444"/>
+<text xml:space="preserve" text-anchor="middle" x="456.14" y="-421.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Sphere calculus</text>
+</a>
+</g>
+</g>
+<!-- lem:sphere&#45;&gt;lem:extension -->
+<g id="edge48" class="edge">
+<title>lem:sphere&#45;&gt;lem:extension</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M433.36,-407.31C423.08,-399.33 410.83,-389.82 399.92,-381.35"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="394.64,-377.25 402.11,-379.06 396.45,-378.65 400.17,-381.55 400.17,-381.55 400.17,-381.55 396.45,-378.65 398.24,-384.04 394.64,-377.25"/>
+</g>
+<!-- lem:puncture -->
+<g id="g&#45;lem:puncture" class="node">
+<title>lem:puncture</title>
+<g id="a_g&#45;lem:puncture"><a href="#lem:puncture" xlink:title="Removing a puncture">
+<path fill="#ebf4f7" stroke="#84a9b8" stroke-width="1.4" d="M787.15,-308C787.15,-308 739.12,-308 739.12,-308 733.12,-308 727.12,-302 727.12,-296 727.12,-296 727.12,-284 727.12,-284 727.12,-278 733.12,-272 739.12,-272 739.12,-272 787.15,-272 787.15,-272 793.15,-272 799.15,-278 799.15,-284 799.15,-284 799.15,-296 799.15,-296 799.15,-302 793.15,-308 787.15,-308"/>
+<text xml:space="preserve" text-anchor="middle" x="763.14" y="-285.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Puncture</text>
+</a>
+</g>
+</g>
+<!-- lem:puncture&#45;&gt;thm:log -->
+<g id="edge49" class="edge">
+<title>lem:puncture&#45;&gt;thm:log</title>
+<path fill="none" stroke="#8595aa" d="M763.14,-271.31C763.14,-264.25 763.14,-255.98 763.14,-248.3"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="763.14,-241.5 766.29,-248.5 763.14,-243.78 763.14,-248.5 763.14,-248.5 763.14,-248.5 763.14,-243.78 759.99,-248.5 763.14,-241.5"/>
+</g>
+<!-- lem:puncture&#45;&gt;thm:periodic -->
+<g id="edge50" class="edge">
+<title>lem:puncture&#45;&gt;thm:periodic</title>
+<path fill="none" stroke="#8595aa" d="M787.29,-271.43C797.81,-262.86 809.64,-251.85 818.14,-240 831.25,-221.7 840.81,-197.89 846.77,-180.12"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="848.88,-173.59 849.73,-181.22 848.18,-175.76 846.73,-180.25 846.73,-180.25 846.73,-180.25 848.18,-175.76 843.73,-179.28 848.88,-173.59"/>
+</g>
+<!-- def:jets -->
+<g id="g&#45;def:jets" class="node">
+<title>def:jets</title>
+<g id="a_g&#45;def:jets"><a href="#def:jets" xlink:title="An affine action on two&#45;jets">
+<path fill="#fff8e6" stroke="#84a9b8" stroke-width="1.4" d="M310.2,-512C310.2,-512 266.07,-512 266.07,-512 260.07,-512 254.07,-506 254.07,-500 254.07,-500 254.07,-488 254.07,-488 254.07,-482 260.07,-476 266.07,-476 266.07,-476 310.2,-476 310.2,-476 316.2,-476 322.2,-482 322.2,-488 322.2,-488 322.2,-500 322.2,-500 322.2,-506 316.2,-512 310.2,-512"/>
+<text xml:space="preserve" text-anchor="middle" x="288.14" y="-489.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Two&#45;jets</text>
+</a>
+</g>
+</g>
+<!-- def:jets&#45;&gt;lem:action -->
+<g id="edge51" class="edge">
+<title>def:jets&#45;&gt;lem:action</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M300.73,-475.31C306.08,-467.8 312.41,-458.92 318.16,-450.83"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="322.12,-445.27 320.63,-452.8 320.8,-447.13 318.06,-450.97 318.06,-450.97 318.06,-450.97 320.8,-447.13 315.5,-449.15 322.12,-445.27"/>
+</g>
+<!-- def:jets&#45;&gt;lem:quotients -->
+<g id="edge52" class="edge">
+<title>def:jets&#45;&gt;lem:quotients</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M253.8,-478.41C251.56,-477.56 249.32,-476.75 247.14,-476 215.31,-465.04 179.64,-454.79 148.7,-446.53"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="142.12,-444.78 149.7,-443.53 144.33,-445.37 148.89,-446.58 148.89,-446.58 148.89,-446.58 144.33,-445.37 148.08,-449.62 142.12,-444.78"/>
+</g>
+<!-- def:jets&#45;&gt;lem:shifted -->
+<g id="edge53" class="edge">
+<title>def:jets&#45;&gt;lem:shifted</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M268.04,-475.31C259.14,-467.48 248.56,-458.17 239.08,-449.83"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="233.94,-445.31 241.28,-447.57 235.66,-446.82 239.2,-449.94 239.2,-449.94 239.2,-449.94 235.66,-446.82 237.12,-452.3 233.94,-445.31"/>
+</g>
+<!-- def:elliptic -->
+<g id="g&#45;def:elliptic" class="node">
+<title>def:elliptic</title>
+<g id="a_g&#45;def:elliptic"><a href="#def:elliptic" xlink:title="Uniform ellipticity">
+<path fill="#fff8e6" stroke="#84a9b8" stroke-width="1.4" d="M699.36,-376C699.36,-376 652.91,-376 652.91,-376 646.91,-376 640.91,-370 640.91,-364 640.91,-364 640.91,-352 640.91,-352 640.91,-346 646.91,-340 652.91,-340 652.91,-340 699.36,-340 699.36,-340 705.36,-340 711.36,-346 711.36,-352 711.36,-352 711.36,-364 711.36,-364 711.36,-370 705.36,-376 699.36,-376"/>
+<text xml:space="preserve" text-anchor="middle" x="676.14" y="-353.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Ellipticity</text>
+</a>
+</g>
+</g>
+<!-- def:elliptic&#45;&gt;prop:operator -->
+<g id="edge54" class="edge">
+<title>def:elliptic&#45;&gt;prop:operator</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M671.31,-339.31C669.34,-332.1 667.03,-323.62 664.9,-315.81"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="663.17,-309.45 668.05,-315.38 663.77,-311.66 665.01,-316.21 665.01,-316.21 665.01,-316.21 663.77,-311.66 661.97,-317.04 663.17,-309.45"/>
+</g>
+<!-- def:elliptic&#45;&gt;lem:puncture -->
+<g id="edge55" class="edge">
+<title>def:elliptic&#45;&gt;lem:puncture</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M699.45,-339.31C709.97,-331.33 722.51,-321.82 733.67,-313.35"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="739.09,-309.24 735.41,-315.98 737.27,-310.62 733.51,-313.47 733.51,-313.47 733.51,-313.47 737.27,-310.62 731.61,-310.96 739.09,-309.24"/>
+</g>
+<!-- def:projective&#45;distance -->
+<g id="g&#45;def:projective&#45;distance" class="node">
+<title>def:projective&#45;distance</title>
+<g id="a_g&#45;def:projective&#45;distance"><a href="#def:projective-distance" xlink:title="Projective distance">
+<path fill="#fff8e6" stroke="#84a9b8" stroke-width="1.4" d="M1241.2,-376C1241.2,-376 1169.07,-376 1169.07,-376 1163.07,-376 1157.07,-370 1157.07,-364 1157.07,-364 1157.07,-352 1157.07,-352 1157.07,-346 1163.07,-340 1169.07,-340 1169.07,-340 1241.2,-340 1241.2,-340 1247.2,-340 1253.2,-346 1253.2,-352 1253.2,-352 1253.2,-364 1253.2,-364 1253.2,-370 1247.2,-376 1241.2,-376"/>
+<text xml:space="preserve" text-anchor="middle" x="1205.14" y="-353.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Chord metric</text>
+</a>
+</g>
+</g>
+<!-- def:projective&#45;distance&#45;&gt;prop:cone -->
+<g id="edge56" class="edge">
+<title>def:projective&#45;distance&#45;&gt;prop:cone</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M1156.58,-341.89C1154.4,-341.24 1152.25,-340.61 1150.14,-340 1111.04,-328.67 1066.95,-316.72 1032.08,-307.45"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="1025.51,-305.71 1033.08,-304.46 1027.71,-306.3 1032.27,-307.51 1032.27,-307.51 1032.27,-307.51 1027.71,-306.3 1031.46,-310.55 1025.51,-305.71"/>
+</g>
+<!-- def:projective&#45;distance&#45;&gt;lem:projective -->
+<g id="edge57" class="edge">
+<title>def:projective&#45;distance&#45;&gt;lem:projective</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M1194.68,-339.31C1190.33,-331.95 1185.2,-323.27 1180.51,-315.32"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="1176.97,-309.33 1183.24,-313.75 1178.13,-311.29 1180.53,-315.35 1180.53,-315.35 1180.53,-315.35 1178.13,-311.29 1177.81,-316.96 1176.97,-309.33"/>
+</g>
+<!-- def:viscosity -->
+<g id="g&#45;def:viscosity" class="node">
+<title>def:viscosity</title>
+<g id="a_g&#45;def:viscosity"><a href="#def:viscosity" xlink:title="Viscosity solution">
+<path fill="#fff8e6" stroke="#84a9b8" stroke-width="1.4" d="M784.63,-376C784.63,-376 737.64,-376 737.64,-376 731.64,-376 725.64,-370 725.64,-364 725.64,-364 725.64,-352 725.64,-352 725.64,-346 731.64,-340 737.64,-340 737.64,-340 784.63,-340 784.63,-340 790.63,-340 796.63,-346 796.63,-352 796.63,-352 796.63,-364 796.63,-364 796.63,-370 790.63,-376 784.63,-376"/>
+<text xml:space="preserve" text-anchor="middle" x="761.14" y="-353.8" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#193858">Viscosity</text>
+</a>
+</g>
+</g>
+<!-- def:viscosity&#45;&gt;lem:puncture -->
+<g id="edge58" class="edge">
+<title>def:viscosity&#45;&gt;lem:puncture</title>
+<path fill="none" stroke="#8595aa" stroke-dasharray="5,2" d="M761.67,-339.31C761.89,-332.25 762.14,-323.98 762.37,-316.3"/>
+<polygon fill="#8595aa" stroke="#8595aa" points="762.57,-309.5 765.51,-316.59 762.51,-311.78 762.36,-316.49 762.36,-316.49 762.36,-316.49 762.51,-311.78 759.21,-316.4 762.57,-309.5"/>
+</g>
+</g>
+</svg>
+</div></div>
+<footer><i>Singular solutions for fully nonlinear elliptic PDE: four dimensions suffice</i> by Seunghyun Kim.<br>Lean 4 formalization by Aelson Sobral.</footer>
+</aside><section><article id="thm:log"><div class="kicker">3.1 &nbsp; / &nbsp; log_solution</div><h2>Theorem 1.1</h2><div class="statement">
+<p>    For every \(0{\lt}a{\lt}a_0\) there exists a smooth uniformly elliptic \(F\) with \(F(0)=0\) for which \(u_a\) solves \(F(D^2u_a)=0\) on \(\mathbb R^4\) in the viscosity sense. The solution is real analytic away from zero and continuously differentiable everywhere. On every compact set \(Du_a\) is Hölder continuous for every exponent \(0{\lt}\alpha {\lt}1\). It fails to be Lipschitz on \(B_1\). </p>
+</div><h3>Proof</h3>
+<p> Use the translation space \(\mathbb R\mathcal B\). For comparison with zero, pair \(x\) with \(Tx=i(\xi +\eta ,\xi -\eta )/\sqrt2\). This orthogonal transformation preserves the cone, sends \(u_a\) to \(-u_a\) by composition and gives \(x\perp Tx\). Applying the cone estimate in both orders gives strict support bounds for both signs of \(H_a([x])\). The construction of Proposition 2.1 on the compact Hessian image now gives an operator vanishing on every radial translate. </p>
+<p>The formula for \(u_a\) is analytic off zero and gives \(Du_a(0)=0\) by quadratic growth times \(1+|\log r|\). The puncture lemma applies. For \(r=\max \{ |x|,|y|\} {\gt}0\), scaling the pair by \(1/r\) bounds the gradient difference by \(C_a(1+|\log r|)|x-y|\). Since \(|x-y|\leq 2r\) and \(r^{1-\alpha }(1+|\log r|)\) stays bounded on bounded ranges, this gives all the asserted exponents. Along \(\omega _+=(1,i)/\sqrt2\), \(Du_a(r\omega _+)[\omega _+]/r\) contains the unbounded term \(2a\log r\). </p>
+<h3>Uses</h3><div class="links"><a href="#def:profile">Log profile</a><a href="#def:viscosity">Viscosity</a><a href="#def:elliptic">Ellipticity</a><a href="#prop:cone">Proposition 3.1</a><a href="#prop:operator">Proposition 2.1</a><a href="#lem:puncture">Puncture</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Log/Proof.lean">log_solution</a></div></article><article id="rem:power"><div class="kicker">3.2 &nbsp; / &nbsp; power_solution</div><h2>Remark 4.3</h2><div class="statement">
+<p>    For each \(0{\lt}a{\lt}a_0\) there are \(0{\lt}\delta _0{\lt}1\) and \(0{\lt}l\leq L\) such that for every \(0{\lt}\delta {\lt}\delta _0\) a smooth \(F_\delta \) with \(F_\delta (0)=0\) and ellipticity constants \(l,L\) makes \(w_\delta \) a viscosity solution of \(F_\delta (D^2w_\delta )=0\) in \(B_1\). The function is \(C^1\) there and its gradient has one Hölder bound of exponent \(1-\delta \) on the whole ball. For every \(\beta {\gt}1-\delta \), \(C\geq 0\) and \(r{\gt}0\) there is \(0{\lt}|x|{\lt}\min \{ r,1\} \) with </p>
+<div class="displaymath" id="a0000000074">
+  \[  |Dw_\delta (x)-Dw_\delta (0)|{\gt}C|x|^\beta .  \]
+</div>
+</div><h3>Proof</h3>
+<p> Keep \(g\) and \(\pi \) from the construction in Theorem 1.1. On the sphere \(J_\delta =D^2w_\delta =K_\delta -(a/\delta )\mathcal B\), where \(K_\delta \) extends smoothly to \(K_0=H_a\) by a divided difference of the exponential. Put </p>
+<div class="displaymath" id="a0000000075">
+  \[  L_\delta (M)=-\frac{\delta (\mathcal B:M)}{a|\mathcal B|^2}, \qquad s=L_\delta (J_\delta ),\qquad X=\pi J_\delta /s .  \]
+</div>
+<p> Then \(s\to 1\) uniformly. Local inverses and smooth gluing extend the interpolation error divided by \(\delta \) to a compactly supported \(e\) vanishing at spatial zero. Thus \(g_\delta =g+\delta e(\delta ,\cdot )\) satisfies \(g_\delta (X)=-\mathrm{tr}(J_\delta )/(4s)\). </p>
+<p>Choose a smooth positive Lipschitz cutoff \(\chi \) equal to the identity above \(1/2\). For \(t=\chi (L_\delta (M))\) use \(F_\delta (M)=\mathrm{tr}(M)/4+t g_\delta (\pi M/t)\). On a radius \(0{\lt}r{\lt}1\) the Hessian is \(r^{-\delta }J_\delta \) and \(t=r^{-\delta }s\), so the equation holds. The constant tail of \(g\) bounds the change in the scaled term as \(t\) varies. Finite increments then give ellipticity uniformly in \(\delta \). </p>
+<p>On \(\omega _\pm =(1,\pm i)/\sqrt2\) the values have opposite signs for small \(\delta \). Dividing by \(r^2\) along these rays excludes both kinds of contact at zero. The gradient scales by \(r^{1-\delta }\). Rescaling pairs to the unit ball gives the upper bound, and a ray with nonzero derivative gives sharpness. </p>
+<h3>Uses</h3><div class="links"><a href="#def:power">Power profile</a><a href="#def:viscosity">Viscosity</a><a href="#def:elliptic">Ellipticity</a><a href="#prop:cone">Proposition 3.1</a><a href="#thm:log">Theorem 1.1</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Power/Proof.lean">power_solution</a></div></article><article id="lem:threshold"><div class="kicker">3.3 &nbsp; / &nbsp; common_power_estimates</div><h2>The four simultaneous conclusions</h2><div class="statement">
+<p>   There exist \(a_0\in (0,1)\) and \(c{\gt}0\) such that for every \(0{\lt}a{\lt}a_0\) Proposition 3.1 with constant \(c\), Theorem 1.1, Lemma 5.1 and Remark 4.3 hold simultaneously, in this order. </p>
+</div><h3>Proof</h3>
+<p> Take the witnesses from the cone estimate. For each admissible \(a\), pass the estimate at \(a\) first to the logarithmic construction and to the periodic estimate. These form the first three clauses. The power construction takes the same estimate as its hypothesis, so it supplies the fourth clause with the original \(a_0,c\). The frequency cutoff in Lemma 5.1 and the power cutoff and ellipticity constants in Remark 4.3 are chosen after \(a\). In particular the latter constants are uniform in \(\delta \) in the stated interval. </p>
+<h3>Uses</h3><div class="links"><a href="#prop:cone">Proposition 3.1</a><a href="#thm:log">Theorem 1.1</a><a href="#lem:periodic">Lemma 5.1</a><a href="#rem:power">Remark 4.3</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Power/Threshold.lean">common_power_estimates</a></div></article><article id="thm:periodic"><div class="kicker">3.4 &nbsp; / &nbsp; exists_lipschitz_gradient</div><h2>Theorem 1.2</h2><div class="statement">
+<p>    Some smooth uniformly elliptic \(F\) with \(F(0)=0\) admits an entire viscosity solution \(v\) of \(F(D^2v)=0\) that is smooth away from zero. Its gradient is globally Lipschitz and fails to be Fréchet differentiable at zero. </p>
+</div><h3>Proof</h3>
+<p> Choose \(a\) in the common range and \(\epsilon \) sufficiently small. The leading quadratic has Hessian eigenvalues \(\pm 2a/\epsilon \), so both signs persist after adding the bounded regular part. Lemma 5.1 supplies the pair estimate for the operator construction with translation space \(\{ 0\} \). The resulting equation holds off zero. </p>
+<p>The bound \(|v_\epsilon (x)|\leq C|x|^2\) gives differentiability at zero, so the puncture lemma applies. Dilating the arguments of a gradient difference rotates the normalized pair and rescales the difference by the dilation factor. A uniform estimate with one point on the sphere and one in the closed ball therefore yields a global Lipschitz bound. </p>
+<p>On \(\omega =(1,0)\) the quotient \(v_\epsilon (r\omega )/r^2\) repeats under \(r\mapsto e^{-2\pi /\epsilon }r\) but takes distinct values at \(1\) and \(e^{-\pi /\epsilon }\). It cannot have the limit that differentiability of the gradient at zero would imply. </p>
+<h3>Uses</h3><div class="links"><a href="#def:viscosity">Viscosity</a><a href="#def:elliptic">Ellipticity</a><a href="#lem:periodic">Lemma 5.1</a><a href="#prop:operator">Proposition 2.1</a><a href="#lem:puncture">Puncture</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/ExistsLipschitzGradient.lean">exists_lipschitz_gradient</a></div></article><article id="thm:joint"><div class="kicker">3.5 &nbsp; / &nbsp; common_threshold_revised</div><h2>Theorem 1.3</h2><div class="statement">
+<p>    There are \(0{\lt}a_0{\lt}1\) and \(c{\gt}0\) such that for every \(0{\lt}a{\lt}a_0\) the conclusions of Proposition 3.1 with this \(c\), Theorem 1.1, Lemma 5.1 and Remark 4.3 hold together with the following angular conclusion. </p>
+<p>There are a smooth even \(h:S^3\to \mathbb R\) and a uniformly elliptic rational \(F\) without real poles, \(F(0)=0\), for which </p>
+<div class="displaymath" id="a0000000079">
+  \[  u(0)=0,\qquad u(x)=|x|^2 h(x/|x|)+aB(x)\log |x|\quad (x\ne 0)  \]
+</div>
+<p> solves \(F(D^2u)=0\) on \(\mathbb R^4\) in the viscosity sense. The same \(u\) has locally \(\alpha \)-Hölder gradient for every \(0{\lt}\alpha {\lt}1\), and its gradient fails to be Lipschitz on every ball \(B_\rho (0)\), \(\rho {\gt}0\). </p>
+<p>Independently, there are a smooth uniformly elliptic rational \(G\) without real poles, \(G(0)=0\), and a viscosity solution \(v\) of \(G(D^2v)=0\) on \(\mathbb R^4\) that is smooth off zero. Its derivative is globally Lipschitz and is not Fréchet differentiable at zero. </p>
+</div><h3>Proof</h3>
+<p> Retain the common threshold and constant of the four simultaneous conclusions. For each admissible \(a\), descend the angular part of \(u_a\) to projective space. With \(W=\mathbb R D^2B\) the cone estimate gives the difference bound, and the two strict signs against zero complete the criterion. Perturb on this quotient and lift back. The change of Hessian along any ray lies in \(W\), so all radii solve the equation. The change in the solution is homogeneous of degree two with smooth angular factor. Its gradient is globally Lipschitz by boundedness of its Hessian off zero and continuity at zero. This preserves every local Hölder bound. Along a ray with \(DB\ne 0\) the logarithmic term makes the gradient difference quotient unbounded on every ball about zero. </p>
+<p>For the independent conclusion take \(a=a_0/2\) and choose \(\epsilon \) small enough for both the periodic estimate and the strict signs. On the phase quotient use \(W=\{ 0\} \). The Hessian difference bound and strict signs give the criterion. The original angular factors at direction \((1,0)\in \mathbb C^2\) and phases \(0,\pi \) differ by \(2a/\epsilon \). A uniform perturbation of at most \(a/(2\epsilon )\) preserves a strict gap. The lifted field gives a solution of the form \(r^2 f(\epsilon \log r,[x])\) off zero. Smoothness on the compact quotient bounds the Hessian and yields a globally Lipschitz gradient after extension at zero. Along the chosen direction two sequences of radii tending to zero retain different values of \(v(x)/r^2\). Differentiability of the derivative at zero would force a single quadratic limit. In both applications the puncture argument extends the viscosity equation to the origin. </p>
+<h3>Uses</h3><div class="links"><a href="#def:elliptic">Ellipticity</a><a href="#def:viscosity">Viscosity</a><a href="#def:rational">Rationality</a><a href="#def:profile">Log profile</a><a href="#lem:threshold">Shared threshold</a><a href="#lem:quotient">Perturbation on a quotient</a><a href="#lem:puncture">Puncture</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/CommonThresholdRevised.lean">common_threshold_revised</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/Regularity.lean">revised_joint_proof</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/Angular.lean">angular_relative</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/AngularRegularity.lean">angular_regularity</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/Periodic.lean">periodic_relative</a></div></article><article id="def:elliptic"><div class="kicker">1.1 &nbsp; / &nbsp; elliptic</div><h2>Uniform ellipticity</h2><p> At smooth points a solution prescribes zeros of its equation at the Hessians it attains. Ellipticity limits which matrices can simultaneously be zeros. We first describe a quantitative separation condition that suffices. Then we look for separation in the Hessians of two limiting profiles. </p><div class="statement">
+<p>   Write \(\mathrm{Sym}\) for the real symmetric \(4\times 4\) matrices, with \(A:M=\mathrm{tr}(AM)\). A function \(F:\mathrm{Sym}\to \mathbb R\) is uniformly elliptic if some constants \(0{\lt}\lambda \leq \Lambda \) work for every \(M\) and every positive semidefinite \(N\) in </p>
+<div class="displaymath" id="a0000000004">
+  \[  \lambda \, \mathrm{tr}(N)\leq F(M+N)-F(M)\leq \Lambda \, \mathrm{tr}(N).  \]
+</div>
+</div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/Elliptic.lean">elliptic</a></div></article><article id="def:criterion"><div class="kicker">1.2 &nbsp; / &nbsp; criterion</div><h2>Support criterion</h2><div class="statement">
+<p>   For a trace-free subspace \(W\subset \mathrm{Sym}\) let \(\pi \) project orthogonally onto \(E=(\mathbb R I+W)^\perp \). Put </p>
+<div class="displaymath" id="a0000000005">
+  \[  \mathcal L_W(M)= \max \{ A:M\mid A\geq 0,\  \mathrm{tr}(A)=1,\  A\perp W\} .  \]
+</div>
+<p> A family \(H:X\to \mathrm{Sym}\) on a metric space satisfies the criterion if, for some \(b{\gt}0\) and all \(p,q\in X\), </p>
+<div class="displaymath" id="a0000000006">
+  \[  \mathcal L_W(H(p)-H(q))\geq b\, d(p,q), \qquad \mathcal L_W(H(p)){\gt}0,\qquad \mathcal L_W(-H(p)){\gt}0 .  \]
+</div>
+<p> The maxima are attained. The admissible matrices form a compact set containing \(I/4\). </p>
+</div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/Criterion.lean">criterion</a></div></article><article id="def:viscosity"><div class="kicker">1.3 &nbsp; / &nbsp; viscosity</div><h2>Viscosity solution</h2><div class="statement">
+<p>   On \(\mathbb R^4\) or the open unit ball \(B_1\), require \(u\) to be continuous. At every point \(x\) of the domain take any test \(\varphi \) of class \(C^2\) at \(x\) with \(\varphi (x)=u(x)\). Local contact from above requires \(F(D^2\varphi (x))\geq 0\) and contact from below requires \(F(D^2\varphi (x))\leq 0\). All ball tests are interior tests. </p>
+</div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/Viscosity.lean">viscosity</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/ViscosityBall.lean">viscosity_ball</a></div></article><article id="def:profile"><div class="kicker">1.4 &nbsp; / &nbsp; logProfile</div><h2>Logarithmic profile</h2><div class="statement">
+<p>   Use complex coordinates \(x=(\xi ,\eta )\in \mathbb C^2\) and real derivatives. Put \(r=|x|\), \(B(x)=2\Im (\overline{\xi }\eta )\) and \(\mathcal C=\{ v:B(v)=0\} \). Off the origin define </p>
+<div class="displaymath" id="a0000000007">
+  \[  h=(y_1,y_2)=\frac{1}{r^2} (|\xi |^2-|\eta |^2,2\Re (\overline{\xi }\eta )),\qquad z=B(x)/r^2 .  \]
+</div>
+<p> Here \(|h|^2+z^2=1\). Write \(P=P(h)=y_1^2-y_2^2\) and \(G=P^2+4z^2\). For \(0{\lt}a{\lt}1\) put </p>
+<div class="displaymath" id="a0000000008">
+  \[  \Phi _a=r^2\left(\frac{P}{4}+ \frac{(P-2z)G}{32}\frac{\log (a+G)}{\log a}\right),\qquad u_a(x)=\Phi _a(x)+aB(x)\log r .  \]
+</div>
+<p> Set \(u_a(0)=0\). The base profile off zero is \(u_0=r^2P/4\). </p>
+</div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/LogProfile.lean">logProfile</a></div></article><article id="def:projective-distance"><div class="kicker">1.5 &nbsp; / &nbsp; projectiveDist</div><h2>Projective distance</h2><div class="statement">
+<p>   Write \([x]\) for the class of a unit vector \(x\) under the identification \(x\sim -x\). On \(\mathbb {RP}^3\) use the shorter chord </p>
+<div class="displaymath" id="a0000000009">
+  \[  d([x],[y])=\min \{ |x-y|,|x+y|\} .  \]
+</div>
+</div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/ProjectiveDist.lean">projectiveDist</a></div></article><article id="def:model"><div class="kicker">1.6 &nbsp; / &nbsp; rescaled</div><h2>Transverse rescaling</h2><div class="statement">
+<p>    In coordinates centered on a circle where \(G=0\), let \(\widetilde u_a\) use \(2y_1y_2\) in place of \(P\) throughout the logarithmic profile, including in \(G\). For \(\sqrt a\leq \rho \leq 1\) put </p>
+<div class="displaymath" id="a0000000010">
+  \[  V_{a,\rho }(\xi ,\eta )= \frac{\widetilde u_a(\xi ,\rho \eta )-\rho \Re (\overline{\xi }\eta )}{\rho ^3}.  \]
+</div>
+<p> On \(\xi \ne 0\) set \(w=\eta /\xi \). With \(\beta =-2(1-\ell )+2i\ell \) define </p>
+<div class="displaymath" id="a0000000011">
+  \[  W_{A,\ell }(\xi ,\eta )=|\eta |^2\Re (\beta w)+AB(\xi ,\eta )\log |\xi | .  \]
+</div>
+</div><h3>Uses</h3><div class="links"><a href="#def:profile">Log profile</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/Rescaled.lean">rescaled</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/Model.lean">model</a></div></article><article id="def:power"><div class="kicker">1.7 &nbsp; / &nbsp; powerProfile</div><h2>Power profile</h2><div class="statement">
+<p>    Fix \(0{\lt}a{\lt}1\). For \(0{\lt}\delta {\lt}1\) put \(w_\delta (0)=0\) and, for \(x\ne 0\), put </p>
+<div class="displaymath" id="a0000000012">
+  \[  w_\delta (x)=|x|^{-\delta }\left(\Phi _a(x)-\frac a\delta B(x)\right).  \]
+</div>
+</div><h3>Uses</h3><div class="links"><a href="#def:profile">Log profile</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/PowerProfile.lean">powerProfile</a></div></article><article id="def:phase"><div class="kicker">1.8 &nbsp; / &nbsp; periodic_formula</div><h2>Phase and rotation</h2><div class="statement">
+<p>    Write \(s(\tau ,\sigma )\) for the shortest distance modulo \(2\pi \). Put \(Y_1(\xi ,\eta )=|\xi |^2-|\eta |^2\). For \(b=\cos (\tau /2)\) and \(k=i\sin (\tau /2)\) use \(O_\tau (\xi ,\eta )=(b\xi -k\eta ,b\eta -k\xi )\). For \(0{\lt}a{\lt}1\) and \(\epsilon {\gt}0\) let \(v_\epsilon (0)=0\) and set </p>
+<div class="displaymath" id="a0000000013">
+  \[  v_\epsilon (x)=\frac a\epsilon Y_1(O_\tau x)+\Phi _a(O_\tau x), \qquad \tau =\epsilon \log |x|,\qquad x\ne 0 .  \]
+</div>
+</div><h3>Uses</h3><div class="links"><a href="#def:profile">Log profile</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/Rotate.lean">rotate</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/PhaseDist.lean">phaseDist</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/PeriodicFormula.lean">periodic_formula</a></div></article><article id="def:jets"><div class="kicker">1.9 &nbsp; / &nbsp; coefficients</div><h2>An affine action on two-jets</h2><div class="statement">
+<p>   Take a compact smooth metric manifold \(X\) without boundary, of arbitrary finite dimension \(n\) and in any universe. In each chart assume the metric and the Euclidean coordinate distance are locally bi-Lipschitz equivalent. For each real \(C^2\) field \(h\), suppose \(H[h]\) is given in each chart, with \(f\) the coordinate expression of \(h\), by </p>
+<div class="displaymath" id="a0000000014">
+  \[  H[h]= b+c f+\sum _i d_i\partial _i f+\sum _{i,j} a_{ij}\partial _{ij}f .  \]
+</div>
+<p> The matrix coefficients are smooth and independent of \(h\). Put \(M=H[h_0]\). The symbol condition for \(F\) at \(M\) requires differentiability of \(F\) at each \(M(y)\) and, on each compact patch of each chart, constants \(0{\lt}l\le L\) such that </p>
+<div class="displaymath" id="a0000000015">
+  \[  l|\zeta |^2\le DF(M(y))\left[\sum _{i,j}\zeta _i\zeta _j a_{ij}(y)\right] \le L|\zeta |^2  \]
+</div>
+<p> for all \(y\) in the patch and \(\zeta \in \mathbb R^n\). A patch bound \(\delta \) on a scalar field requires \(C^2\) regularity at each patch point. Its derivatives of orders zero, one and two must have norm at most \(\delta \) there, and the second derivative must have \(\alpha \)-Hölder seminorm at most \(\delta \). </p>
+</div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/Field2.lean">Field2</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/Coefficients.lean">coefficients</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/SymbolBounds.lean">symbol_bounds</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/HolderPatch.lean">holder_patch</a></div></article><article id="def:rational"><div class="kicker">1.10 &nbsp; / &nbsp; rational_no_poles</div><h2>Rationality without real poles</h2><div class="statement">
+<p>   An operator has the form \(P(M)/Q(M)\) with real polynomials in the matrix entries and \(Q(M)\ne 0\) for <em>every</em> real symmetric matrix \(M\). In particular, the denominator must stay nonzero away from the Hessians of the solution too. </p>
+</div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/RationalNoPoles.lean">rational_no_poles</a></div></article><article id="prop:operator"><div class="kicker">2.1 &nbsp; / &nbsp; exists_operator</div><h2>Proposition 2.1</h2><div class="statement">
+<p>    Let \(X\) be a compact smooth manifold without boundary of any finite dimension. Assume its metric is locally bi-Lipschitz equivalent in each chart to the Euclidean metric. For a trace-free subspace \(W\), suppose \(H\) is smooth and satisfies the support criterion. Then \(j=\pi \circ H\) is a smooth embedding with injective differential everywhere and \(0\notin j(X)\). There is a smooth uniformly elliptic \(F\) of the form </p>
+<div class="displaymath" id="a0000000017">
+  \[  F(M)=\tfrac 14\mathrm{tr}(M)+g(\pi M)  \]
+</div>
+<p> where \(g\) is constant outside a ball in \(E\), \(F(0)=0\) and \(F(H(p)+Z)=0\) for every \(p\in X\) and \(Z\in W\). </p>
+</div><h3>Proof</h3>
+<p>For \(D=H(p)-H(q)\), apply the criterion to \(D\) and \(-D\). In \(\mathcal L_W(D)=\mathrm{tr}(D)/4+\mathcal L_W(\pi D)\) the trace terms cancel upon addition. As \(\mathcal L_W(V)\leq |V|\), this gives \(|j(p)-j(q)|\geq b\, d(p,q)\). Compactness gives the embedding and the chart estimates give injectivity on tangent vectors. The strict signs exclude \(j(p)=0\). </p>
+<p>Prescribe \(g(j(p))=-\mathrm{tr}(H(p))/4\) and \(g(0)=0\). The separation bound, the Lipschitz bound on \(H\) and compactness give a strict margin in the one-sided estimate </p>
+<div class="displaymath" id="a0000000018">
+  \[  g(Y)-g(Z)\leq k\, \mathcal L_W(Y-Z),\qquad 0{\lt}k{\lt}1.  \]
+</div>
+<p> The formal proof extends the tangent functionals under this bound and uses local inverses to realize the prescribed values and derivatives. Gluing gives a smooth extension near the compact data. A capped envelope extends it globally, and a cutoff blends in its mollification away from the data. The margin allows a slightly larger \(k\) still below one. Applying the resulting estimate to both orders of \(\pi (M+N),\pi M\) gives \(\lambda =(1-k)/4\) and \(\Lambda =\lambda +k\). </p>
+<h3>Uses</h3><div class="links"><a href="#def:elliptic">Ellipticity</a><a href="#def:criterion">Criterion</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/ExistsOperator.lean">exists_operator</a></div></article><article id="lem:disk"><div class="kicker">2.2 &nbsp; / &nbsp; disk_inequalities</div><h2>Lemma 3.2</h2><div class="statement">
+<p>    Set \(J=\mathrm{diag}(1,-1)\) and \(b(h)=Jh+P(h)h/2\). For distinct points \(h,k\) of the closed unit disk, </p>
+<div class="displaymath" id="a0000000020">
+  \[  |P(h)-P(k)|{\lt}|b(h)-b(k)|.  \]
+</div>
+<p> At every \(h\) in that disk with \(|h|{\lt}1\) or \(P(h)\ne 0\), \(|DP(h)[d]|{\lt}|Db(h)[d]|\) for every nonzero \(d\in \mathbb R^2\). </p>
+</div><h3>Proof</h3>
+<p>Use orthonormal coordinates in which \(J\) interchanges the axes. Take \((u,v)\) to be the midpoint and \(d=(s,t)\) the half-difference, or use the base point and direction for a derivative. Writing \(\delta \) for the corresponding operation and \(w=(v,u)\) gives </p>
+<div class="displaymath" id="a0000000021">
+  \[  \delta P=2w\cdot d,\qquad \delta (Jb)=Qd+w\, \delta P .  \]
+</div>
+<p> Here \(Q\) is diagonal with entries \(1-v^2+t^2,1-u^2+s^2\) for a pair, with the \(t^2,s^2\) omitted for a derivative. The hypotheses make \(Q\) positive definite, hence \((Q+2ww^T)d\ne 0\). For \(z_0=Q^{-1}w\) and \(S=w\cdot z_0\), the inequalities \(Q_{ii}+w_i^2\geq 1\) give \(|z_0|^2\leq S+S^2{\lt}(S+1/2)^2\). Apply Cauchy–Schwarz to \(z_0\cdot \delta (Jb)=(S+1/2)\delta P\). </p>
+<h3>Uses</h3><div class="links"><a href="#def:profile">Log profile</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/DiskInequalities.lean">disk_inequalities</a></div></article><article id="prop:base"><div class="kicker">2.3 &nbsp; / &nbsp; base_signs</div><h2>Proposition 3.3</h2><p> On the unit sphere, \(G=0\) singles out four Hopf fibers, the <em>exceptional circles</em>. They lie above the points with \(z=0\) and \(y_1,y_2\) independently equal to \(\pm 1/\sqrt{2}\). </p><div class="statement">
+<p>    Let \(H_0(x)=D^2u_0(x)\) at unit vectors. If \(x\ne \pm y\), the form \(H_0(x)-H_0(y)\) takes both strict signs on \(\mathcal C\) unless \(G(x)=G(y)=0\) and \(h(x)=h(y)\). When \(G(x)\ne 0\), the same sign conclusion holds for \(DH_0(x)[X]\) for every nonzero \(X\perp x\). </p>
+</div><h3>Proof</h3>
+<p> Restrict to the planes \(e^{i\psi }\mathbb R^2\) in the cone. For a difference or tangent derivative, averaging the restrictions at \(\psi \) and \(\psi +\pi /2\) gives eigenvalues \(-\delta P\pm |\delta b|\). Lemma 3.2 forces \(\delta h=0\) if all restrictions have one weak sign. The average then vanishes, so both restrictions vanish. The oscillating part of the original restriction is \(\Re (e^{2i\psi }S(x))\), where \(S=\gamma cc^T\), \(c=(-\eta ,\xi )^T\) and \(|\gamma |^2=G\). Thus \(\delta S=0\). For a pair with both matrices \(S\) zero, equality of \(h\) puts the points on the same circle. Off the exceptional circles the kernel of \(S\) is the line \(\mathbb C x\), and multiplying \(x\) by \(e^{i\theta }\) multiplies \(S\) by \(e^{-2i\theta }\). This determines \(x\) up to sign. Differentiating \(S(x)x=0\) forces a tangent in the kernel to be a phase direction, and differentiating the phase factor forces it to be zero. </p>
+<h3>Uses</h3><div class="links"><a href="#def:profile">Log profile</a><a href="#lem:disk">Lemma 3.2</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/BaseSigns.lean">base_signs</a></div></article><article id="lem:limits"><div class="kicker">2.4 &nbsp; / &nbsp; profile_limits</div><h2>Lemma 4.1</h2><div class="statement">
+<p>    Along every sequence \(a\to 0\) in \((0,1)\), \(u_a\to u_0\) locally in \(C^2\) off zero and locally in \(C^3\) on \(G{\gt}0\). If along the same sequence \(\rho \to 0\) in the allowed range, \(a/\rho ^2\to A\) and \(\log (\rho ^2)/\log a\to \ell \), then \(V_{a,\rho }\to W_{A,\ell }\) locally in \(C^2\) on \(\xi \ne 0\) and locally in \(C^3\) where also \(A+|w|^2{\gt}0\). These limits are uniform on compact sets for the functions and all derivatives through the indicated order. </p>
+</div><h3>Proof</h3>
+<p>For \(y=(s,t)\) put \(C(y)=(s-t)|y|^2\). The function \(C(y)\log (b^2+|y|^2)\) extends by zero at \((b,y)=0\) with two continuous derivatives. Under dilation the cubic factor absorbs the logarithmic growth even after two derivatives. Use \(b=\sqrt a\) for the original family. After rescaling, split off \(\log (\rho ^2)\) and use \(b=\sqrt{a/\rho ^2}\) in the remaining logarithm. At \((\xi ,\rho \eta )\) the pair \((2y_1y_2,2z)/\rho \) tends to \(4(\Re w,\Im w)\), so the cubic term contributes \(2\ell |\eta |^2(\Re w-\Im w)\). Combining it with \(-2|\eta |^2\Re w\) and the radial term gives \(W_{A,\ell }\). Joint continuity of the spatial derivatives gives compact convergence, with higher regularity where the limiting logarithm has positive argument. </p>
+<h3>Uses</h3><div class="links"><a href="#def:model">Rescaling</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/ProfileLimits.lean">profile_limits</a></div></article><article id="prop:model"><div class="kicker">2.5 &nbsp; / &nbsp; model_signs</div><h2>Proposition 4.2</h2><div class="statement">
+<p>    Take \(A,\ell \in [0,1]\) with \(A{\gt}0\) implying \(\ell =1\). Put \(M(\theta ,w)=D^2W_{A,\ell }(e^{i\theta },e^{i\theta }w)\). At distinct parameters in \((\mathbb R/\pi \mathbb Z)\times \mathbb C\), the difference of these Hessians takes both strict signs on \(\mathcal C\) unless \(A=0\) and \(w=w'=0\). Every nonzero real parameter direction on the cover \(\mathbb R\times \mathbb C\) gives a derivative taking both signs there unless \(A=0\) and \(w=0\). </p>
+</div><h3>Proof</h3>
+<p>Average the restrictions of \(M\) to \(e^{i\psi }\mathbb R^2\) and \(e^{i(\psi +\pi /2)}\mathbb R^2\) as before. At the displayed lifts this gives \(4\overline M_{11}+A\overline M_{22}=0\). This is the part of the model equation used in Lean. For a change of one weak sign, the first diagonal entry must therefore have zero average even if \(A=0\). It vanishes at every phase, and semidefiniteness forces the mixed entry to vanish too. Writing \(w=p+iq\), the unchanged first-row coefficients include \(Aq\) and </p>
+<div class="displaymath" id="a0000000025">
+  \[  K_0=e^{-2i\theta }(\beta |w|^2w+iAp),\qquad K_1=-e^{-2i\theta }(2\beta |w|^2+iA).  \]
+</div>
+<p> Since \(|K_1|=2|\beta ||w|^2+A\), away from the exception one recovers \(|w|^2\), then \(e^{-2i\theta }\), then \(w=(e^{2i\theta }K_0-Aq)/(\beta |w|^2+iA)\). This smooth recovery rules out both distinct parameters with equal coefficients and nonzero directions annihilating their derivatives. </p>
+<h3>Uses</h3><div class="links"><a href="#def:model">Rescaling</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/ModelSigns.lean">model_signs</a></div></article><article id="prop:cone"><div class="kicker">2.6 &nbsp; / &nbsp; cone_hessian_estimate</div><h2>Proposition 3.1</h2><p> Evenness makes \(H_a([x])=D^2u_a(x)\) independent of the unit representative. Write \(\mathcal B=D^2B\). Twice differentiating the scaling law gives </p><div class="displaymath" id="a0000000026">
+  \[  D^2u_a(rx)=H_a([x])+a(\log r)\mathcal B,\qquad |x|=1,\quad r{\gt}0.  \]
+</div><p> On a test vector \(v\in \mathcal C\) the radial term disappears because \(\mathcal B[v,v]=2B(v)=0\). Thus, for \(W=\mathbb R\mathcal B\), each unit \(v\in \mathcal C\) supplies an admissible matrix \(vv^T\) in the support maximum. </p><div class="statement">
+<p>    There are \(0{\lt}a_0{\lt}1\) and \(c{\gt}0\) such that, whenever \(0{\lt}a{\lt}a_0\) and \(p,q\in \mathbb {RP}^3\), the following maximum is attained and satisfies </p>
+<div class="displaymath" id="a0000000028">
+  \[  \max _{v\in \mathcal C,\  |v|=1}(H_a(p)-H_a(q))[v,v] \  \geq \  c a^{3/2}d(p,q).  \]
+</div>
+</div><h3>Proof</h3>
+<p> The tests form a nonempty compact set. If the bound fails, choose distinct pairs with their maxima bounded above by \(o(1)a^{3/2}d(p,q)\) as \(a\) tends to zero. Choose signs realizing the shorter chord. At distinct limiting directions pass to the limit in the Hessians. At a common limit away from the exceptional circles divide by the distance first. Local \(C^3\) convergence of the profiles then gives a derivative of the Hessian in a nonzero tangent direction. Proposition 3.3 now rules out every case except two limits on the same exceptional circle. </p>
+<p>Rotate this circle to \(\eta =0\). With \(w_j=\eta _j/\xi _j\), use the scale \(\rho =\max \{ \sqrt a,|w_1|,|w_2|\} \) and replace \(w_j\) by \(w_j/\rho \). The map \((\xi ,\eta )\mapsto (\xi ,\rho \eta )\) preserves the cone and contracts lengths. The quadratic subtraction in \(V_{a,\rho }\) cancels in a Hessian difference. The factor \(\rho ^{-3}\) costs at most \(a^{-3/2}\), and the original distance is bounded by a constant times the rescaled chart distance. Thus the new upper bound is still \(o(1)\) times that distance. </p>
+<p>Take both limits along one ultrafilter, as in Lean. If the limit \(A\) of \(a/\rho ^2\) is positive, the logarithmic ratio tends to \(\ell =1\). For the limiting rescaled coordinates \(w,w'\) one has \(\max \{ \sqrt A,|w|,|w'|\} =1\). This excludes the exceptional pair in Proposition 4.2 and ensures local \(C^3\) convergence if the points coalesce. The model therefore gives a positive test in either case, a contradiction. </p>
+<p>For the remainder of the argument fix these witnesses \(a_0,c\). The logarithmic, power and periodic constructions only need the displayed estimate at the particular \(a\) under consideration. </p><h3>Uses</h3><div class="links"><a href="#def:profile">Log profile</a><a href="#def:projective-distance">Chord metric</a><a href="#prop:base">Proposition 3.3</a><a href="#lem:limits">Lemma 4.1</a><a href="#prop:model">Proposition 4.2</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Estimate/Proof.lean">cone_hessian_estimate</a></div></article><article id="lem:puncture"><div class="kicker">2.7 &nbsp; / &nbsp; viscosity_of_punctured</div><h2>Removing a puncture</h2><div class="statement">
+<p>    Let \(F\) be continuous and uniformly elliptic. Suppose \(u\) is differentiable on \(\mathbb R^4\) and is \(C^2\) with \(F(D^2u)=0\) off the origin. Then \(u\) solves the equation everywhere in the viscosity sense. </p>
+</div><h3>Proof</h3>
+<p>Suppose an upper test at zero gives a strictly negative value. Add \(|x|^4\) to the test. Its Hessian at zero is unchanged, so negativity persists on a small closed ball. A sufficiently small nonzero linear tilt moves the minimum of the penalized test minus \(u\) into the interior and away from zero. Indeed the quartic controls the boundary and the tilt makes the derivative at zero nonzero. At the new contact ellipticity and the classical equation contradict negativity. Apply the same argument to \(-u\) and \(M\mapsto -F(-M)\) for lower tests. </p>
+<h3>Uses</h3><div class="links"><a href="#def:viscosity">Viscosity</a><a href="#def:elliptic">Ellipticity</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Viscosity/Punctured.lean">viscosity_of_punctured</a></div></article><article id="lem:periodic"><div class="kicker">2.8 &nbsp; / &nbsp; periodic_hessian_estimate</div><h2>Lemma 5.1</h2><p> A full turn negates the rotation, which leaves the even profile unchanged. For \(|x|=1\) write \(\widetilde H_\epsilon (\tau ,[x])=D^2v_\epsilon (e^{\tau /\epsilon }x)\). </p><div class="statement">
+<p>    For each \(0{\lt}a{\lt}a_0\) there exist \(\epsilon _0,C{\gt}0\) such that for every \(0{\lt}\epsilon {\lt}\epsilon _0\) the same \(v_\epsilon \) works for all real \(\tau ,\sigma \) and all \(p,q\in \mathbb {RP}^3\). The maximum over all unit vectors is attained and satisfies </p>
+<div class="displaymath" id="a0000000031">
+  \[  \max _{|v|=1} (\widetilde H_\epsilon (\tau ,p)-\widetilde H_\epsilon (\sigma ,q))[v,v] \  \geq \  C\left(\frac{s(\tau ,\sigma )}{\epsilon }+d(p,q)\right).  \]
+</div>
+</div><h3>Proof</h3>
+<p> Separate the leading term \((a/\epsilon )D^2(Y_1\circ O_\tau )\). At \(\epsilon =0\) the regular part is the rotated logarithmic Hessian. Lean uses a uniform Lipschitz bound in phase and direction on bounded lifts, together with a spatial Lipschitz bound tending to zero for the error from this limit. </p>
+<p>Take lifts at distance \(s=s(\tau ,\sigma )\) and write \(d=d(p,q)\). A cone test rotated back from the midpoint cancels the leading difference and gives a lower bound \(A d-Ls\) with \(A{\gt}0\). A second unit test detects the rotation of the leading quadratic and gives \(R s/\epsilon -L(s+d)\) with \(R{\gt}0\). Weight the first bound enough to absorb \(Ld\), then take \(\epsilon \) small enough to absorb the losses in \(s\). The maximum dominates the resulting weighted average. </p>
+<h3>Uses</h3><div class="links"><a href="#def:phase">Rotation</a><a href="#def:projective-distance">Chord metric</a><a href="#prop:cone">Proposition 3.1</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Periodic/Proof.lean">periodic_hessian_estimate</a></div></article><article id="lem:action"><div class="kicker">2.9 &nbsp; / &nbsp; holder_action</div><h2>The field space and the bounded action</h2><p> Approximating \(F\) by a rational function can move its zero set away from the Hessians. To keep the equation exact, Proposition 6.1 allows both the operator and the field to vary. For the next constructions fix \(0{\lt}\alpha {\lt}1\). Write \(Y=C^{0,\alpha }(X)\). When \(H[h_0]\) is smooth and the chart coefficients above are given, the variation \(H[h_0+v]-H[h_0]\) is independent of \(h_0\). </p><div class="statement">
+<p>    For any prescribed finite family of compact chart patches there is a Banach space \(U\) of compatible \(C^{2,\alpha }\) jets. The norm controls all prescribed patch bounds with constant one. There is a bounded inclusion \(i:U\to Y\). In this realization </p>
+<div class="displaymath" id="a0000000033">
+  \[  H[h_0+v]=M+Av,\qquad A:U\longrightarrow C^{0,\alpha }(X,\mathrm{Sym})  \]
+</div>
+<p> with \(A\) bounded linear and \(M\) in the same target space. </p>
+</div><h3>Proof</h3>
+<p>Enlarge the family to a finite open chart cover with compact closures inside the charts. Take the closed graph of matching values, first derivatives and second derivatives in the product of the chart spaces. Local chart comparisons and compactness transfer the Hölder bounds to the metric of \(X\). Products with smooth coefficients preserve these bounds. To see that the graph of \(A\) is closed, evaluate a convergent pair at a point in any chart. Convergence of jets forces the limit to satisfy the same finite sum. The closed graph theorem gives boundedness. </p>
+<h3>Uses</h3><div class="links"><a href="#def:jets">Two-jets</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/Domain.lean">realize_domain</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/HolderAction.lean">holder_action</a></div></article><article id="lem:sphere"><div class="kicker">2.10 &nbsp; / &nbsp; sphere_calculus</div><h2>Differentiating evaluation</h2><p> Return to \(E=(\mathbb R I+W)^\perp \) and the projection \(\pi \) of the support criterion. In \(E\times \mathbb R\) use the unit sphere \(S\) and put </p><div class="displaymath" id="a0000000034">
+  \[  s(y)=\frac{(2y,|y|^2-1)}{1+|y|^2},\quad o=s(0),\quad z=s\circ \pi ,\quad j=z\circ M .  \]
+</div><p> Here \(s\) denotes inverse stereographic projection. Suppose \(M=H[h_0]\) satisfies the hypotheses of Proposition 2.1. Then \(j\) is an embedding missing \(o\). For a smooth \(F(N)=\mathrm{tr}(N)/4+g(\pi N)\) vanishing at zero with \(g\) constant outside a ball, \(g\) is smooth by restriction to \(E\). Constancy at infinity makes \(g\circ s^{-1}\) extend smoothly across the missing pole. Write the resulting function as \(q_0\). Thus \(F(N)=\mathrm{tr}(N)/4+q_0(z(N))\) and \(F(0)=0\) gives \(q_0(o)=0\). </p><div class="statement">
+<p>   For the unit sphere of any finite-dimensional real inner product space there is a Banach space \(\mathcal Q\) with evaluations separating its elements. Smooth ambient functions give elements by restriction. Their norm controls the values and all rotation derivatives through order three, with the least common bound as norm. Each derivative in such a word acts by \(f\mapsto (x\mapsto Df(x)[Ax])\) for a skew operator \(A\) of norm at most one. Evaluation extends to a \(C^2\) map from the ambient space into \(\mathcal Q^*\). </p>
+</div><h3>Proof</h3>
+<p>Record a smooth restriction and its iterated derivatives along rotations in an array of continuous functions. Take the closure in the uniform array norm. Integration along rotation curves relates successive entries even in the limit, so the values determine the array. Use a radial cutoff and radial projection to extend evaluation. In local rotation frames the third derivative bound controls the second derivative remainder uniformly on the unit ball of \(\mathcal Q\). This gives continuity in the dual norm. </p>
+<h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/SphereCalculus.lean">sphere_calculus</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Rational/Stereo.lean">stereo</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Rational/Embedding.lean">stereo_base_embedding</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Rational/Extension.lean">stereo_representation</a></div></article><article id="lem:extension"><div class="kicker">2.11 &nbsp; / &nbsp; tubular_extension</div><h2>Extending the values of a two-jet</h2><div class="statement">
+<p>    For a smooth embedding \(j:X\to S\) with injective differential missing \(o\), there is a bounded linear map \(D:U\to C(S)\) with \((Dv)(j(x))=(iv)(x)\) and \((Dv)(o)=0\). Each \(Dv\) has an ambient \(C^2\) representative with rotation bounds through order two at most \(C\| v\| \), for one constant \(C\). </p>
+</div><h3>Proof</h3>
+<p>Near each image point choose a smooth left inverse of \(j\) and compose it with the map sending \(x\) to evaluation at \(x\) in \(U^*\). Glue these dual-valued maps by cutoffs supported away from \(o\), with sum of weights one along \(j(X)\). Apply the result to \(v\). Each scalar function is \(C^2\). Uniform boundedness first makes its rotation derivatives at each point continuous linear functionals of \(v\). Compactness gives pointwise bounds over all sphere points and allowed words. A second application of uniform boundedness gives a common constant. </p>
+<p>The extension controls two derivatives, whereas \(\mathcal Q\) measures three. We will smooth the extension first and estimate the error after restriction to \(X\). This distinction determines the norm in which the polynomial correction must converge. </p><h3>Uses</h3><div class="links"><a href="#lem:action">Hölder action</a><a href="#lem:sphere">Sphere calculus</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/TubularExtension.lean">tubular_extension</a></div></article><article id="lem:frozen"><div class="kicker">2.12 &nbsp; / &nbsp; frozen_schauder</div><h2>A bound uniform in the shift</h2><p> Proposition 6.1 needs an inverse at the original profile and smoothness at the corrected profile. Both arguments begin with the same estimate on \(\mathbb R^n\). The inverse uses decay as a shift grows. Smoothness uses control of second derivatives on a smaller ball as a difference step shrinks. Throughout, \(0{\lt}\alpha {\lt}1\) and \(\| w\| _{0,\alpha }\) denotes the maximum of the supremum norm and the \(\alpha \)-Hölder seminorm on the indicated set. </p><div class="statement">
+<p>   Fix a real array \(A\) with \(\sum _{ij} A_{ij}\xi _i\xi _j{\gt}0\) for \(\xi \ne 0\). There is a constant \(K\) such that for every \(\kappa \ge 1\) and every bounded \(\alpha \)-Hölder datum \(w\) on \(\mathbb R^n\), the equation </p>
+<div class="displaymath" id="a0000000038">
+  \[  A:D^2u-\kappa u=w,\qquad A:D^2u=\sum _{ij} A_{ij}\partial _{ij}u,  \]
+</div>
+<p> has a bounded \(C^2\) solution. Every such solution satisfies </p>
+<div class="displaymath" id="a0000000039">
+  \[  \max \big\{ \kappa \| u\| _\infty ,\sqrt{\kappa }\| Du\| _{0,\alpha }, \| D^2u\| _{0,\alpha }\big\} \le K\| w\| _{0,\alpha }.  \]
+</div>
+</div><h3>Proof</h3>
+<p>For the Laplacian use the heat kernel \(G_t\) and set \(u=-\int _0^\infty e^{-\kappa t}(G_t*w)\, dt\). The heat equation gives the required sign after integration in time. Integrating the kernel and its first derivative gives the factors \(\kappa ^{-1}\) and \(\kappa ^{-1/2}\). Cancellation in the differentiated kernels allows one to subtract the value of \(w\) at the observation point. For the Hessian difference at distance \(d{\gt}0\) the two time ranges then cost, up to a constant times \(\| w\| _{0,\alpha }\), </p>
+<div class="displaymath" id="a0000000040">
+  \[  \int _0^{d^2} t^{(\alpha -2)/2}\, dt + d\int _{d^2}^{\infty }t^{(\alpha -3)/2}\, dt =\left(\frac{2}{\alpha }+\frac{2}{1-\alpha }\right)d^\alpha .  \]
+</div>
+<p> The second integral uses one more spatial derivative. A linear change of variables handles the symmetric part of \(A\), and its skew part annihilates the Hessian. For uniqueness apply the maximum principle to the difference of two bounded solutions, subtracting a small positive multiple of \(|x|^2\) to force a maximum. Let this multiple tend to zero and repeat with the opposite sign. </p>
+<h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/FrozenSchauder.lean">frozen_solvability</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/FrozenSchauder.lean">frozen_schauder</a></div></article><article id="lem:localinverse"><div class="kicker">2.13 &nbsp; / &nbsp; local_principal_inverse</div><h2>Local solution of the principal equation</h2><div class="statement">
+<p>   Let \(A(y)\) act linearly on Hessians, with \(C^1\) dependence near \(x\) and positive principal form at \(x\). There are a neighborhood \(V\) of \(x\) and a constant \(K\) such that for each \(\kappa \ge 1\) there is a map \(R_\kappa \) preserving differences of data. For every bounded \(\alpha \)-Hölder datum \(w\) on \(\mathbb R^n\), \(u=R_\kappa w\) is globally \(C^2\), satisfies the preceding scaled bounds globally, and solves \(A(y):D^2u(y)-\kappa u(y)=w(y)\) on \(V\). </p>
+</div><h3>Proof</h3>
+<p> Extend \(A(x)-A(y)\) from a sufficiently small neighborhood to a field \(P\) of small \(C^{0,\alpha }\) norm. This uses the local Lipschitz bound and \(\alpha {\lt}1\). Write \(S_\kappa \) for the frozen solver at \(x\). Solve \(z=w+P:D^2(S_\kappa z)\) by contraction and set \(u=S_\kappa z\). The uniform Hessian bound lets us choose \(V\) before choosing \(\kappa \). </p>
+<h3>Uses</h3><div class="links"><a href="#lem:frozen">Frozen estimate</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/LocalPrincipal.lean">local_principal_inverse</a></div></article><article id="lem:shifted"><div class="kicker">2.14 &nbsp; / &nbsp; shifted_solvability</div><h2>One shift for all data</h2><p> Now let \(X\) be a compact smooth manifold without boundary with locally bi-Lipschitz charts. Write \(U\) for an isometric realization of the compatible \(C^{2,\alpha }\) two-jet graph on a finite cover by open chart patches whose closures are compact and contained in the chart targets, \(Y=C^{0,\alpha }(X)\) and \(i:U\to Y\) for evaluation of the value coordinate. We identify \(v\in U\) with its scalar field. For the affine differential operator \(h\mapsto H_h\) with smooth coefficients, assume \(h_0\) is \(C^2\), \(F\) and \(H_{h_0}\) are smooth and the linearization has positive lower and finite upper symbol bounds on compact coordinate patches. Write </p><div class="displaymath" id="a0000000042">
+  \[  Lv=DF(H_{h_0})[H_v-H_0],\qquad c=L(1),\qquad Bv=Lv-c\, v .  \]
+</div><p> Here \(H_0\) means the value at the zero field. In coordinates \(B\) contains only first and second derivatives. </p><div class="statement">
+<p>    There exists \(\kappa {\gt}0\) such that for every \(w\in Y\) there is a \(v\in U\) with \(Bv-\kappa i v=w\). </p>
+</div><h3>Proof</h3>
+<p> Localize the datum using a finite smooth partition of unity. Solve each principal equation and multiply its solution by a cutoff equal to one on the support of the partition function. The error comes from differentiating the cutoff and from the drift. Each term involves at most one derivative of the solution. Summing and transporting the estimates across charts gives </p>
+<div class="displaymath" id="a0000000044">
+  \[  (B-\kappa i)Rz=z-Ez,\qquad \| Ez-Ez'\| _Y\le C\kappa ^{-1/2}\| z-z'\| _Y .  \]
+</div>
+<p> The constant is fixed by the patches. Take \(\kappa =(C+1)^2\) and solve \(z=w+Ez\) by contraction. The field \(Rz\) has locally Hölder second derivatives and gives an element of the chosen graph. </p>
+<h3>Uses</h3><div class="links"><a href="#def:jets">Two-jets</a><a href="#lem:localinverse">Local inverse</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/ManifoldShift.lean">shifted_solvability</a></div></article><article id="lem:path"><div class="kicker">2.15 &nbsp; / &nbsp; schauder_path</div><h2>Schauder estimate along the path</h2><div class="statement">
+<p>   Suppose \(L:U\to Y\) is the bounded realization of the linearization. For every \(\mu {\gt}0\) there are a bounded linear \(D:U\to Y\) and a constant \(C\ge 0\) such that \(Dv\) is nonpositive at local maxima of \(v\) and nonnegative at local minima, \(D-\mu i\) is invertible, and </p>
+<div class="displaymath" id="a0000000046">
+  \[  \| v\| _U\le C\big(\| P_t v\| _Y+\| v\| _\infty \big), \qquad P_t=(1-t)D+tL-\mu i,\quad 0\le t\le 1 .  \]
+</div>
+</div><h3>Proof</h3>
+<p> The extremum signs for \(B\) imply that \(A=B-\kappa i\) is injective. Surjectivity and completeness give a bounded inverse. Where the manuscript uses a Laplace–Beltrami operator, the formal proof takes \(D=(\mu /\kappa )B\). Then \(P_0=(\mu /\kappa )A\) and </p>
+<div class="displaymath" id="a0000000047">
+  \[  P_t v=\big((1-t)\mu /\kappa +t\big)Av+t(c+\kappa -\mu )i v .  \]
+</div>
+<p> The first coefficient is bounded away from zero. Multiplication by \(c\) is bounded on \(Y\). Apply the inverse bound and use \(\| iv\| _Y\le \eta \| v\| _U+C_\eta \| v\| _\infty \) with \(\eta {\gt}0\) small enough to absorb the first term uniformly in \(t\). </p>
+<h3>Uses</h3><div class="links"><a href="#lem:shifted">Shifted equation</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/ManifoldShift.lean">schauder_path</a></div></article><article id="lem:invertible"><div class="kicker">2.16 &nbsp; / &nbsp; shift_from_path</div><h2>Invertibility at the linearization</h2><div class="statement">
+<p>   For the bounded realization \(L\) above, there exists \(\mu {\gt}0\) such that \(L-\mu i:U\to Y\) is an isomorphism. </p>
+</div><h3>Proof</h3>
+<p> Choose \(\mu \ge 1\) with \(\mu \ge c(x)+1\) everywhere. The zeroth-order coefficient \(tc-\mu \) is at most \(-1\) all along the path. Testing both extrema gives \(\| v\| _\infty \le \| P_t v\| _Y\), so the path estimate bounds every existing inverse uniformly. Invertibility is open and the uniform bound makes it closed along this path by a Neumann series. Start at \(0\) and conclude at \(1\). </p>
+<h3>Uses</h3><div class="links"><a href="#lem:path">Schauder path</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/Shift.lean">shift_from_path</a></div></article><article id="lem:interior"><div class="kicker">2.17 &nbsp; / &nbsp; linear_interior_estimate</div><h2>Uniform interior estimate</h2><div class="statement">
+<p>   Fix \(B_r(x)\subset \mathbb R^n\) with \(r{\gt}0\), \(\ell {\gt}0\) and \(C\ge 0\). There exist \(0{\lt}\rho \le r\) and \(K\ge 0\) working for all equations \(A(y):D^2q(y)=g(y)\) on this ball with </p>
+<div class="displaymath" id="a0000000050">
+  \[  \sum _{ij} A_{ij}(y)\xi _i\xi _j\ge \ell |\xi |^2,\qquad \| (A,g,q,Dq)\| _{0,\alpha }\le C .  \]
+</div>
+<p> If \(q\) is \(C^2\) with locally \(\alpha \)-Hölder Hessian, then \(\| D^2q\| _{0,\alpha }\le K\) on \(B_\rho (x)\). </p>
+</div><h3>Proof</h3>
+<p> Compactness of the bounded uniformly positive arrays gives finitely many nearby frozen forms with controlled constants. Cut off \(q\) in a small ball and apply the frozen estimate with shift one. The oscillation of \(A\) is small there. The other product term contains \([A]_\alpha \) times the supremum of the cutoff Hessian. Interpolate that supremum between the Hessian seminorm and the gradient bound. The two small multiples of the unknown Hessian bound can now be absorbed. The radius and final bound depend only on the fixed data. </p>
+<h3>Uses</h3><div class="links"><a href="#lem:frozen">Frozen estimate</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/LinearInterior.lean">linear_interior_estimate</a></div></article><article id="lem:quotients"><div class="kicker">2.18 &nbsp; / &nbsp; chart_quotient_estimates</div><h2>A family of linear equations</h2><p> In a chart write </p><div class="displaymath" id="a0000000051">
+  \[  M_f=b+cf+\sum _i d_i\partial _i f+\sum _{ij}a_{ij}\partial _{ij}f  \]
+</div><p> with smooth matrix coefficients. Here \(c\) denotes the matrix multiplying \(f\) in this local expression. Let \(F\) be smooth and suppose \(F(M_f)=0\) on an open set \(V\), with \(f\in C^2(V)\) and \(D^2f\) locally \(\alpha \)-Hölder near \(x\in V\). At this single point assume </p><div class="displaymath" id="a0000000052">
+  \[  DF(M_f(x))\Big[\sum _{ij}a_{ij}(x)\xi _i\xi _j\Big]{\gt}0 \qquad (\xi \ne 0).  \]
+</div><div class="statement">
+<p>    For each direction \(v\) one can choose \(r,\ell {\gt}0\) and \(C\ge 0\) with \(B_{2r}(x)\subset V\) such that for every \(t\ne 0\) with \(|tv|{\lt}r\), </p>
+<div class="displaymath" id="a0000000054">
+  \[  q_t(y)=\frac{f(y+tv)-f(y)}{t}  \]
+</div>
+<p> satisfies the hypotheses of the interior estimate on \(B_r(x)\) with these same constants. </p>
+</div><h3>Proof</h3>
+<p>Put \(z=y+tv\) and average \(DF\) on the matrix segment from \(M_f(y)\) to \(M_f(z)\), obtaining \(T_{y,z}\). The coefficient of \(\partial _{ij}q_t\) is \(T_{y,z}[a_{ij}(z)]\). Positivity at \(x\) persists with a common margin for nearby endpoints by compactness of the unit sphere. In the remaining terms the increments fall on smooth coefficients, \(f\) or \(Df\). Writing each divided difference as a segment integral gives Hölder control in both endpoints, including on the diagonal. This bounds the forcing, \(q_t\) and \(Dq_t\) uniformly in \(t\). </p>
+<h3>Uses</h3><div class="links"><a href="#def:jets">Two-jets</a><a href="#lem:interior">Interior estimate</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/ChartQuotientEstimates.lean">chart_quotient_estimates</a></div></article><article id="lem:firstgain"><div class="kicker">2.19 &nbsp; / &nbsp; directional_gain_of_linear_estimate</div><h2>The first derivative gain</h2><div class="statement">
+<p>   For each \(v\), \(Df[v]\) is \(C^2\) near \(x\) and its Hessian is locally \(\alpha \)-Hölder there. </p>
+</div><h3>Proof</h3>
+<p> On one smaller ball \(Dq_t\) and \(D^2q_t\) have uniform Hölder bounds. Take limits of both along a single ultrafilter tending to zero through nonzero steps. Boundedness in finite dimension gives pointwise limits, and the common modulus gives local uniform convergence. Since \(q_t\) converges pointwise to \(Df[v]\), passing twice to the limit in the derivative identifies both jets. The two-point bound passes to the limit with exponent \(\alpha \) unchanged. </p>
+<h3>Uses</h3><div class="links"><a href="#lem:interior">Interior estimate</a><a href="#lem:quotients">Difference quotients</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/DirectionalGain.lean">directional_gain_of_linear_estimate</a></div></article><article id="lem:bootstrap"><div class="kicker">2.20 &nbsp; / &nbsp; smooth_bootstrap</div><h2>Smooth bootstrap</h2><div class="statement">
+<p>   Under the chart hypotheses, \(f\) is smooth at \(x\). Consequently a solution \(h_*=h_0+v\) on the manifold, with \(h_0\) smooth and \(v\) in the jet domain, is smooth if at every point some chart satisfies the symbol test for the equation at \(h_*\). </p>
+</div><h3>Proof</h3>
+<p> Reconstructing \(Df\) from its directional evaluations gives local \(C^{3,\alpha }\) regularity. The increment identity now gives a linear equation for \(Df[v]\) on the diagonal. If \(f\) is locally \(C^{k+2,\alpha }\), the coefficients and forcing of that equation are locally \(C^{k,\alpha }\). Repeated application of the linear estimate to difference quotients and then to differentiated equations gives \(Df[v]\in C^{k+2,\alpha }\) locally. This advances the induction by one. On the manifold, smooth changes of chart transfer the Hölder Hessian bound from the graph cover to each chart witnessing ellipticity, so the local argument applies at every point. </p>
+<h3>Uses</h3><div class="links"><a href="#lem:firstgain">First derivative gain</a><a href="#lem:interior">Interior estimate</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/CompleteAnalysis.lean">interior_bootstrap</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/CompleteAnalysis.lean">smooth_bootstrap</a></div></article><article id="lem:analysis"><div class="kicker">2.21 &nbsp; / &nbsp; classical_analysis</div><h2>The five analytic inputs</h2><div class="statement">
+<p>   The spherical evaluation construction is available for finite-dimensional real inner product spaces. In any universe, on each compact smooth manifold of positive dimension with the stated metric comparison one has the bounded Hölder action, extension along a smooth spherical embedding avoiding the marked point, the Schauder path and smooth regularity of the corrected field under their respective hypotheses. </p>
+</div><h3>Proof</h3>
+<p> Fix the manifold and its chart comparison. For each realization of the jet domain use the closed graph argument for its affine action and the local left inverses for its extension. Apply shifted solvability to the operator with its zeroth-order term removed. The rescaling in the path estimate works for every requested shift. Interior regularity in the charts then supplies the last conclusion at any elliptic solution. All four statements allow the prescribed jet coordinates to vary. The spherical parameter space is constructed independently of the dimension of the manifold. </p>
+<h3>Uses</h3><div class="links"><a href="#lem:sphere">Sphere calculus</a><a href="#lem:action">Hölder action</a><a href="#lem:extension">Extension</a><a href="#lem:path">Schauder path</a><a href="#lem:bootstrap">Smoothness</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/CompleteAnalysis.lean">classical_analysis</a></div></article><article id="lem:correction"><div class="kicker">2.22 &nbsp; / &nbsp; polynomial_correction</div><h2>Two approximation estimates</h2><p> Use the notation \(M,A,U,i,Y\) of the field space, the sphere \(S\), and the maps \(z,j\) in the stereographic construction. Assume the data of Proposition 6.1 as specified below, with \(X\) nonempty and of positive dimension. Set </p><div class="displaymath" id="a0000000058">
+  \[  P(q,v)(x)=\tfrac 14\mathrm{tr}(M(x)+(Av)(x)) +q\big(z(M(x)+(Av)(x))\big).  \]
+</div><p> A marked polynomial is the restriction to \(S\) of a polynomial vanishing at \(o\). Write \(Rq=q\circ j\) for restriction to \(X\). </p><div class="statement">
+<p>    There are marked polynomials \(q_m\to q_0\) in \(\mathcal Q\). For any real \(\mu \) there are bounded linear maps \(T_m:U\to \mathcal Q\) with marked polynomial values such that </p>
+<div class="displaymath" id="a0000000060">
+  \[  \| RT_m-\mu i\| _{U\to Y}\longrightarrow 0 .  \]
+</div>
+</div><h3>Proof</h3>
+<p> Average against the kernel \(((1+x\cdot y)/2)^m\) in \(y\) with rotation invariant surface measure, dividing by its mass. The mass is independent of \(x\) and the normalized first absolute moment about \(x\) tends uniformly to zero. Indeed, outside any cap the kernel decays exponentially faster than it does on a smaller cap. Subtract the average’s value at \(o\) to obtain a marked polynomial. </p>
+<p>Rotations commute with the averaging before subtraction. Apply the moment bound to the smooth \(q_0\) and its rotation derivatives through order three. For \(T_m v\) apply the marked averaging to \(\mu Dv\). The bounds through order two on the extension control the error in values and first rotation derivatives uniformly for \(\| v\| \le 1\). The embedding \(j\) is Lipschitz. The first derivative estimate on short chords and the value estimate on long chords give convergence in \(Y\). At each fixed degree the averaging map has finite-dimensional range. Its graph is closed because point evaluations are continuous and separate elements, so the map is bounded into \(\mathcal Q\). </p>
+<h3>Uses</h3><div class="links"><a href="#lem:sphere">Sphere calculus</a><a href="#lem:action">Hölder action</a><a href="#lem:extension">Extension</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/SphereLimit.lean">marked_sequence</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/Correction.lean">polynomial_correction</a></div></article><article id="lem:pair"><div class="kicker">2.23 &nbsp; / &nbsp; corrected_pair</div><h2>An exact equation near the original pair</h2><div class="statement">
+<p>    Suppose \(F(M(x))=0\) and the symbol condition holds. Under the smoothness and embedding hypotheses above, for any positive bounds on \(\| v\| _U\), \(\| Av\| _{0,\alpha }\) and \(\| q-q_0\| _{\mathcal Q}\) there is a pair meeting all three bounds with \(q\) a marked polynomial and \(P(q,v)=0\). </p>
+</div><h3>Proof</h3>
+<p> The twice differentiable evaluation map gives a \(C^1\) map \(P\) into \(Y\). At \((q_0,0)\) it vanishes and its derivative is </p>
+<div class="displaymath" id="a0000000062">
+  \[  (p,w)\longmapsto Rp+Lw,\qquad (Lw)(x)=DF(M(x))[(Aw)(x)].  \]
+</div>
+<p> Choose \(\mu {\gt}0\) making \(L-\mu i\) invertible. Fix a single \(N\) so large that \(L-RT_N\) is still invertible, using openness of invertibility. The map \((q,v)\mapsto P(q-T_Nv,v)\) now has this invertible partial derivative in \(v\). The implicit function theorem applied at \((q_0,0)\) gives \(v_m\to 0\) on a tail of \(q_m\). The parameters \(q_m-T_Nv_m\) remain marked polynomials and converge to \(q_0\), since \(T_N\) is fixed. Boundedness of \(A\) gives the third convergence \(Av_m\to 0\). </p>
+<h3>Uses</h3><div class="links"><a href="#lem:action">Hölder action</a><a href="#lem:sphere">Sphere calculus</a><a href="#lem:correction">Polynomial correction</a><a href="#lem:invertible">Invertibility</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Rational/HolderPartials.lean">holder_partials</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Rational/Implicit.lean">banach_correction</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/Pair.lean">corrected_pair</a></div></article><article id="prop:rational"><div class="kicker">2.24 &nbsp; / &nbsp; exists_rational_perturbation</div><h2>Proposition 6.1</h2><div class="statement">
+<p>    Let \(X,H,h_0,M=H[h_0]\) be as in the two-jet setup with \(h_0,M\) smooth. Let \(W\) be trace-free and suppose \(M\) satisfies the support criterion for \(W\). Assume \(F\) is smooth, uniformly elliptic and satisfies the symbol condition. Require </p>
+<div class="displaymath" id="a0000000064">
+  \[  F(N)=\mathrm{tr}(N)/4+g(\pi N),\quad F(0)=0,\quad F(M(x)+Z)=0\quad (x\in X,\  Z\in W)  \]
+</div>
+<p> with \(g\) constant outside a ball. For every \(0{\lt}\alpha {\lt}1\), every finite family of compact patches inside chart targets and every \(\delta {\gt}0\), there are a smooth \(h\) and a uniformly elliptic rational operator \(G_*\) without real poles such that \(h-h_0\) meets the patch bound \(\delta \) on the entire family and </p>
+<div class="displaymath" id="a0000000065">
+  \[  G_*(0)=0,\qquad G_*(H[h](x)+Z)=0\quad (x\in X,\  Z\in W).  \]
+</div>
+</div><h3>Proof</h3>
+<p> For nonempty \(X\) of positive dimension use the embedding conclusion of Proposition 2.1. Realize the field space using the given patches. Choose a corrected pair and put </p>
+<div class="displaymath" id="a0000000066">
+  \[  h=h_0+v,\qquad G_*(N)=\tfrac 14\mathrm{tr}(N)+q(z(N)).  \]
+</div>
+<p> A power of \(1+|\pi N|^2\) clears the denominator. Marking enforces the zero at the origin. Both terms are unchanged by \(W\)-translations, so the exact equation gives all prescribed zeros. </p>
+<p>There are two distinct openness arguments here. First, the derivative of inverse stereographic projection is uniformly bounded. The rotation bounds on \(q-q_0\) make \(DG_*-DF\) uniformly small on the whole matrix space. With derivative error at most \(\lambda /2\), the mean value bound and \(\| N\| \le \mathrm{tr}(N)\) for \(N\ge 0\) give ellipticity constants \(\lambda /2\) and \(\Lambda +\lambda /2\). Second, compactness gives a margin for the principal form on finitely many chart neighborhoods. Smallness of both the derivative error and \(Av\) keeps the symbol positive at the corrected field. Interior regularity now gives smoothness of \(h\). Taking \(\| v\| \le \delta \) imposes all the requested bounds at once. </p>
+<p>For \(X\) empty take \(h=h_0\) and \(G_*=\mathrm{tr}\). In dimension zero a compact manifold is finite. Keep \(h_0\) and interpolate the spherical function exactly on \(j(X)\cup \{ o\} \) while approximating its tangential derivative. The same ellipticity argument applies. </p>
+<p>The choice of order matters. The shift and correction degree are fixed before the implicit function argument. The approximation index then handles as small a neighborhood as the application requires. </p><h3>Uses</h3><div class="links"><a href="#def:jets">Two-jets</a><a href="#def:criterion">Criterion</a><a href="#def:elliptic">Ellipticity</a><a href="#def:rational">Rationality</a><a href="#prop:operator">Proposition 2.1</a><a href="#lem:pair">Corrected pair</a><a href="#lem:analysis">Five analytic inputs</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Statements/ExistsRationalPerturbation.lean">exists_rational_perturbation</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/Perturb.lean">corrected_field</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/Recover.lean">recover_near</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Rational/Discrete.lean">perturbation_zero_dimensional</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Rational/Zero.lean">perturbation_trace_free</a></div></article><article id="lem:projective"><div class="kicker">2.25 &nbsp; / &nbsp; projective_quotient</div><h2>Lines through the origin</h2><div class="statement">
+<p>    The smooth map \(x\mapsto [x]\) from \(\mathbb R^4\setminus \{ 0\} \) onto \(\mathbb {RP}^3\) identifies precisely nonzero scalar multiples. The quotient is a compact smooth three-manifold with the projective chord metric, locally bi-Lipschitz charts and smooth local unit representatives. </p>
+</div><h3>Proof</h3>
+<p>On the unit sphere take the minimum of the two chord lengths. Choosing signs relative to the middle point gives the triangle inequality. Identifying points at zero distance gives the compact metric quotient. For a fixed unit \(u\) intersect each line transverse to \(u^\perp \) with the plane \(u\cdot x=1\). Subtract \(u\) to obtain coordinates in \(u^\perp \). The inverse uses \(y\mapsto (u+y)/|u+y|\). Near any fixed representative the closer sign is fixed, and the smooth coordinate map and section give the two local metric bounds. </p>
+<h3>Uses</h3><div class="links"><a href="#def:projective-distance">Chord metric</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/Projective.lean">projective_quotient</a></div></article><article id="lem:cylinder"><div class="kicker">2.26 &nbsp; / &nbsp; cylinder_quotient</div><h2>A circle of logarithmic radii</h2><div class="statement">
+<p>    For every \(\epsilon {\gt}0\) the smooth surjection </p>
+<div class="displaymath" id="a0000000069">
+  \[  x\longmapsto (\epsilon \log |x|\bmod 2\pi ,[x])  \]
+</div>
+<p> gives a compact smooth four-manifold. Its fibers identify equal phases and equal unoriented lines. Its distance is exactly \(s(\tau ,\sigma )/\epsilon +d(p,q)\), and it has locally bi-Lipschitz charts and smooth local sections into punctured space. </p>
+</div><h3>Proof</h3>
+<p> Use the logarithmic radius modulo \(2\pi /\epsilon \) as the circle coordinate. The sum metric on the product then has the stated weight. On an arc shorter than a half-period lift to the real line. Pairing this lift \(t\) with a local unit representative \(\omega \) gives the section \(e^t\omega \). The product coordinates and their inverses are smooth and the sum norm is equivalent to the Euclidean norm. </p>
+<h3>Uses</h3><div class="links"><a href="#def:phase">Rotation</a><a href="#def:projective-distance">Chord metric</a><a href="#lem:projective">Projective space</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/Geometry.lean">cylinder_quotient</a></div></article><article id="lem:geometry"><div class="kicker">2.27 &nbsp; / &nbsp; classical_geometry</div><h2>The two geometric inputs</h2><div class="statement">
+<p>   The angular projection and, for each \(\epsilon {\gt}0\), the phase projection admit compact smooth quotient models with the prescribed distances, fibers and local sections. </p>
+</div><h3>Proof</h3>
+<p> Use the projective model for the first component. For the second, choose the circle of circumference \(2\pi /\epsilon \) after fixing \(\epsilon \) and use the product construction. The projective coordinate in both components has the same chord distance, so the two Hessian estimates transfer with their original constants. </p>
+<h3>Uses</h3><div class="links"><a href="#lem:projective">Projective space</a><a href="#lem:cylinder">Phase cylinder</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/Geometry.lean">classical_geometry</a></div></article><article id="lem:quotient"><div class="kicker">2.28 &nbsp; / &nbsp; perturb_on_quotient</div><h2>Perturbing on a quotient</h2><div class="statement">
+<p>    Suppose a smooth base field and its smooth matrix image on a compact quotient satisfy the support criterion, and the affine formula has elliptic symbol for every smooth uniformly elliptic \(F\) at the base. Then one can achieve the rational equation of Proposition 6.1 with arbitrarily small uniform change of field. The angular and phase Hessian actions have the required chart coefficients and symbol bounds. </p>
+</div><h3>Proof</h3>
+<p> In a local section, differentiate \(|x|^2 f(\phi (x))\) twice, where \(\phi \) is the quotient coordinate map. An added fixed smooth term contributes only to the affine part. The principal matrix at a covector \(\zeta \) is \(|x|^2 ww^T\) with \(w=D\phi (x)^T\zeta \). A local section gives a right inverse to \(D\phi \), so \(w\ne 0\) if \(\zeta \ne 0\). Uniform ellipticity gives positivity, and compactness gives the patch bounds. For the angular action take the Hessian on unit representatives. For the phase action use the section at its lifted radius. </p>
+<p>Apply Proposition 2.1 to obtain the initial operator. Use exponent \(1/2\) and a finite compact patch cover in Proposition 6.1. The value bounds already give uniform control. In Lean this step uses the same perturbation argument as the public proposition, with the five analytic inputs supplied in the joint proof. </p>
+<h3>Uses</h3><div class="links"><a href="#def:criterion">Criterion</a><a href="#def:jets">Two-jets</a><a href="#prop:operator">Proposition 2.1</a><a href="#prop:rational">Proposition 6.1</a><a href="#lem:geometry">Two geometric inputs</a></div><h3>Lean source</h3><div class="links src"><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/Apply.lean">perturb_on_quotient</a><a href="https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/Internal/Stage/Pullback.lean">pullback_charts</a></div></article></section></main>
+<script>
+const pick=document.getElementById('pick'), map=document.querySelector('.map'), region=document.querySelector('section');
+function read(){
+ const target=document.getElementById(location.hash.slice(1));
+ const page=target?.matches('article')?target:document.getElementById('thm:joint');
+ document.querySelectorAll('article.current,.selected').forEach(el=>el.classList.remove('current','selected'));
+ page.classList.add('current');pick.value=page.id;region.scrollTop=0;
+ const node=document.getElementById('g-'+page.id);node?.classList.add('selected');
+ if(window.MathJax?.typesetPromise)MathJax.typesetPromise([page]);
+ if(location.hash && matchMedia('(max-width:850px)').matches)region.scrollIntoView();
+}
+pick.onchange=()=>location.hash=pick.value;window.onhashchange=read;read();
+function zoom(factor){map.style.minWidth='0';map.style.width=factor?Math.min(4800,Math.max(380,map.clientWidth*factor))+'px':'100%'}
+document.getElementById('fit').onclick=()=>zoom(0);
+document.getElementById('in').onclick=()=>zoom(1.25);
+document.getElementById('out').onclick=()=>zoom(.8);
+</script></body></html>

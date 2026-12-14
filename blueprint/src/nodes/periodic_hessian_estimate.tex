@@ -1,0 +1,41 @@
+A full turn negates the rotation, which leaves the even profile unchanged.
+For $|x|=1$ write
+$\widetilde H_\epsilon(\tau,[x])=D^2v_\epsilon(e^{\tau/\epsilon}x)$.
+
+\begin{lemma}[Lemma 5.1]
+\label{lem:periodic}
+\lean{FourDimensions.Internal.periodic_hessian_estimate}
+\uses{def:phase,def:projective-distance}
+\leanok
+For each $0<a<a_0$ there exist $\epsilon_0,C>0$ such that for every
+$0<\epsilon<\epsilon_0$ the same $v_\epsilon$ works for all real
+$\tau,\sigma$ and all $p,q\in\mathbb{RP}^3$. The maximum over all unit
+vectors is attained and satisfies
+\[
+ \max_{|v|=1}
+ (\widetilde H_\epsilon(\tau,p)-\widetilde H_\epsilon(\sigma,q))[v,v]
+ \ \geq\ C\left(\frac{s(\tau,\sigma)}{\epsilon}+d(p,q)\right).
+\]
+\end{lemma}
+\begin{proof}
+\uses{prop:cone}
+\leanok
+Separate the leading term $(a/\epsilon)D^2(Y_1\circ O_\tau)$.
+At $\epsilon=0$ the regular part is the rotated logarithmic Hessian.
+Lean uses a uniform Lipschitz bound in phase and direction on bounded
+lifts, together with a spatial Lipschitz bound tending to zero for the
+error from this limit.
+
+Take lifts at distance $s=s(\tau,\sigma)$ and write $d=d(p,q)$.
+A cone test rotated back from the midpoint cancels the leading
+difference and gives a lower bound $A d-Ls$ with $A>0$.
+A second unit test detects the rotation of the leading quadratic and
+gives $R s/\epsilon-L(s+d)$ with $R>0$. Weight the first bound enough
+to absorb $Ld$, then take $\epsilon$ small enough to absorb the losses
+in $s$. The maximum dominates the resulting weighted average.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{periodic_formula},
+\noderef{projectiveDist},
+\noderef{cone_hessian_estimate}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Periodic/Proof}{periodic\_hessian\_estimate}.\par}

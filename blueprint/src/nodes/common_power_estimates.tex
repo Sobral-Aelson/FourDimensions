@@ -1,0 +1,26 @@
+\begin{lemma}[The four simultaneous conclusions]
+\label{lem:threshold}
+\lean{FourDimensions.Internal.common_power_estimates}
+\leanok
+There exist $a_0\in(0,1)$ and $c>0$ such that for every $0<a<a_0$
+Proposition 3.1 with constant $c$, Theorem 1.1, Lemma 5.1 and
+Remark 4.3 hold simultaneously, in this order.
+\end{lemma}
+\begin{proof}
+\uses{prop:cone,thm:log,lem:periodic,rem:power}
+\leanok
+Take the witnesses from the cone estimate. For each admissible $a$,
+pass the estimate at $a$ first to the logarithmic construction and
+to the periodic estimate. These form the first three clauses. The power
+construction takes the same estimate as its hypothesis, so it supplies
+the fourth clause with the original $a_0,c$. The frequency cutoff in
+Lemma 5.1 and the power cutoff and ellipticity constants in Remark 4.3
+are chosen after $a$. In particular the latter constants are uniform in
+$\delta$ in the stated interval.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{cone_hessian_estimate},
+\noderef{log_solution},
+\noderef{periodic_hessian_estimate},
+\noderef{power_solution}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Power/Threshold}{common\_power\_estimates}.\par}

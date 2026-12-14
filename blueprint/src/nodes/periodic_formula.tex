@@ -1,0 +1,19 @@
+\begin{definition}[Phase and rotation]
+\label{def:phase}
+\lean{FourDimensions.rotate,FourDimensions.phaseDist,FourDimensions.periodic_formula}
+\uses{def:profile}
+\leanok
+Write $s(\tau,\sigma)$ for the shortest distance modulo $2\pi$.
+Put $Y_1(\xi,\eta)=|\xi|^2-|\eta|^2$. For $b=\cos(\tau/2)$ and $k=i\sin(\tau/2)$ use
+$O_\tau(\xi,\eta)=(b\xi-k\eta,b\eta-k\xi)$.
+For $0<a<1$ and $\epsilon>0$ let $v_\epsilon(0)=0$ and set
+\[
+ v_\epsilon(x)=\frac a\epsilon Y_1(O_\tau x)+\Phi_a(O_\tau x),
+ \qquad \tau=\epsilon\log |x|,\qquad x\ne0 .
+\]
+\end{definition}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{logProfile}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Statements/Rotate}{rotate},
+\leanfile{Statements/PhaseDist}{phaseDist},
+\leanfile{Statements/PeriodicFormula}{periodic\_formula}.\par}

@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage{amssymb,amsthm,amsmath}
+\usepackage{hyperref}
+\usepackage[showmore,dep_graph,thms=definition+lemma+proposition+theorem+remark]{blueprint}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\noderef}[1]{\ref{node:#1}}
+\newcommand{\leanfile}[2]{\href{https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/#1.lean}{\texttt{#2}}}
+\home{https://github.com/Sobral-Aelson/FourDimensions}
+\github{https://github.com/Sobral-Aelson/FourDimensions}
+\dochome{.}
+\title{FourDimensions}
+\author{Lean formalization by Aelson Sobral}
+\begin{document}
+\maketitle
+\input{web-body}
+\end{document}

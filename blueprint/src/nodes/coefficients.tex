@@ -1,0 +1,29 @@
+\begin{definition}[An affine action on two-jets]
+\label{def:jets}
+\lean{FourDimensions.Field2,FourDimensions.coefficients,FourDimensions.symbol_bounds,FourDimensions.holder_patch}
+\leanok
+Take a compact smooth metric manifold $X$ without boundary,
+of arbitrary finite dimension $n$ and in any universe. In each chart
+assume the metric and the Euclidean coordinate distance are locally
+bi-Lipschitz equivalent. For each real $C^2$ field $h$, suppose
+$H[h]$ is given in each chart, with $f$ the coordinate expression of $h$, by
+\[
+ H[h]= b+c f+\sum_i d_i\partial_i f+\sum_{i,j} a_{ij}\partial_{ij}f .
+\]
+The matrix coefficients are smooth and independent of $h$. Put
+$M=H[h_0]$. The symbol condition for $F$ at $M$ requires differentiability of $F$ at each $M(y)$ and, on each
+compact patch of each chart, constants $0<l\le L$ such that
+\[
+ l|\zeta|^2\le DF(M(y))\left[\sum_{i,j}\zeta_i\zeta_j a_{ij}(y)\right]
+                \le L|\zeta|^2
+\]
+for all $y$ in the patch and $\zeta\in\mathbb R^n$. A patch bound
+$\delta$ on a scalar field requires $C^2$ regularity at each patch point. Its derivatives of orders zero,
+one and two must have norm at most $\delta$ there, and the second derivative
+must have $\alpha$-H\"older seminorm at most $\delta$.
+\end{definition}
+
+{\small\raggedright\noindent\emph{Lean} \leanfile{Statements/Field2}{Field2},
+\leanfile{Statements/Coefficients}{coefficients},
+\leanfile{Statements/SymbolBounds}{symbol\_bounds},
+\leanfile{Statements/HolderPatch}{holder\_patch}.\par}

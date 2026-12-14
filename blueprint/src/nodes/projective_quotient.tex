@@ -1,0 +1,25 @@
+\begin{lemma}[Lines through the origin]
+\label{lem:projective}
+\lean{FourDimensions.Internal.projective_quotient}
+\uses{def:projective-distance}
+\leanok
+The smooth map $x\mapsto [x]$ from $\mathbb R^4\setminus\{0\}$ onto
+$\mathbb{RP}^3$ identifies precisely nonzero scalar multiples.
+The quotient is a compact smooth three-manifold with the projective
+chord metric, locally bi-Lipschitz charts and smooth local unit
+representatives.
+\end{lemma}
+\begin{proof}
+\leanok
+On the unit sphere take the minimum of the two chord lengths. Choosing
+signs relative to the middle point gives the triangle inequality.
+Identifying points at zero distance gives the compact metric quotient.
+For a fixed unit $u$ intersect each line transverse to $u^\perp$ with
+the plane $u\cdot x=1$. Subtract $u$ to obtain coordinates in $u^\perp$.
+The inverse uses $y\mapsto(u+y)/|u+y|$. Near any fixed representative
+the closer sign is fixed, and the smooth coordinate map and section
+give the two local metric bounds.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{projectiveDist}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/Projective}{projective\_quotient}.\par}

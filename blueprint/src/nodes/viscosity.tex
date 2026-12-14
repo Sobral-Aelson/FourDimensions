@@ -1,0 +1,13 @@
+\begin{definition}[Viscosity solution]
+\label{def:viscosity}
+\lean{FourDimensions.viscosity,FourDimensions.viscosity_ball}
+\leanok
+On $\mathbb R^4$ or the open unit ball $B_1$, require $u$ to be continuous.
+At every point $x$ of the domain take any test $\varphi$ of class $C^2$
+at $x$ with $\varphi(x)=u(x)$. Local contact from above requires
+$F(D^2\varphi(x))\geq 0$ and contact from below requires
+$F(D^2\varphi(x))\leq 0$. All ball tests are interior tests.
+\end{definition}
+
+{\small\raggedright\noindent\emph{Lean} \leanfile{Statements/Viscosity}{viscosity},
+\leanfile{Statements/ViscosityBall}{viscosity\_ball}.\par}

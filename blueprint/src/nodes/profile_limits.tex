@@ -1,0 +1,32 @@
+\begin{lemma}[Lemma 4.1]
+\label{lem:limits}
+\lean{FourDimensions.profile_limits}
+\uses{def:model}
+\leanok
+Along every sequence $a\to0$ in $(0,1)$, $u_a\to u_0$ locally in
+$C^2$ off zero and locally in $C^3$ on $G>0$.
+If along the same sequence $\rho\to0$ in the allowed range,
+$a/\rho^2\to A$ and $\log(\rho^2)/\log a\to\ell$, then
+$V_{a,\rho}\to W_{A,\ell}$ locally in $C^2$ on $\xi\ne0$ and locally
+in $C^3$ where also $A+|w|^2>0$. These limits are uniform on compact
+sets for the functions and all derivatives through the indicated order.
+\end{lemma}
+
+\begin{proof}
+\leanok
+For $y=(s,t)$ put $C(y)=(s-t)|y|^2$. The function
+$C(y)\log(b^2+|y|^2)$ extends by zero at $(b,y)=0$ with two continuous
+derivatives. Under dilation the cubic factor absorbs the logarithmic
+growth even after two derivatives. Use $b=\sqrt a$ for the original
+family. After rescaling, split off $\log(\rho^2)$ and use
+$b=\sqrt{a/\rho^2}$ in the remaining logarithm.
+At $(\xi,\rho\eta)$ the pair $(2y_1y_2,2z)/\rho$
+tends to $4(\Re w,\Im w)$, so the cubic
+term contributes $2\ell|\eta|^2(\Re w-\Im w)$. Combining it with
+$-2|\eta|^2\Re w$ and the radial term gives $W_{A,\ell}$.
+Joint continuity of the spatial derivatives gives compact convergence,
+with higher regularity where the limiting logarithm has positive argument.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{rescaled}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Statements/ProfileLimits}{profile\_limits}.\par}

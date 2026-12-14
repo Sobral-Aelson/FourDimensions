@@ -1,0 +1,23 @@
+\begin{definition}[Logarithmic profile]
+\label{def:profile}
+\lean{FourDimensions.logProfile}
+\leanok
+Use complex coordinates $x=(\xi,\eta)\in\mathbb C^2$ and real
+derivatives. Put $r=|x|$, $B(x)=2\Im(\overline{\xi}\eta)$ and
+$\mathcal C=\{v:B(v)=0\}$. Off the origin define
+\[
+ h=(y_1,y_2)=\frac{1}{r^2}
+ (|\xi|^2-|\eta|^2,2\Re(\overline{\xi}\eta)),\qquad
+ z=B(x)/r^2 .
+\]
+Here $|h|^2+z^2=1$. Write $P=P(h)=y_1^2-y_2^2$ and $G=P^2+4z^2$.
+For $0<a<1$ put
+\[
+ \Phi_a=r^2\left(\frac{P}{4}+
+ \frac{(P-2z)G}{32}\frac{\log(a+G)}{\log a}\right),\qquad
+ u_a(x)=\Phi_a(x)+aB(x)\log r .
+\]
+Set $u_a(0)=0$. The base profile off zero is $u_0=r^2P/4$.
+\end{definition}
+
+{\small\raggedright\noindent\emph{Lean} \leanfile{Statements/LogProfile}{logProfile}.\par}

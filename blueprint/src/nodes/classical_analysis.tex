@@ -1,0 +1,31 @@
+\begin{lemma}[The five analytic inputs]
+\label{lem:analysis}
+\lean{FourDimensions.Internal.classical_analysis}
+\leanok
+The spherical evaluation construction is available for finite-dimensional
+real inner product spaces. In any universe, on each compact smooth
+manifold of positive dimension with the stated metric comparison one has
+the bounded H\"older action, extension along a smooth spherical
+embedding avoiding the marked point, the Schauder path and smooth
+regularity of the corrected field under their respective hypotheses.
+\end{lemma}
+\begin{proof}
+\uses{lem:sphere,lem:action,lem:extension,lem:path,lem:bootstrap}
+\leanok
+Fix the manifold and its chart comparison. For each realization of
+the jet domain use the closed graph argument for its affine action
+and the local left inverses for its extension. Apply shifted solvability
+to the operator with its zeroth-order term removed. The rescaling
+in the path estimate works for every requested shift. Interior regularity
+in the charts then supplies the last conclusion at any elliptic solution.
+All four statements allow the prescribed jet coordinates to vary.
+The spherical parameter space is constructed independently of the
+dimension of the manifold.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{sphere_calculus},
+\noderef{holder_action},
+\noderef{tubular_extension},
+\noderef{schauder_path},
+\noderef{smooth_bootstrap}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/CompleteAnalysis}{classical\_analysis}.\par}

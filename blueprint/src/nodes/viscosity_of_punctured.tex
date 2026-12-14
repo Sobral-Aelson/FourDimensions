@@ -1,0 +1,24 @@
+\begin{lemma}[Removing a puncture]
+\label{lem:puncture}
+\lean{FourDimensions.Internal.viscosity_of_punctured}
+\uses{def:viscosity,def:elliptic}
+\leanok
+Let $F$ be continuous and uniformly elliptic. Suppose $u$ is differentiable
+on $\mathbb R^4$ and is $C^2$ with $F(D^2u)=0$ off the origin. Then $u$
+solves the equation everywhere in the viscosity sense.
+\end{lemma}
+\begin{proof}
+\leanok
+Suppose an upper test at zero gives a strictly negative value. Add
+$|x|^4$ to the test. Its Hessian at zero is unchanged, so negativity
+persists on a small closed ball. A sufficiently small nonzero linear tilt
+moves the minimum of the penalized test minus $u$ into the interior and
+away from zero. Indeed the quartic controls the boundary and the tilt
+makes the derivative at zero nonzero. At the new contact ellipticity and
+the classical equation contradict negativity. Apply the same argument
+to $-u$ and $M\mapsto-F(-M)$ for lower tests.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{viscosity},
+\noderef{elliptic}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Viscosity/Punctured}{viscosity\_of\_punctured}.\par}

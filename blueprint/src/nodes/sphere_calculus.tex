@@ -1,0 +1,43 @@
+Return to $E=(\mathbb R I+W)^\perp$ and the projection $\pi$ of the
+support criterion. In $E\times\mathbb R$ use the unit sphere $S$ and put
+\[
+ s(y)=\frac{(2y,|y|^2-1)}{1+|y|^2},\quad
+ o=s(0),\quad z=s\circ\pi,\quad j=z\circ M .
+\]
+Here $s$ denotes inverse stereographic projection. Suppose $M=H[h_0]$ satisfies
+the hypotheses of Proposition 2.1. Then $j$ is an embedding missing
+$o$. For a smooth $F(N)=\mathrm{tr}(N)/4+g(\pi N)$ vanishing at zero
+with $g$ constant outside a ball, $g$ is smooth by restriction to $E$.
+Constancy at infinity makes $g\circ s^{-1}$ extend smoothly across
+the missing pole. Write the resulting function as $q_0$.
+Thus $F(N)=\mathrm{tr}(N)/4+q_0(z(N))$ and $F(0)=0$ gives $q_0(o)=0$.
+
+\begin{lemma}[Differentiating evaluation]
+\label{lem:sphere}
+\lean{FourDimensions.Internal.sphere_calculus,FourDimensions.Internal.stereo,FourDimensions.Internal.stereo_base_embedding,FourDimensions.Internal.stereo_representation}
+\leanok
+For the unit sphere of any finite-dimensional real inner product space
+there is a Banach space $\mathcal Q$ with evaluations separating its
+elements. Smooth ambient functions give elements by restriction.
+Their norm controls the values and all rotation derivatives through
+order three, with the least common bound as norm.
+Each derivative in such a word acts by $f\mapsto (x\mapsto Df(x)[Ax])$
+for a skew operator $A$ of norm at most one. Evaluation extends to
+a $C^2$ map from the ambient space into $\mathcal Q^*$.
+\end{lemma}
+\begin{proof}
+\leanok
+Record a smooth restriction and its iterated derivatives along rotations
+in an array of continuous functions. Take the closure in the uniform
+array norm. Integration along rotation curves relates successive entries
+even in the limit, so the values determine the array. Use a radial cutoff
+and radial projection to extend evaluation. In local rotation frames
+the third derivative bound controls the second derivative remainder
+uniformly on the unit ball of $\mathcal Q$. This gives continuity in
+the dual norm.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/SphereCalculus}{sphere\_calculus},
+\leanfile{Internal/Rational/Stereo}{stereo},
+\leanfile{Internal/Rational/Embedding}{stereo\_base\_embedding},
+\leanfile{Internal/Rational/Extension}{stereo\_representation}.\par}

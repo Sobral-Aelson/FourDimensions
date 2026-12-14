@@ -1,0 +1,48 @@
+Proposition 6.1 needs an inverse at the original profile and smoothness at the
+corrected profile. Both arguments begin with the same estimate on
+$\mathbb R^n$. The inverse uses decay as a shift grows. Smoothness uses
+control of second derivatives on a smaller ball as a difference step shrinks.
+Throughout, $0<\alpha<1$ and $\|w\|_{0,\alpha}$ denotes the maximum of
+the supremum norm and the $\alpha$-H\"older seminorm on the indicated set.
+
+\begin{lemma}[A bound uniform in the shift]
+\label{lem:frozen}
+\lean{FourDimensions.Internal.frozen_solvability,FourDimensions.Internal.frozen_schauder}
+\leanok
+Fix a real array $A$ with $\sum_{ij} A_{ij}\xi_i\xi_j>0$ for $\xi\ne0$.
+There is a constant $K$ such that for every $\kappa\ge1$ and every bounded
+$\alpha$-H\"older datum $w$ on $\mathbb R^n$, the equation
+\[
+  A:D^2u-\kappa u=w,\qquad A:D^2u=\sum_{ij} A_{ij}\partial_{ij}u,
+\]
+has a bounded $C^2$ solution. Every such solution satisfies
+\[
+  \max\big\{\kappa\|u\|_\infty,\sqrt{\kappa}\|Du\|_{0,\alpha},
+                    \|D^2u\|_{0,\alpha}\big\}\le K\|w\|_{0,\alpha}.
+\]
+\end{lemma}
+\begin{proof}
+\leanok
+For the Laplacian use the heat kernel $G_t$ and set
+$u=-\int_0^\infty e^{-\kappa t}(G_t*w)\,dt$.
+The heat equation gives the required sign after integration in time.
+Integrating the kernel and its first derivative gives the factors
+$\kappa^{-1}$ and $\kappa^{-1/2}$. Cancellation in the differentiated
+kernels allows one to subtract the value of $w$ at the observation point.
+For the Hessian difference at distance $d>0$ the two time ranges then cost,
+up to a constant times $\|w\|_{0,\alpha}$,
+\[
+  \int_0^{d^2} t^{(\alpha-2)/2}\,dt
+  + d\int_{d^2}^{\infty}t^{(\alpha-3)/2}\,dt
+  =\left(\frac{2}{\alpha}+\frac{2}{1-\alpha}\right)d^\alpha .
+\]
+The second integral uses one more spatial derivative. A linear change of
+variables handles the symmetric part of $A$, and its skew part annihilates
+the Hessian. For uniqueness apply the maximum principle to the difference
+of two bounded solutions, subtracting a small positive multiple of $|x|^2$
+to force a maximum. Let this multiple tend to zero and repeat with the
+opposite sign.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/FrozenSchauder}{frozen\_solvability},
+\leanfile{Internal/Stage/FrozenSchauder}{frozen\_schauder}.\par}

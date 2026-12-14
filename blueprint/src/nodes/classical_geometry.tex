@@ -1,0 +1,21 @@
+\begin{lemma}[The two geometric inputs]
+\label{lem:geometry}
+\lean{FourDimensions.Internal.classical_geometry}
+\leanok
+The angular projection and, for each $\epsilon>0$, the phase projection
+admit compact smooth quotient models with the prescribed distances,
+fibers and local sections.
+\end{lemma}
+\begin{proof}
+\uses{lem:projective,lem:cylinder}
+\leanok
+Use the projective model for the first component. For the second,
+choose the circle of circumference $2\pi/\epsilon$ after fixing $\epsilon$
+and use the product construction. The projective coordinate in both
+components has the same chord distance, so the two Hessian estimates
+transfer with their original constants.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{projective_quotient},
+\noderef{cylinder_quotient}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/Geometry}{classical\_geometry}.\par}

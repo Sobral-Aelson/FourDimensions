@@ -1,0 +1,20 @@
+\begin{lemma}[Invertibility at the linearization]
+\label{lem:invertible}
+\lean{FourDimensions.Internal.shift_from_path}
+\leanok
+For the bounded realization $L$ above, there exists $\mu>0$ such that
+$L-\mu i:U\to Y$ is an isomorphism.
+\end{lemma}
+\begin{proof}
+\uses{lem:path}
+\leanok
+Choose $\mu\ge1$ with $\mu\ge c(x)+1$ everywhere. The zeroth-order
+coefficient $tc-\mu$ is at most $-1$ all along the path. Testing both
+extrema gives $\|v\|_\infty\le\|P_t v\|_Y$, so the path estimate bounds
+every existing inverse uniformly. Invertibility is open and the uniform
+bound makes it closed along this path by a Neumann series. Start at $0$
+and conclude at $1$.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{schauder_path}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/Shift}{shift\_from\_path}.\par}

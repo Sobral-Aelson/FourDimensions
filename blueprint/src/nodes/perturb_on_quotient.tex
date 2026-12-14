@@ -1,0 +1,37 @@
+\begin{lemma}[Perturbing on a quotient]
+\label{lem:quotient}
+\lean{FourDimensions.Internal.perturb_on_quotient,FourDimensions.Internal.pullback_charts}
+\uses{def:criterion,def:jets}
+\leanok
+Suppose a smooth base field and its smooth matrix image on a compact
+quotient satisfy the support criterion, and the affine formula has
+elliptic symbol for every smooth uniformly elliptic $F$ at the base.
+Then one can achieve the rational equation of Proposition 6.1 with
+arbitrarily small uniform change of field. The angular and phase Hessian actions have the required chart coefficients and symbol bounds.
+\end{lemma}
+\begin{proof}
+\uses{prop:operator,prop:rational,lem:geometry}
+\leanok
+In a local section, differentiate $|x|^2 f(\phi(x))$ twice, where
+$\phi$ is the quotient coordinate map. An added fixed smooth term
+contributes only to the affine part. The principal matrix at a covector
+$\zeta$ is $|x|^2 ww^T$ with $w=D\phi(x)^T\zeta$. A local section gives a
+right inverse to $D\phi$, so $w\ne0$ if $\zeta\ne0$.
+Uniform ellipticity gives positivity, and compactness gives the patch
+bounds. For the angular action take the Hessian on unit representatives.
+For the phase action use the section at its lifted radius.
+
+Apply Proposition 2.1 to obtain the initial operator. Use exponent $1/2$
+and a finite compact patch cover in Proposition 6.1. The value bounds
+already give uniform control. In Lean this step uses the same
+perturbation argument as the public proposition, with the five analytic
+inputs supplied in the joint proof.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{criterion},
+\noderef{coefficients},
+\noderef{exists_operator},
+\noderef{exists_rational_perturbation},
+\noderef{classical_geometry}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/Apply}{perturb\_on\_quotient},
+\leanfile{Internal/Stage/Pullback}{pullback\_charts}.\par}

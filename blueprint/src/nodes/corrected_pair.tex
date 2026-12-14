@@ -1,0 +1,35 @@
+\begin{lemma}[An exact equation near the original pair]
+\label{lem:pair}
+\lean{FourDimensions.Internal.holder_partials,FourDimensions.Internal.banach_correction,FourDimensions.Internal.corrected_pair}
+\uses{lem:action,lem:sphere}
+\leanok
+Suppose $F(M(x))=0$ and the symbol condition holds. Under the smoothness
+and embedding hypotheses above, for any positive bounds on
+$\|v\|_U$, $\|Av\|_{0,\alpha}$ and $\|q-q_0\|_{\mathcal Q}$ there is a
+pair meeting all three bounds with $q$ a marked polynomial and
+$P(q,v)=0$.
+\end{lemma}
+\begin{proof}
+\uses{lem:correction,lem:invertible}
+\leanok
+The twice differentiable evaluation map gives a $C^1$ map $P$ into $Y$.
+At $(q_0,0)$ it vanishes and its derivative is
+\[
+ (p,w)\longmapsto Rp+Lw,\qquad (Lw)(x)=DF(M(x))[(Aw)(x)].
+\]
+Choose $\mu>0$ making $L-\mu i$ invertible. Fix a single $N$ so large
+that $L-RT_N$ is still invertible, using openness of invertibility.
+The map $(q,v)\mapsto P(q-T_Nv,v)$ now has this invertible partial
+derivative in $v$. The implicit function theorem applied at $(q_0,0)$
+gives $v_m\to0$ on a tail of $q_m$. The parameters $q_m-T_Nv_m$ remain
+marked polynomials and converge to $q_0$, since $T_N$ is fixed.
+Boundedness of $A$ gives the third convergence $Av_m\to0$.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{holder_action},
+\noderef{sphere_calculus},
+\noderef{polynomial_correction},
+\noderef{shift_from_path}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Rational/HolderPartials}{holder\_partials},
+\leanfile{Internal/Rational/Implicit}{banach\_correction},
+\leanfile{Internal/Stage/Pair}{corrected\_pair}.\par}

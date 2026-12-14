@@ -1,0 +1,37 @@
+On the unit sphere, $G=0$ singles out four Hopf fibers, the
+\emph{exceptional circles}. They lie above the points with $z=0$ and
+$y_1,y_2$ independently equal to $\pm1/\sqrt{2}$.
+
+\begin{proposition}[Proposition 3.3]
+\label{prop:base}
+\lean{FourDimensions.base_signs}
+\uses{def:profile}
+\leanok
+Let $H_0(x)=D^2u_0(x)$ at unit vectors. If $x\ne\pm y$, the form
+$H_0(x)-H_0(y)$ takes both strict signs on $\mathcal C$ unless
+$G(x)=G(y)=0$ and $h(x)=h(y)$. When $G(x)\ne0$, the same sign
+conclusion holds for $DH_0(x)[X]$ for every nonzero $X\perp x$.
+\end{proposition}
+
+\begin{proof}
+\uses{lem:disk}
+\leanok
+Restrict to the planes $e^{i\psi}\mathbb R^2$ in the cone.
+For a difference or tangent derivative, averaging the restrictions
+at $\psi$ and $\psi+\pi/2$ gives eigenvalues $-\delta P\pm|\delta b|$.
+Lemma 3.2 forces $\delta h=0$ if all restrictions have one weak sign.
+The average then vanishes, so both restrictions vanish.
+The oscillating part of the original restriction is
+$\Re(e^{2i\psi}S(x))$, where $S=\gamma cc^T$, $c=(-\eta,\xi)^T$
+and $|\gamma|^2=G$. Thus $\delta S=0$. For a pair with both
+matrices $S$ zero, equality of $h$ puts the points on the same circle.
+Off the exceptional circles the kernel of $S$ is the line $\mathbb C x$,
+and multiplying $x$ by $e^{i\theta}$ multiplies $S$ by $e^{-2i\theta}$.
+This determines $x$ up to sign. Differentiating $S(x)x=0$ forces a
+tangent in the kernel to be a phase direction, and differentiating
+the phase factor forces it to be zero.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{logProfile},
+\noderef{disk_inequalities}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Statements/BaseSigns}{base\_signs}.\par}

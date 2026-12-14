@@ -1,0 +1,188 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amssymb,amsmath,mathtools,mathrsfs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\providecommand{\noderef}[1]{\hyperref[node:#1]{\texttt{\detokenize{#1}}}}
+\newcommand{\lean}[1]{\ignorespaces}
+\newcommand{\leanok}{\ignorespaces}
+\newcommand{\uses}[1]{\ignorespaces}
+\newcommand{\leanfile}[2]{\href{https://github.com/Sobral-Aelson/FourDimensions/blob/main/FourDimensions/#1.lean}{\texttt{#2}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\hypersetup{
+  pdftitle={FourDimensions - Blueprint of the Lean 4 formalization},
+  pdfauthor={Aelson Sobral},
+  pdfsubject={Lean 4 formalization of the paper by Seunghyun Kim}
+}
+\title[FourDimensions: Blueprint of the Lean formalization]{FourDimensions\\[3pt] Blueprint of the Lean formalization}
+\author[Lean formalization by A. Sobral]{Lean formalization by Aelson Sobral}
+\thanks{The \href{https://github.com/Sobral-Aelson/FourDimensions}{FourDimensions repository}
+contains the Lean proofs and instructions for checking them.}
+
+\begin{document}
+\begin{abstract}
+This blueprint outlines the Lean~4 proofs of twelve results from
+Seunghyun Kim's \emph{Singular solutions for fully nonlinear elliptic PDE:
+four dimensions suffice}. The two examples in dimension four separate
+local H\"older continuity of the gradient for every exponent
+below one, Lipschitz continuity, and differentiability at the origin.
+Both regularity behaviors occur for rational operators without real poles.
+
+The formalization proves all twelve results under their stated hypotheses.
+In particular it proves the five analytic and two geometric inputs used for
+the rational examples. Section~\ref{sec:main} includes the shared threshold
+and the full joint conclusion of Theorem~1.3.
+Each subsection bears the short name of its principal Lean declaration.
+Links lead to the source files and to earlier arguments. These dependencies
+include shared constructions. Numbers marked \emph{paper} refer to the
+manuscript. The remaining numbers are local to this blueprint.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Definitions}
+\subsection{\texorpdfstring{\texttt{elliptic}}{elliptic}}\label{node:elliptic}
+\input{nodes/elliptic}
+
+\subsection{\texorpdfstring{\texttt{criterion}}{criterion}}\label{node:criterion}
+\input{nodes/criterion}
+
+\subsection{\texorpdfstring{\texttt{viscosity}}{viscosity}}\label{node:viscosity}
+\input{nodes/viscosity}
+
+\subsection{\texorpdfstring{\texttt{logProfile}}{logProfile}}\label{node:logProfile}
+\input{nodes/logProfile}
+
+\subsection{\texorpdfstring{\texttt{projectiveDist}}{projectiveDist}}\label{node:projectiveDist}
+\input{nodes/projectiveDist}
+
+\subsection{\texorpdfstring{\texttt{rescaled}}{rescaled}}\label{node:rescaled}
+\input{nodes/rescaled}
+
+\subsection{\texorpdfstring{\texttt{powerProfile}}{powerProfile}}\label{node:powerProfile}
+\input{nodes/powerProfile}
+
+\subsection{\texorpdfstring{\texttt{periodic\_formula}}{periodic\_formula}}\label{node:periodic_formula}
+\input{nodes/periodic_formula}
+
+\subsection{\texorpdfstring{\texttt{coefficients}}{coefficients}}\label{node:coefficients}
+\input{nodes/coefficients}
+
+\subsection{\texorpdfstring{\texttt{rational\_no\_poles}}{rational\_no\_poles}}\label{node:rational_no_poles}
+\input{nodes/rational_no_poles}
+
+\section{Lemmas}
+\subsection{\texorpdfstring{\texttt{exists\_operator} (paper, Proposition 2.1)}{exists\_operator}}\label{node:exists_operator}
+\input{nodes/exists_operator}
+
+\subsection{\texorpdfstring{\texttt{disk\_inequalities} (paper, Lemma 3.2)}{disk\_inequalities}}\label{node:disk_inequalities}
+\input{nodes/disk_inequalities}
+
+\subsection{\texorpdfstring{\texttt{base\_signs} (paper, Proposition 3.3)}{base\_signs}}\label{node:base_signs}
+\input{nodes/base_signs}
+
+\subsection{\texorpdfstring{\texttt{profile\_limits} (paper, Lemma 4.1)}{profile\_limits}}\label{node:profile_limits}
+\input{nodes/profile_limits}
+
+\subsection{\texorpdfstring{\texttt{model\_signs} (paper, Proposition 4.2)}{model\_signs}}\label{node:model_signs}
+\input{nodes/model_signs}
+
+\subsection{\texorpdfstring{\texttt{cone\_hessian\_estimate} (paper, Proposition 3.1)}{cone\_hessian\_estimate}}\label{node:cone_hessian_estimate}
+\input{nodes/cone_hessian_estimate}
+
+\subsection{\texorpdfstring{\texttt{viscosity\_of\_punctured}}{viscosity\_of\_punctured}}\label{node:viscosity_of_punctured}
+\input{nodes/viscosity_of_punctured}
+
+\subsection{\texorpdfstring{\texttt{periodic\_hessian\_estimate} (paper, Lemma 5.1)}{periodic\_hessian\_estimate}}\label{node:periodic_hessian_estimate}
+\input{nodes/periodic_hessian_estimate}
+
+\subsection{\texorpdfstring{\texttt{holder\_action}}{holder\_action}}\label{node:holder_action}
+\input{nodes/holder_action}
+
+\subsection{\texorpdfstring{\texttt{sphere\_calculus}}{sphere\_calculus}}\label{node:sphere_calculus}
+\input{nodes/sphere_calculus}
+
+\subsection{\texorpdfstring{\texttt{tubular\_extension}}{tubular\_extension}}\label{node:tubular_extension}
+\input{nodes/tubular_extension}
+
+\subsection{\texorpdfstring{\texttt{frozen\_schauder}}{frozen\_schauder}}\label{node:frozen_schauder}
+\input{nodes/frozen_schauder}
+
+\subsection{\texorpdfstring{\texttt{local\_principal\_inverse}}{local\_principal\_inverse}}\label{node:local_principal_inverse}
+\input{nodes/local_principal_inverse}
+
+\subsection{\texorpdfstring{\texttt{shifted\_solvability}}{shifted\_solvability}}\label{node:shifted_solvability}
+\input{nodes/shifted_solvability}
+
+\subsection{\texorpdfstring{\texttt{schauder\_path}}{schauder\_path}}\label{node:schauder_path}
+\input{nodes/schauder_path}
+
+\subsection{\texorpdfstring{\texttt{shift\_from\_path}}{shift\_from\_path}}\label{node:shift_from_path}
+\input{nodes/shift_from_path}
+
+\subsection{\texorpdfstring{\texttt{linear\_interior\_estimate}}{linear\_interior\_estimate}}\label{node:linear_interior_estimate}
+\input{nodes/linear_interior_estimate}
+
+\subsection{\texorpdfstring{\texttt{chart\_quotient\_estimates}}{chart\_quotient\_estimates}}\label{node:chart_quotient_estimates}
+\input{nodes/chart_quotient_estimates}
+
+\subsection{\texorpdfstring{\texttt{directional\_gain\_of\_linear\_estimate}}{directional\_gain\_of\_linear\_estimate}}\label{node:directional_gain_of_linear_estimate}
+\input{nodes/directional_gain_of_linear_estimate}
+
+\subsection{\texorpdfstring{\texttt{smooth\_bootstrap}}{smooth\_bootstrap}}\label{node:smooth_bootstrap}
+\input{nodes/smooth_bootstrap}
+
+\subsection{\texorpdfstring{\texttt{classical\_analysis}}{classical\_analysis}}\label{node:classical_analysis}
+\input{nodes/classical_analysis}
+
+\subsection{\texorpdfstring{\texttt{polynomial\_correction}}{polynomial\_correction}}\label{node:polynomial_correction}
+\input{nodes/polynomial_correction}
+
+\subsection{\texorpdfstring{\texttt{corrected\_pair}}{corrected\_pair}}\label{node:corrected_pair}
+\input{nodes/corrected_pair}
+
+\subsection{\texorpdfstring{\texttt{exists\_rational\_perturbation} (paper, Proposition 6.1)}{exists\_rational\_perturbation}}\label{node:exists_rational_perturbation}
+\input{nodes/exists_rational_perturbation}
+
+\subsection{\texorpdfstring{\texttt{projective\_quotient}}{projective\_quotient}}\label{node:projective_quotient}
+\input{nodes/projective_quotient}
+
+\clearpage
+\subsection{\texorpdfstring{\texttt{cylinder\_quotient}}{cylinder\_quotient}}\label{node:cylinder_quotient}
+\input{nodes/cylinder_quotient}
+
+\subsection{\texorpdfstring{\texttt{classical\_geometry}}{classical\_geometry}}\label{node:classical_geometry}
+\input{nodes/classical_geometry}
+
+\subsection{\texorpdfstring{\texttt{perturb\_on\_quotient}}{perturb\_on\_quotient}}\label{node:perturb_on_quotient}
+\input{nodes/perturb_on_quotient}
+
+\clearpage
+\section{Main results}\label{sec:main}
+\subsection{\texorpdfstring{\texttt{log\_solution} (paper, Theorem 1.1)}{log\_solution}}\label{node:log_solution}
+\input{nodes/log_solution}
+
+\subsection{\texorpdfstring{\texttt{power\_solution} (paper, Remark 4.3)}{power\_solution}}\label{node:power_solution}
+\input{nodes/power_solution}
+
+\clearpage
+\subsection{\texorpdfstring{\texttt{common\_power\_estimates}}{common\_power\_estimates}}\label{node:common_power_estimates}
+\input{nodes/common_power_estimates}
+
+\subsection{\texorpdfstring{\texttt{exists\_lipschitz\_gradient} (paper, Theorem 1.2)}{exists\_lipschitz\_gradient}}\label{node:exists_lipschitz_gradient}
+\input{nodes/exists_lipschitz_gradient}
+
+\clearpage
+\subsection{\texorpdfstring{\texttt{common\_threshold\_revised} (paper, Theorem 1.3)}{common\_threshold\_revised}}\label{node:common_threshold_revised}
+\input{nodes/common_threshold_revised}
+
+\end{document}

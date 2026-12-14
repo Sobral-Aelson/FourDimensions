@@ -1,0 +1,29 @@
+\begin{lemma}[Uniform interior estimate]
+\label{lem:interior}
+\lean{FourDimensions.Internal.linear_interior_estimate}
+\leanok
+Fix $B_r(x)\subset\mathbb R^n$ with $r>0$, $\ell>0$ and $C\ge0$. There exist
+$0<\rho\le r$ and $K\ge0$ working for all equations
+$A(y):D^2q(y)=g(y)$ on this ball with
+\[
+  \sum_{ij} A_{ij}(y)\xi_i\xi_j\ge\ell|\xi|^2,\qquad
+  \|(A,g,q,Dq)\|_{0,\alpha}\le C .
+\]
+If $q$ is $C^2$ with locally $\alpha$-H\"older Hessian, then
+$\|D^2q\|_{0,\alpha}\le K$ on $B_\rho(x)$.
+\end{lemma}
+\begin{proof}
+\uses{lem:frozen}
+\leanok
+Compactness of the bounded uniformly positive arrays gives finitely many
+nearby frozen forms with controlled constants. Cut off $q$ in a small ball
+and apply the frozen estimate with shift one. The oscillation of $A$ is
+small there. The other product term contains $[A]_\alpha$ times the
+supremum of the cutoff Hessian. Interpolate that supremum between the
+Hessian seminorm and the gradient bound. The two small multiples of the
+unknown Hessian bound can now be absorbed. The radius and final bound
+depend only on the fixed data.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{frozen_schauder}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/LinearInterior}{linear\_interior\_estimate}.\par}

@@ -1,0 +1,45 @@
+\begin{proposition}[Proposition 2.1]
+\label{prop:operator}
+\lean{FourDimensions.exists_operator}
+\uses{def:elliptic,def:criterion}
+\leanok
+Let $X$ be a compact smooth manifold without boundary of any finite
+dimension. Assume its metric is locally bi-Lipschitz equivalent in
+each chart to the Euclidean metric. For a trace-free subspace $W$, suppose $H$ is smooth and satisfies
+the support criterion. Then $j=\pi\circ H$ is a smooth embedding
+with injective differential everywhere and $0\notin j(X)$. There is a
+smooth uniformly elliptic $F$ of the form
+\[
+ F(M)=\tfrac14\mathrm{tr}(M)+g(\pi M)
+\]
+where $g$ is constant outside a ball in $E$, $F(0)=0$ and
+$F(H(p)+Z)=0$ for every $p\in X$ and $Z\in W$.
+\end{proposition}
+
+\begin{proof}
+\leanok
+For $D=H(p)-H(q)$, apply the criterion to $D$ and $-D$.
+In $\mathcal L_W(D)=\mathrm{tr}(D)/4+\mathcal L_W(\pi D)$ the trace
+terms cancel upon addition. As $\mathcal L_W(V)\leq |V|$, this gives
+$|j(p)-j(q)|\geq b\,d(p,q)$. Compactness gives the embedding and the
+chart estimates give injectivity on tangent vectors. The strict signs
+exclude $j(p)=0$.
+
+Prescribe $g(j(p))=-\mathrm{tr}(H(p))/4$ and $g(0)=0$.
+The separation bound, the Lipschitz bound on $H$ and compactness give
+a strict margin in the one-sided estimate
+\[
+ g(Y)-g(Z)\leq k\,\mathcal L_W(Y-Z),\qquad 0<k<1.
+\]
+The formal proof extends the tangent functionals under this bound and
+uses local inverses to realize the prescribed values and derivatives.
+Gluing gives a smooth extension near the compact data. A capped envelope
+extends it globally, and a cutoff blends in its mollification away from
+the data. The margin allows a slightly larger $k$ still below one.
+Applying the resulting estimate to both orders of $\pi(M+N),\pi M$
+gives $\lambda=(1-k)/4$ and $\Lambda=\lambda+k$.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{elliptic},
+\noderef{criterion}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Statements/ExistsOperator}{exists\_operator}.\par}

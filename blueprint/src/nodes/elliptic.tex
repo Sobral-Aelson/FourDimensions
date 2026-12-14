@@ -1,0 +1,19 @@
+At smooth points a solution prescribes zeros of its equation at the Hessians it attains.
+Ellipticity limits which matrices can simultaneously be zeros. We first
+describe a quantitative separation condition that suffices. Then we look
+for separation in the Hessians of two limiting profiles.
+
+\begin{definition}[Uniform ellipticity]
+\label{def:elliptic}
+\lean{FourDimensions.elliptic}
+\leanok
+Write $\mathrm{Sym}$ for the real symmetric $4\times4$ matrices, with
+$A:M=\mathrm{tr}(AM)$. A function $F:\mathrm{Sym}\to\mathbb R$ is
+uniformly elliptic if some constants
+$0<\lambda\leq\Lambda$ work for every $M$ and every positive semidefinite $N$ in
+\[
+ \lambda\,\mathrm{tr}(N)\leq F(M+N)-F(M)\leq\Lambda\,\mathrm{tr}(N).
+\]
+\end{definition}
+
+{\small\raggedright\noindent\emph{Lean} \leanfile{Statements/Elliptic}{elliptic}.\par}

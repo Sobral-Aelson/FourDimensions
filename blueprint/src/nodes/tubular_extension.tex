@@ -1,0 +1,31 @@
+\begin{lemma}[Extending the values of a two-jet]
+\label{lem:extension}
+\lean{FourDimensions.Internal.tubular_extension}
+\uses{lem:action,lem:sphere}
+\leanok
+For a smooth embedding $j:X\to S$ with injective differential missing
+$o$, there is a bounded linear map $D:U\to C(S)$ with
+$(Dv)(j(x))=(iv)(x)$ and $(Dv)(o)=0$. Each $Dv$ has an ambient $C^2$
+representative with rotation bounds through order two at most $C\|v\|$,
+for one constant $C$.
+\end{lemma}
+\begin{proof}
+\leanok
+Near each image point choose a smooth left inverse of $j$ and compose
+it with the map sending $x$ to evaluation at $x$ in $U^*$. Glue these
+dual-valued maps by cutoffs supported away from $o$, with sum of weights
+one along $j(X)$. Apply the result to $v$. Each scalar function is $C^2$. Uniform boundedness
+first makes its rotation derivatives at each point continuous linear
+functionals of $v$. Compactness gives pointwise bounds over all sphere
+points and allowed words. A second application of uniform boundedness
+gives a common constant.
+\end{proof}
+
+The extension controls two derivatives, whereas $\mathcal Q$ measures
+three. We will smooth the extension first and estimate the error after
+restriction to $X$. This distinction determines the norm in which the
+polynomial correction must converge.
+
+{\small\raggedright\noindent\emph{Uses} \noderef{holder_action},
+\noderef{sphere_calculus}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/TubularExtension}{tubular\_extension}.\par}

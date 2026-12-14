@@ -1,0 +1,41 @@
+In a chart write
+\[
+  M_f=b+cf+\sum_i d_i\partial_i f+\sum_{ij}a_{ij}\partial_{ij}f
+\]
+with smooth matrix coefficients. Here $c$ denotes the matrix multiplying
+$f$ in this local expression. Let $F$ be smooth and suppose
+$F(M_f)=0$ on an open set $V$, with $f\in C^2(V)$ and $D^2f$ locally
+$\alpha$-H\"older near $x\in V$. At this single point assume
+\[
+  DF(M_f(x))\Big[\sum_{ij}a_{ij}(x)\xi_i\xi_j\Big]>0
+  \qquad(\xi\ne0).
+\]
+
+\begin{lemma}[A family of linear equations]
+\label{lem:quotients}
+\uses{def:jets,lem:interior}
+\lean{FourDimensions.Internal.chart_quotient_estimates}
+\leanok
+For each direction $v$ one can choose $r,\ell>0$ and $C\ge0$ with
+$B_{2r}(x)\subset V$ such that for every $t\ne0$ with $|tv|<r$,
+\[
+  q_t(y)=\frac{f(y+tv)-f(y)}{t}
+\]
+satisfies the hypotheses of the interior estimate on $B_r(x)$ with
+these same constants.
+\end{lemma}
+\begin{proof}
+\leanok
+Put $z=y+tv$ and average $DF$ on the matrix segment from $M_f(y)$ to
+$M_f(z)$, obtaining $T_{y,z}$. The coefficient of $\partial_{ij}q_t$
+is $T_{y,z}[a_{ij}(z)]$. Positivity at $x$ persists with a common margin
+for nearby endpoints by compactness of the unit sphere. In the remaining
+terms the increments fall on smooth coefficients, $f$ or $Df$. Writing
+each divided difference as a segment integral gives H\"older control in
+both endpoints, including on the diagonal. This bounds the forcing, $q_t$
+and $Dq_t$ uniformly in $t$.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{coefficients},
+\noderef{linear_interior_estimate}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/ChartQuotientEstimates}{chart\_quotient\_estimates}.\par}

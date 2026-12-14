@@ -1,0 +1,24 @@
+\begin{lemma}[Local solution of the principal equation]
+\label{lem:localinverse}
+\lean{FourDimensions.Internal.local_principal_inverse}
+\leanok
+Let $A(y)$ act linearly on Hessians, with $C^1$ dependence near $x$ and
+positive principal form at $x$. There are a neighborhood $V$ of $x$ and
+a constant $K$ such that for each $\kappa\ge1$ there is a map $R_\kappa$
+preserving differences of data. For every bounded $\alpha$-H\"older datum
+$w$ on $\mathbb R^n$, $u=R_\kappa w$ is globally $C^2$, satisfies the
+preceding scaled bounds globally, and solves
+$A(y):D^2u(y)-\kappa u(y)=w(y)$ on $V$.
+\end{lemma}
+\begin{proof}
+\uses{lem:frozen}
+\leanok
+Extend $A(x)-A(y)$ from a sufficiently small neighborhood to a field $P$
+of small $C^{0,\alpha}$ norm. This uses the local Lipschitz bound and
+$\alpha<1$. Write $S_\kappa$ for the frozen solver at $x$. Solve
+$z=w+P:D^2(S_\kappa z)$ by contraction and set $u=S_\kappa z$.
+The uniform Hessian bound lets us choose $V$ before choosing $\kappa$.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{frozen_schauder}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/LocalPrincipal}{local\_principal\_inverse}.\par}

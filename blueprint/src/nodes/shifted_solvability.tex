@@ -1,0 +1,44 @@
+Now let $X$ be a compact smooth manifold without boundary with locally
+bi-Lipschitz charts.
+Write $U$ for an isometric realization of the compatible $C^{2,\alpha}$
+two-jet graph on a finite cover by open chart patches whose closures
+are compact and contained in the chart targets, $Y=C^{0,\alpha}(X)$ and $i:U\to Y$ for evaluation of
+the value coordinate. We identify $v\in U$ with its scalar field.
+For the affine differential operator $h\mapsto H_h$ with smooth coefficients,
+assume $h_0$ is $C^2$, $F$ and $H_{h_0}$ are smooth and the linearization has positive
+lower and finite upper symbol bounds on compact coordinate patches.
+Write
+\[
+  Lv=DF(H_{h_0})[H_v-H_0],\qquad c=L(1),\qquad Bv=Lv-c\,v .
+\]
+Here $H_0$ means the value at the zero field. In coordinates $B$ contains
+only first and second derivatives.
+
+\begin{lemma}[One shift for all data]
+\label{lem:shifted}
+\uses{def:jets}
+\lean{FourDimensions.Internal.shifted_solvability}
+\leanok
+There exists $\kappa>0$ such that for every $w\in Y$ there is a $v\in U$
+with $Bv-\kappa i v=w$.
+\end{lemma}
+\begin{proof}
+\uses{lem:localinverse}
+\leanok
+Localize the datum using a finite smooth partition of unity. Solve each
+principal equation and multiply its solution by a cutoff equal to one on
+the support of the partition function. The error comes from differentiating
+the cutoff and from the drift. Each term involves at most one derivative
+of the solution. Summing and transporting the estimates across charts gives
+\[
+  (B-\kappa i)Rz=z-Ez,\qquad
+  \|Ez-Ez'\|_Y\le C\kappa^{-1/2}\|z-z'\|_Y .
+\]
+The constant is fixed by the patches. Take $\kappa=(C+1)^2$ and solve
+$z=w+Ez$ by contraction. The field $Rz$ has locally H\"older second
+derivatives and gives an element of the chosen graph.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{coefficients},
+\noderef{local_principal_inverse}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/ManifoldShift}{shifted\_solvability}.\par}

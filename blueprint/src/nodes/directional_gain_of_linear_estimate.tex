@@ -1,0 +1,22 @@
+\begin{lemma}[The first derivative gain]
+\label{lem:firstgain}
+\lean{FourDimensions.Internal.directional_gain_of_linear_estimate}
+\leanok
+For each $v$, $Df[v]$ is $C^2$ near $x$ and its Hessian is locally
+$\alpha$-H\"older there.
+\end{lemma}
+\begin{proof}
+\uses{lem:interior,lem:quotients}
+\leanok
+On one smaller ball $Dq_t$ and $D^2q_t$ have uniform H\"older bounds.
+Take limits of both along a single ultrafilter tending to zero through
+nonzero steps. Boundedness in finite dimension gives pointwise limits,
+and the common modulus gives local uniform convergence. Since $q_t$
+converges pointwise to $Df[v]$, passing twice to the limit in the
+derivative identifies both jets. The two-point bound passes to the
+limit with exponent $\alpha$ unchanged.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{linear_interior_estimate},
+\noderef{chart_quotient_estimates}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/DirectionalGain}{directional\_gain\_of\_linear\_estimate}.\par}

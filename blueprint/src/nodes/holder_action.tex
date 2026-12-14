@@ -1,0 +1,36 @@
+Approximating $F$ by a rational function can move its zero set away
+from the Hessians. To keep the equation exact, Proposition 6.1 allows
+both the operator and the field to vary. For the next constructions fix $0<\alpha<1$. Write $Y=C^{0,\alpha}(X)$.
+When $H[h_0]$ is smooth and the chart coefficients above are given, the
+variation $H[h_0+v]-H[h_0]$ is independent of $h_0$.
+
+\begin{lemma}[The field space and the bounded action]
+\label{lem:action}
+\lean{FourDimensions.Internal.realize_domain,FourDimensions.Internal.holder_action}
+\uses{def:jets}
+\leanok
+For any prescribed finite family of compact chart patches there is a
+Banach space $U$ of compatible $C^{2,\alpha}$ jets. The norm controls
+all prescribed patch bounds with constant one. There is a bounded
+inclusion $i:U\to Y$. In this realization
+\[
+ H[h_0+v]=M+Av,\qquad
+ A:U\longrightarrow C^{0,\alpha}(X,\mathrm{Sym})
+\]
+with $A$ bounded linear and $M$ in the same target space.
+\end{lemma}
+\begin{proof}
+\leanok
+Enlarge the family to a finite open chart cover with compact closures
+inside the charts. Take the closed graph of matching values, first
+derivatives and second derivatives in the product of the chart spaces.
+Local chart comparisons and compactness transfer the H\"older bounds to
+the metric of $X$. Products with smooth coefficients preserve these
+bounds. To see that the graph of $A$ is closed, evaluate a convergent
+pair at a point in any chart. Convergence of jets forces the limit to
+satisfy the same finite sum. The closed graph theorem gives boundedness.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{coefficients}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/Domain}{realize\_domain},
+\leanfile{Internal/Stage/HolderAction}{holder\_action}.\par}

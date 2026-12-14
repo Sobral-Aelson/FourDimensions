@@ -1,0 +1,13 @@
+\begin{definition}[Power profile]
+\label{def:power}
+\lean{FourDimensions.powerProfile}
+\uses{def:profile}
+\leanok
+Fix $0<a<1$. For $0<\delta<1$ put $w_\delta(0)=0$ and, for $x\ne0$, put
+\[
+ w_\delta(x)=|x|^{-\delta}\left(\Phi_a(x)-\frac a\delta B(x)\right).
+\]
+\end{definition}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{logProfile}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Statements/PowerProfile}{powerProfile}.\par}

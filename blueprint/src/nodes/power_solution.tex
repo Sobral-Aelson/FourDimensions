@@ -1,0 +1,53 @@
+\begin{remark}[Remark 4.3]
+\label{rem:power}
+\lean{FourDimensions.Internal.power_solution}
+\uses{def:power,def:viscosity,def:elliptic}
+\leanok
+For each $0<a<a_0$ there are $0<\delta_0<1$ and $0<l\leq L$ such that
+for every $0<\delta<\delta_0$ a smooth $F_\delta$ with $F_\delta(0)=0$
+and ellipticity constants $l,L$ makes $w_\delta$ a viscosity solution
+of $F_\delta(D^2w_\delta)=0$ in $B_1$.
+The function is $C^1$ there and its gradient has one H\"older bound of
+exponent $1-\delta$ on the whole ball. For every $\beta>1-\delta$,
+$C\geq0$ and $r>0$ there is $0<|x|<\min\{r,1\}$ with
+\[
+ |Dw_\delta(x)-Dw_\delta(0)|>C|x|^\beta .
+\]
+\end{remark}
+\begin{proof}
+\uses{prop:cone,thm:log}
+\leanok
+Keep $g$ and $\pi$ from the construction in Theorem 1.1. On the sphere
+$J_\delta=D^2w_\delta=K_\delta-(a/\delta)\mathcal B$, where $K_\delta$
+extends smoothly to $K_0=H_a$ by a divided difference of the exponential.
+Put
+\[
+ L_\delta(M)=-\frac{\delta(\mathcal B:M)}{a|\mathcal B|^2},
+ \qquad s=L_\delta(J_\delta),\qquad X=\pi J_\delta/s .
+\]
+Then $s\to1$ uniformly. Local inverses and smooth gluing extend the
+interpolation error divided by $\delta$ to a compactly supported $e$
+vanishing at spatial zero. Thus $g_\delta=g+\delta e(\delta,\cdot)$
+satisfies $g_\delta(X)=-\mathrm{tr}(J_\delta)/(4s)$.
+
+Choose a smooth positive Lipschitz cutoff $\chi$ equal to the identity
+above $1/2$. For $t=\chi(L_\delta(M))$ use
+$F_\delta(M)=\mathrm{tr}(M)/4+t g_\delta(\pi M/t)$.
+On a radius $0<r<1$ the Hessian is $r^{-\delta}J_\delta$ and
+$t=r^{-\delta}s$, so the equation holds. The constant tail of $g$
+bounds the change in the scaled term as $t$ varies. Finite increments
+then give ellipticity uniformly in $\delta$.
+
+On $\omega_\pm=(1,\pm i)/\sqrt 2$ the values have opposite signs for
+small $\delta$. Dividing by $r^2$ along these rays excludes both kinds
+of contact at zero. The gradient scales by $r^{1-\delta}$. Rescaling
+pairs to the unit ball gives the upper bound, and a ray with nonzero
+derivative gives sharpness.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{powerProfile},
+\noderef{viscosity},
+\noderef{elliptic},
+\noderef{cone_hessian_estimate},
+\noderef{log_solution}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Power/Proof}{power\_solution}.\par}

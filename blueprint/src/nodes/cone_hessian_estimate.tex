@@ -1,0 +1,62 @@
+Evenness makes $H_a([x])=D^2u_a(x)$ independent of the unit
+representative. Write $\mathcal B=D^2B$. Twice differentiating the
+scaling law gives
+\[
+ D^2u_a(rx)=H_a([x])+a(\log r)\mathcal B,\qquad |x|=1,\quad r>0.
+\]
+On a test vector $v\in\mathcal C$ the radial term disappears because
+$\mathcal B[v,v]=2B(v)=0$. Thus, for $W=\mathbb R\mathcal B$,
+each unit $v\in\mathcal C$ supplies an admissible matrix $vv^T$ in
+the support maximum.
+
+\begin{proposition}[Proposition 3.1]
+\label{prop:cone}
+\lean{FourDimensions.Internal.cone_hessian_estimate}
+\uses{def:profile,def:projective-distance}
+\leanok
+There are $0<a_0<1$ and $c>0$ such that, whenever $0<a<a_0$ and
+$p,q\in\mathbb{RP}^3$, the following maximum is attained and satisfies
+\[
+ \max_{v\in\mathcal C,\ |v|=1}(H_a(p)-H_a(q))[v,v]
+ \ \geq\ c a^{3/2}d(p,q).
+\]
+\end{proposition}
+\begin{proof}
+\uses{prop:base,lem:limits,prop:model}
+\leanok
+The tests form a nonempty compact set. If the bound fails, choose distinct
+pairs with their maxima bounded above by $o(1)a^{3/2}d(p,q)$ as $a$ tends
+to zero. Choose signs realizing the shorter chord. At distinct limiting
+directions pass to the limit in the Hessians. At a common limit away from
+the exceptional circles divide by the distance first. Local $C^3$
+convergence of the profiles then gives a derivative of the Hessian in a
+nonzero tangent direction. Proposition 3.3 now rules out every case
+except two limits on the same exceptional circle.
+
+Rotate this circle to $\eta=0$. With $w_j=\eta_j/\xi_j$, use the scale
+$\rho=\max\{\sqrt a,|w_1|,|w_2|\}$ and replace $w_j$ by $w_j/\rho$.
+The map $(\xi,\eta)\mapsto(\xi,\rho\eta)$ preserves the cone and contracts
+lengths. The quadratic subtraction in $V_{a,\rho}$ cancels in a Hessian
+difference. The factor $\rho^{-3}$ costs at most $a^{-3/2}$, and the
+original distance is bounded by a constant times the rescaled chart
+distance. Thus the new upper bound is still $o(1)$ times that distance.
+
+Take both limits along one ultrafilter, as in Lean. If the limit
+$A$ of $a/\rho^2$ is positive, the logarithmic ratio tends to $\ell=1$. For the limiting
+rescaled coordinates $w,w'$ one has
+$\max\{\sqrt A,|w|,|w'|\}=1$. This excludes the exceptional pair in
+Proposition 4.2 and ensures local $C^3$ convergence if the points
+coalesce. The model therefore gives a positive test in either case,
+a contradiction.
+\end{proof}
+
+For the remainder of the argument fix these witnesses $a_0,c$.
+The logarithmic, power and periodic constructions only need the displayed
+estimate at the particular $a$ under consideration.
+
+{\small\raggedright\noindent\emph{Uses} \noderef{logProfile},
+\noderef{projectiveDist},
+\noderef{base_signs},
+\noderef{profile_limits},
+\noderef{model_signs}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Estimate/Proof}{cone\_hessian\_estimate}.\par}

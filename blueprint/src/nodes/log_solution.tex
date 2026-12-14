@@ -1,0 +1,39 @@
+\begin{theorem}[Theorem 1.1]
+\label{thm:log}
+\lean{FourDimensions.Internal.log_solution}
+\uses{def:profile,def:viscosity,def:elliptic}
+\leanok
+For every $0<a<a_0$ there exists a smooth uniformly elliptic $F$ with
+$F(0)=0$ for which $u_a$ solves $F(D^2u_a)=0$ on $\mathbb R^4$ in the
+viscosity sense. The solution is real analytic away from zero and
+continuously differentiable everywhere. On every compact set $Du_a$
+is H\"older continuous for every exponent $0<\alpha<1$. It fails to be
+Lipschitz on $B_1$.
+\end{theorem}
+\begin{proof}
+\uses{prop:cone,prop:operator,lem:puncture}
+\leanok
+Use the translation space $\mathbb R\mathcal B$. For comparison with
+zero, pair $x$ with $Tx=i(\xi+\eta,\xi-\eta)/\sqrt 2$. This orthogonal
+transformation preserves the cone, sends $u_a$ to $-u_a$ by composition
+and gives $x\perp Tx$. Applying the cone estimate in both orders gives
+strict support bounds for both signs of $H_a([x])$. The construction of
+Proposition 2.1 on the compact Hessian image now gives an operator
+vanishing on every radial translate.
+
+The formula for $u_a$ is analytic off zero and gives $Du_a(0)=0$ by
+quadratic growth times $1+|\log r|$. The puncture lemma applies.
+For $r=\max\{|x|,|y|\}>0$, scaling the pair by $1/r$ bounds the gradient
+difference by $C_a(1+|\log r|)|x-y|$. Since $|x-y|\leq 2r$ and
+$r^{1-\alpha}(1+|\log r|)$ stays bounded on bounded ranges, this gives
+all the asserted exponents. Along $\omega_+=(1,i)/\sqrt 2$,
+$Du_a(r\omega_+)[\omega_+]/r$ contains the unbounded term $2a\log r$.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{logProfile},
+\noderef{viscosity},
+\noderef{elliptic},
+\noderef{cone_hessian_estimate},
+\noderef{exists_operator},
+\noderef{viscosity_of_punctured}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Log/Proof}{log\_solution}.\par}

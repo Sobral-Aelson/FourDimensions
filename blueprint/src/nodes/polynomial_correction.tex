@@ -1,0 +1,50 @@
+Use the notation $M,A,U,i,Y$ of the field space, the sphere $S$,
+and the maps $z,j$ in the stereographic construction. Assume the
+data of Proposition 6.1 as specified below, with $X$ nonempty and of
+positive dimension. Set
+\[
+ P(q,v)(x)=\tfrac14\mathrm{tr}(M(x)+(Av)(x))
+                 +q\big(z(M(x)+(Av)(x))\big).
+\]
+A marked polynomial is the restriction to $S$ of
+a polynomial vanishing at $o$. Write $Rq=q\circ j$ for restriction to $X$.
+
+\begin{lemma}[Two approximation estimates]
+\label{lem:correction}
+\lean{FourDimensions.Internal.marked_sequence,FourDimensions.Internal.polynomial_correction}
+\uses{lem:sphere,lem:action}
+\leanok
+There are marked polynomials $q_m\to q_0$ in $\mathcal Q$.
+For any real $\mu$ there are bounded linear maps
+$T_m:U\to\mathcal Q$ with marked polynomial values such that
+\[
+ \|RT_m-\mu i\|_{U\to Y}\longrightarrow 0 .
+\]
+\end{lemma}
+\begin{proof}
+\uses{lem:extension}
+\leanok
+Average against the kernel $((1+x\cdot y)/2)^m$ in $y$ with rotation
+invariant surface measure, dividing by its mass. The mass is independent
+of $x$ and the normalized first absolute moment about $x$ tends uniformly
+to zero. Indeed, outside any cap the kernel decays exponentially faster
+than it does on a smaller cap. Subtract the average's value at $o$ to
+obtain a marked polynomial.
+
+Rotations commute with the averaging before subtraction. Apply the
+moment bound to the smooth $q_0$ and its rotation derivatives through
+order three. For $T_m v$ apply the marked averaging to $\mu Dv$.
+The bounds through order two on the extension control the error in
+values and first rotation derivatives uniformly for $\|v\|\le1$.
+The embedding $j$ is Lipschitz. The first derivative estimate on short
+chords and the value estimate on long chords give convergence in $Y$.
+At each fixed degree the averaging map has finite-dimensional range.
+Its graph is closed because point evaluations are continuous and separate
+elements, so the map is bounded into $\mathcal Q$.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{sphere_calculus},
+\noderef{holder_action},
+\noderef{tubular_extension}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/SphereLimit}{marked\_sequence},
+\leanfile{Internal/Stage/Correction}{polynomial\_correction}.\par}

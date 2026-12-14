@@ -1,0 +1,21 @@
+\begin{definition}[Support criterion]
+\label{def:criterion}
+\lean{FourDimensions.criterion}
+\leanok
+For a trace-free subspace $W\subset\mathrm{Sym}$ let $\pi$ project
+orthogonally onto $E=(\mathbb R I+W)^\perp$. Put
+\[
+ \mathcal L_W(M)=
+ \max\{A:M\mid A\geq 0,\ \mathrm{tr}(A)=1,\ A\perp W\}.
+\]
+A family $H:X\to\mathrm{Sym}$ on a metric space satisfies the criterion
+if, for some $b>0$ and all $p,q\in X$,
+\[
+ \mathcal L_W(H(p)-H(q))\geq b\,d(p,q),
+ \qquad \mathcal L_W(H(p))>0,\qquad \mathcal L_W(-H(p))>0 .
+\]
+The maxima are attained. The admissible matrices form a compact set
+containing $I/4$.
+\end{definition}
+
+{\small\raggedright\noindent\emph{Lean} \leanfile{Statements/Criterion}{criterion}.\par}

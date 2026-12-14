@@ -1,0 +1,37 @@
+\begin{theorem}[Theorem 1.2]
+\label{thm:periodic}
+\lean{FourDimensions.exists_lipschitz_gradient}
+\uses{def:viscosity,def:elliptic}
+\leanok
+Some smooth uniformly elliptic $F$ with $F(0)=0$ admits an entire
+viscosity solution $v$ of $F(D^2v)=0$ that is smooth away from zero.
+Its gradient is globally Lipschitz and fails to be Fr\'echet
+differentiable at zero.
+\end{theorem}
+\begin{proof}
+\uses{lem:periodic,prop:operator,lem:puncture}
+\leanok
+Choose $a$ in the common range and $\epsilon$ sufficiently small.
+The leading quadratic has Hessian eigenvalues $\pm 2a/\epsilon$,
+so both signs persist after adding the bounded regular part.
+Lemma 5.1 supplies the pair estimate for the operator construction
+with translation space $\{0\}$. The resulting equation holds off zero.
+
+The bound $|v_\epsilon(x)|\leq C|x|^2$ gives differentiability at zero,
+so the puncture lemma applies. Dilating the arguments of a gradient
+difference rotates the normalized pair and rescales the difference by
+the dilation factor. A uniform estimate with one point on the sphere
+and one in the closed ball therefore yields a global Lipschitz bound.
+
+On $\omega=(1,0)$ the quotient $v_\epsilon(r\omega)/r^2$ repeats under
+$r\mapsto e^{-2\pi/\epsilon}r$ but takes distinct values at $1$ and
+$e^{-\pi/\epsilon}$. It cannot have the limit that differentiability
+of the gradient at zero would imply.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{viscosity},
+\noderef{elliptic},
+\noderef{periodic_hessian_estimate},
+\noderef{exists_operator},
+\noderef{viscosity_of_punctured}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Statements/ExistsLipschitzGradient}{exists\_lipschitz\_gradient}.\par}

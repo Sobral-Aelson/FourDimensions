@@ -1,0 +1,27 @@
+\begin{lemma}[Smooth bootstrap]
+\label{lem:bootstrap}
+\lean{FourDimensions.Internal.interior_bootstrap,FourDimensions.Internal.smooth_bootstrap}
+\leanok
+Under the chart hypotheses, $f$ is smooth at $x$. Consequently a solution
+$h_*=h_0+v$ on the manifold, with $h_0$ smooth and $v$ in the jet domain,
+is smooth if at every point some chart satisfies the symbol test for
+the equation at $h_*$.
+\end{lemma}
+\begin{proof}
+\uses{lem:firstgain,lem:interior}
+\leanok
+Reconstructing $Df$ from its directional evaluations gives local
+$C^{3,\alpha}$ regularity. The increment identity now gives a linear
+equation for $Df[v]$ on the diagonal. If $f$ is locally $C^{k+2,\alpha}$,
+the coefficients and forcing of that equation are locally $C^{k,\alpha}$.
+Repeated application of the linear estimate to difference quotients and
+then to differentiated equations gives $Df[v]\in C^{k+2,\alpha}$ locally.
+This advances the induction by one. On the manifold, smooth changes of
+chart transfer the H\"older Hessian bound from the graph cover to each
+chart witnessing ellipticity, so the local argument applies at every point.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{directional_gain_of_linear_estimate},
+\noderef{linear_interior_estimate}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/CompleteAnalysis}{interior\_bootstrap},
+\leanfile{Internal/Stage/CompleteAnalysis}{smooth\_bootstrap}.\par}

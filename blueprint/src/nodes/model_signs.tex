@@ -1,0 +1,37 @@
+\begin{proposition}[Proposition 4.2]
+\label{prop:model}
+\lean{FourDimensions.model_signs}
+\uses{def:model}
+\leanok
+Take $A,\ell\in[0,1]$ with $A>0$ implying $\ell=1$. Put
+$M(\theta,w)=D^2W_{A,\ell}(e^{i\theta},e^{i\theta}w)$.
+At distinct parameters in $(\mathbb R/\pi\mathbb Z)\times\mathbb C$,
+the difference of these Hessians takes both strict signs on
+$\mathcal C$ unless $A=0$ and $w=w'=0$. Every nonzero real parameter
+direction on the cover $\mathbb R\times\mathbb C$ gives a derivative
+taking both signs there unless $A=0$ and $w=0$.
+\end{proposition}
+
+\begin{proof}
+\leanok
+Average the restrictions of $M$ to $e^{i\psi}\mathbb R^2$ and
+$e^{i(\psi+\pi/2)}\mathbb R^2$ as before. At the displayed lifts this gives
+$4\overline M_{11}+A\overline M_{22}=0$.
+This is the part of the model equation used in Lean.
+For a change of one weak sign, the first diagonal entry must therefore
+have zero average even if $A=0$. It vanishes at every phase, and
+semidefiniteness forces the mixed entry to vanish too.
+Writing $w=p+iq$, the unchanged first-row coefficients include $Aq$ and
+\[
+ K_0=e^{-2i\theta}(\beta|w|^2w+iAp),\qquad
+ K_1=-e^{-2i\theta}(2\beta|w|^2+iA).
+\]
+Since $|K_1|=2|\beta||w|^2+A$, away from the exception one recovers
+$|w|^2$, then $e^{-2i\theta}$, then
+$w=(e^{2i\theta}K_0-Aq)/(\beta|w|^2+iA)$.
+This smooth recovery rules out both distinct parameters with equal
+coefficients and nonzero directions annihilating their derivatives.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{rescaled}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Statements/ModelSigns}{model\_signs}.\par}

@@ -1,0 +1,21 @@
+\begin{definition}[Transverse rescaling]
+\label{def:model}
+\lean{FourDimensions.rescaled,FourDimensions.model}
+\uses{def:profile}
+\leanok
+In coordinates centered on a circle where $G=0$, let $\widetilde u_a$
+use $2y_1y_2$ in place of $P$ throughout the logarithmic profile,
+including in $G$. For $\sqrt a\leq\rho\leq 1$ put
+\[
+ V_{a,\rho}(\xi,\eta)=
+ \frac{\widetilde u_a(\xi,\rho\eta)-\rho\Re(\overline{\xi}\eta)}{\rho^3}.
+\]
+On $\xi\ne0$ set $w=\eta/\xi$. With $\beta=-2(1-\ell)+2i\ell$ define
+\[
+ W_{A,\ell}(\xi,\eta)=|\eta|^2\Re(\beta w)+AB(\xi,\eta)\log|\xi| .
+\]
+\end{definition}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{logProfile}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Statements/Rescaled}{rescaled},
+\leanfile{Statements/Model}{model}.\par}

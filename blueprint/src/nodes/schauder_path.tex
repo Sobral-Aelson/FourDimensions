@@ -1,0 +1,31 @@
+\begin{lemma}[Schauder estimate along the path]
+\label{lem:path}
+\lean{FourDimensions.Internal.schauder_path}
+\leanok
+Suppose $L:U\to Y$ is the bounded realization of the linearization.
+For every $\mu>0$ there are a bounded linear $D:U\to Y$ and a constant
+$C\ge0$ such that $Dv$ is nonpositive at local maxima of $v$ and
+nonnegative at local minima, $D-\mu i$ is invertible, and
+\[
+  \|v\|_U\le C\big(\|P_t v\|_Y+\|v\|_\infty\big),
+  \qquad P_t=(1-t)D+tL-\mu i,\quad 0\le t\le1 .
+\]
+\end{lemma}
+\begin{proof}
+\uses{lem:shifted}
+\leanok
+The extremum signs for $B$ imply that $A=B-\kappa i$ is injective.
+Surjectivity and completeness give a bounded inverse. Where the manuscript
+uses a Laplace--Beltrami operator, the formal proof takes $D=(\mu/\kappa)B$.
+Then $P_0=(\mu/\kappa)A$ and
+\[
+  P_t v=\big((1-t)\mu/\kappa+t\big)Av+t(c+\kappa-\mu)i v .
+\]
+The first coefficient is bounded away from zero. Multiplication by
+$c$ is bounded on $Y$. Apply the inverse bound and use
+$\|iv\|_Y\le\eta\|v\|_U+C_\eta\|v\|_\infty$
+with $\eta>0$ small enough to absorb the first term uniformly in $t$.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{shifted_solvability}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Internal/Stage/ManifoldShift}{schauder\_path}.\par}

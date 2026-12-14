@@ -1,0 +1,33 @@
+\begin{lemma}[Lemma 3.2]
+\label{lem:disk}
+\lean{FourDimensions.disk_inequalities}
+\uses{def:profile}
+\leanok
+Set $J=\mathrm{diag}(1,-1)$ and $b(h)=Jh+P(h)h/2$.
+For distinct points $h,k$ of the closed unit disk,
+\[
+ |P(h)-P(k)|<|b(h)-b(k)|.
+\]
+At every $h$ in that disk with $|h|<1$ or $P(h)\ne0$,
+$|DP(h)[d]|<|Db(h)[d]|$ for every nonzero $d\in\mathbb R^2$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Use orthonormal coordinates in which $J$ interchanges the axes.
+Take $(u,v)$ to be the midpoint and $d=(s,t)$ the half-difference,
+or use the base point and direction for a derivative. Writing $\delta$
+for the corresponding operation and $w=(v,u)$ gives
+\[
+ \delta P=2w\cdot d,\qquad \delta(Jb)=Qd+w\,\delta P .
+\]
+Here $Q$ is diagonal with entries $1-v^2+t^2,1-u^2+s^2$ for a pair, with the
+$t^2,s^2$ omitted for a derivative. The hypotheses make $Q$ positive
+definite, hence $(Q+2ww^T)d\ne0$. For $z_0=Q^{-1}w$ and $S=w\cdot z_0$,
+the inequalities $Q_{ii}+w_i^2\geq1$ give
+$|z_0|^2\leq S+S^2<(S+1/2)^2$. Apply Cauchy--Schwarz to
+$z_0\cdot\delta(Jb)=(S+1/2)\delta P$.
+\end{proof}
+
+{\small\raggedright\noindent\emph{Uses} \noderef{logProfile}.\par}
+{\small\raggedright\noindent\emph{Lean} \leanfile{Statements/DiskInequalities}{disk\_inequalities}.\par}
